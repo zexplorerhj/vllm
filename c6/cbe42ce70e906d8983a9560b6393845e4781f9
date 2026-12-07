@@ -1,0 +1,147 @@
+vllm/model_executor/models/bailing_moe_v3.py
+  s_c97b465e7877d4::t_16e468a6e4f4a1 671
+  s_c97b465e7877d4::t_ada570004b90f1 22,37,39-43,49,80,83-85,98-101,110,125,212-220,223,265,313,315,452-465,469-479,492-493,579-580,614-632,643-646,734-737,858-859,903-907,1261-1275,1278,1302,1307,1310,1315-1319,1321,1336-1339,1341-1345,1358-1359,1364-1369,1388-1389,1412-1439,1446,1448-1468,1475,1507-1511,1522-1539,1550-1551,1560-1563,1566-1567,1595-1607,1609-1611,1614-1621,1625-1630,1647-1655,1667-1673,1675-1676,1682-1685,1718-1732,1803-1829,1855-1862,1864-1883
+tests/kernels/moe/test_powlu_fusion.py
+  s_c97b465e7877d4::t_712a9c8b70c38e 4-37
+  s_c97b465e7877d4::t_46ed61867a2003 1-3,38-95
+tests/kernels/core/test_fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_16e468a6e4f4a1 146-156
+  s_c97b465e7877d4::t_a752d4d1c4ebb2 141-145
+vllm/kernels/triton/fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_16e468a6e4f4a1 56-57,66-70,73-75,78-80,85-92,94
+  s_c97b465e7877d4::t_fa81a9e3b68aef 23,30-32,46-48,52,128
+.buildkite/test_areas/kernels.yaml
+  s_1e9ccb13ce15bb::t_acc7bda4787eaa 149-153,155
+.buildkite/test_areas/misc.yaml
+  s_d711686a50d267::t_e0038b8d60c863 910-911,920-923
+docs/models/bailing_max.md
+  s_d711686a50d267::t_6e02de27ac5ca7 1-168
+examples/offline_inference/bailing_graph_worker.py
+  s_1e9ccb13ce15bb::t_ed550ac981250a 1-188
+examples/template_bailing_max.jinja
+  s_d711686a50d267::t_f01912cc75ad3e 1-178
+tests/kernels/core/test_activation.py
+  s_3da892c78ffddc::t_f41bb79d6749be 502-504,519-563,596
+tests/kernels/moe/test_fused_topk.py
+  s_3da892c78ffddc::t_1c8e09205b8cc6 48-82
+tests/model_executor/test_bailing_max.py
+  s_25e3165db0b052::t_288bf253a7d4a9 1-792
+tests/model_executor/test_bailing_mrope.py
+  s_d711686a50d267::t_1748923ab27fda 22-60
+tests/models/bailing/nvidia/test_csa_decode_graph.py
+  s_1e9ccb13ce15bb::t_b231e6ac21a384 1-255
+tests/models/bailing/nvidia/test_csa_decode_selection.py
+  s_3da892c78ffddc::t_54e313f2b815e5 1-55
+tests/models/bailing/nvidia/test_csa_prefill.py
+  s_3da892c78ffddc::t_17c0feb439fe87 1-89
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_25e3165db0b052::t_4d5522ff7354eb 42-92,140-157
+vllm/config/model.py
+  s_1e9ccb13ce15bb::t_17797f8ca5dad2 1973-1991
+vllm/model_executor/layers/activation.py
+  s_1e9ccb13ce15bb::t_516b25e6b19512 72-93
+vllm/model_executor/layers/bailing_csa.py
+  s_3da892c78ffddc::t_3f288448752f0d 1-617
+vllm/model_executor/layers/bailing_csa_decode.py
+  s_3da892c78ffddc::t_22ad2f01663467 1-401
+vllm/model_executor/layers/bailing_csa_prefill.py
+  s_3da892c78ffddc::t_1026f3addd23fd 1-106
+vllm/model_executor/layers/fused_moe/activation.py
+  s_c97b465e7877d4::t_45e22a6c70e1b4 38,89,127,177,201,343-375
+vllm/model_executor/layers/fused_moe/experts/deep_gemm_moe.py
+  s_3da892c78ffddc::t_4bfe1aa8b568c0 24,195,267,556-570,574
+vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
+  s_c97b465e7877d4::t_95db6cdb93ed3a 59-71,333-340
+vllm/model_executor/layers/fused_moe/experts/mxfp8_native_moe.py
+  s_d711686a50d267::t_bef22819b1a862 347-356
+vllm/model_executor/layers/powlu.py
+  s_3da892c78ffddc::t_c06743d003b0fe 1-103
+vllm/model_executor/layers/quantization/base_config.py
+  s_25e3165db0b052::t_788ad66d089412 214-217
+vllm/model_executor/layers/quantization/fp8.py
+  s_25e3165db0b052::t_b5f46175f4899b 117-119,178-185,190,194
+vllm/model_executor/layers/quantization/modelopt.py
+  s_25e3165db0b052::t_4e3860246061f6 11,123,1316,1329-1350,1375-1386,1398-1401,1419,1436,1442,1444-1445,1454-1456,1458,1460-1474
+vllm/model_executor/layers/quantization/utils/config_utils.py
+  s_25e3165db0b052::t_34cb1235b1f58a 386,388-389
+vllm/model_executor/layers/quantization/utils/fp8_utils.py
+  s_3da892c78ffddc::t_90e391aa6bc2e8 16,143,165,221-225,244-247,267,277,344,366-368,376-378
+vllm/model_executor/layers/quantization/utils/quant_utils.py
+  s_25e3165db0b052::t_e16fd2d7326a22 7,677,694-699,706-707
+vllm/model_executor/layers/rotary_embedding/__init__.py
+  s_cf9d5443d89447::t_9600e028ad7803 82
+vllm/model_executor/layers/rotary_embedding/bailing_mrope.py
+  s_cf9d5443d89447::t_dbbc32c6ac69a1 252,255,267,272-280
+vllm/model_executor/models/bailing_moe_v3_vl.py
+  s_25e3165db0b052::t_a05dc3700b679f 45,421,464,586,614,760-762
+vllm/model_executor/models/config.py
+  s_25e3165db0b052::t_5b1b33d719b2f8 34-51,1940-1944
+vllm/models/bailing/__init__.py
+  s_1e9ccb13ce15bb::t_cf8799cf2b152d 1-2
+vllm/models/bailing/attn_res.py
+  s_1e9ccb13ce15bb::t_be784f1cf874a0 1-198
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_25e3165db0b052::t_5d99b7b686a099 15-45,61-65,71-85,88,90-100,163
+vllm/utils/deep_gemm.py
+  s_3da892c78ffddc::t_72d5bc3aca4bfe 11,902-917
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c6cbe42ce70e906d8983a9560b6393845e4781f9",
+  "prompts": {},
+  "sessions": {
+    "s_1e9ccb13ce15bb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2304d-612d-77e0-9d95-8478456575f9",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_25e3165db0b052": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23625-2c6b-7573-a388-e2234f863440",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_3da892c78ffddc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23619-143d-7990-b2a4-bf498dbac6f7",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_cf9d5443d89447": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1edc9-8941-7710-a86f-844d14b0fd5e",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_d711686a50d267": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a212ad-c77c-7fa2-8626-2784eceafa04",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_16e468a6e4f4a1": 22,
+    "t_712a9c8b70c38e": 2
+  }
+}
