@@ -1,0 +1,33 @@
+.buildkite/test_areas/kernels.yaml
+  s_76c90f73ad9bb0::t_7e933da849d9d9 800,1001-1003,1055
+tests/kernels/mamba/test_bailing_kda.py
+  s_76c90f73ad9bb0::t_c57ea68b40d393 1-359
+tests/kernels/mamba/test_kda.py
+  s_76c90f73ad9bb0::t_a4e3dbbd86b60e 1-73
+vllm/model_executor/layers/mamba/gdn/bailing_kda.py
+  s_76c90f73ad9bb0::t_60efe83a1ef381 1-760
+vllm/model_executor/layers/mamba/ops/kda/__init__.py
+  s_76c90f73ad9bb0::t_0d6920e92b8f10 1-13
+vllm/model_executor/layers/mamba/ops/kda/fused_recurrent.py
+  s_76c90f73ad9bb0::t_8da989cec0eac3 1-496
+vllm/model_executor/layers/mamba/ops/kda/packed_conv.py
+  s_76c90f73ad9bb0::t_e7bf72f0282c97 1-378
+vllm/model_executor/models/bailing_moe_v3.py
+  s_76c90f73ad9bb0::t_1a517b1e9a58bb 47-54,854,944-946
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "aa2aa65a3c4b8e60598de3c2ec30f6e6c01f2f94",
+  "prompts": {},
+  "sessions": {
+    "s_76c90f73ad9bb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26e94-ecb6-76e3-b11a-d93ea2cb8b36",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}
