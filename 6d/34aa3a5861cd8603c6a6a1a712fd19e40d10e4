@@ -1,0 +1,37 @@
+docs/models/bailing_max.md
+  s_582df44d64a955::t_cff9297e493896 33-40
+tests/model_executor/test_bailing_max.py
+  s_582df44d64a955::t_cac22cb7625d54 1009-1046
+tests/models/bailing/nvidia/test_csa_decode_graph.py
+  s_582df44d64a955::t_aa6c17fe35464b 8,35-36,57,297-367
+tests/models/bailing/nvidia/test_csa_prefill.py
+  s_582df44d64a955::t_ccf97a1e0f2555 90-136
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_582df44d64a955::t_03fb6e5ebb4e68 307-342
+vllm/model_executor/layers/bailing_csa.py
+  s_582df44d64a955::t_a5e3205a11e866 120-133,138-139,148,350-354,469,472,475-478,480-481,484-497,550-552,571,617-619,683,693,695,700-702
+vllm/model_executor/layers/bailing_csa_decode.py
+  s_582df44d64a955::t_d28a2a7e194748 11,22-27,31-37,40,43-47,280,315-321,329-331,388-398,402-404,432
+vllm/model_executor/layers/bailing_csa_prefill.py
+  s_582df44d64a955::t_e5bdfff63af5ec 60-70,82-88
+vllm/model_executor/models/config.py
+  s_582df44d64a955::t_6be219680a3f7a 38,57-58
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_582df44d64a955::t_ff4022bd5bd7dd 15-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6d34aa3a5861cd8603c6a6a1a712fd19e40d10e4",
+  "prompts": {},
+  "sessions": {
+    "s_582df44d64a955": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2680c-53ff-7472-992f-e9141cb27043",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}
