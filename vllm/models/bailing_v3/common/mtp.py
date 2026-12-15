@@ -8,11 +8,8 @@ import torch
 import torch.nn as nn
 from transformers.configuration_utils import PreTrainedConfig
 
-from vllm.compilation.decorators import support_torch_compile
 from vllm.config import VllmConfig
-from vllm.model_executor.layers.fused_moe import (
-    fused_moe_make_expert_params_mapping,
-)
+from vllm.model_executor.layers.fused_moe import fused_moe_make_expert_params_mapping
 from vllm.model_executor.layers.layernorm import RMSNorm
 from vllm.model_executor.layers.linear import ReplicatedLinear
 from vllm.model_executor.layers.logits_processor import LogitsProcessor
@@ -25,14 +22,6 @@ from vllm.model_executor.model_loader.weight_utils import (
     default_weight_loader,
     maybe_remap_kv_scale_name,
 )
-from vllm.model_executor.models.bailing_moe_v3 import (
-    BailingMoeV3ForCausalLM,
-    BailingMoeV3MLAAttention,
-    BailingMoeV3MoE,
-    _configure_ling_fp8_quant_config,
-    _maybe_pad_block_fp8_shared_expert_checkpoint_tensor,
-    _maybe_remap_ling_mxfp4_weight_names,
-)
 from vllm.model_executor.models.interfaces import (
     MultiModalEmbeddings,
     SupportsMultiModalEmbeddings,
@@ -44,6 +33,14 @@ from vllm.model_executor.models.utils import (
     maybe_prefix,
 )
 from vllm.sequence import IntermediateTensors
+
+from .attention import BailingMoeV3MLAAttention
+from .model import BailingMoeV3ForCausalLM, BailingMoeV3MoE
+from .quantization import (
+    _configure_ling_fp8_quant_config,
+    _maybe_pad_block_fp8_shared_expert_checkpoint_tensor,
+    _maybe_remap_ling_mxfp4_weight_names,
+)
 
 
 class BailingMoeV3MTPSharedHead(nn.Module):
@@ -206,15 +203,6 @@ class BailingMoeV3MultiTokenPredictor(nn.Module):
         return self.logits_processor(head, mtp_layer.shared_head(hidden_states))
 
 
-@support_torch_compile(
-    dynamic_arg_dims={
-        "input_ids": 0,
-        "positions": -1,
-        "hidden_states": 0,
-        "intermediate_tensors": 0,
-        "inputs_embeds": 0,
-    }
-)
 class BailingMoeV3MTPModel(nn.Module, SupportsPP, SupportsMultiModalEmbeddings):
     hf_to_vllm_mapper = BailingMoeV3ForCausalLM.hf_to_vllm_mapper
 
