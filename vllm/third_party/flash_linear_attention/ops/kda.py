@@ -1101,6 +1101,7 @@ def chunk_gla_fwd_o_gk(
 
 @triton.heuristics(
     {
+        "FUSE_BETA": lambda args: args["raw_beta"] is not None,
         "HAS_BIAS": lambda args: args["g_bias"] is not None,
         "IS_VARLEN": lambda args: args["cu_seqlens"] is not None,
     }
@@ -1111,13 +1112,18 @@ def chunk_gla_fwd_o_gk(
         for BD in [32, 64]
         for num_warps in [2, 4, 8]
     ],
-    key=["H", "D", "BT", "IS_VARLEN"],
+    key=["H", "D", "BT", "IS_VARLEN", "FUSE_BETA"],
 )
 @triton.jit(do_not_specialize=["T"])
 def kda_gate_cumsum_fwd_kernel(
     g,
     A,
     y,
+    raw_beta,
+    beta_out,
+    stride_beta_batch,
+    stride_beta_token,
+    stride_beta_head,
     g_bias,
     cu_seqlens,
     chunk_indices,
@@ -1130,6 +1136,7 @@ def kda_gate_cumsum_fwd_kernel(
     D: tl.constexpr,
     BT: tl.constexpr,
     BD: tl.constexpr,
+    FUSE_BETA: tl.constexpr,
     HAS_BIAS: tl.constexpr,
     IS_VARLEN: tl.constexpr,
     USE_LOWER_BOUND: tl.constexpr,
@@ -1150,6 +1157,19 @@ def kda_gate_cumsum_fwd_kernel(
         bos = i_b * T
 
     o_t = i_t * BT + tl.arange(0, BT)
+    if FUSE_BETA:
+        # Only the first channel tile writes the beta for this head and chunk.
+        if i_d == 0:
+            if IS_VARLEN:
+                p_beta = raw_beta + (bos + o_t) * stride_beta_token
+            else:
+                p_beta = raw_beta + i_b * stride_beta_batch + o_t * stride_beta_token
+            logits = tl.load(p_beta + i_h * stride_beta_head, mask=o_t < T, other=0.0)
+            tl.store(
+                beta_out + (bos + o_t) * H + i_h,
+                tl.sigmoid(logits.to(tl.float32)),
+                mask=o_t < T,
+            )
     o_d = i_d * BD + tl.arange(0, BD)
     m_t = o_t < T
     m_d = o_d < D
@@ -1195,6 +1215,8 @@ def fused_kda_gate_chunk_cumsum(
     chunk_indices: torch.Tensor | None = None,
     chunk_size: int = FLA_CHUNK_SIZE,
     output_dtype: torch.dtype | None = torch.float,
+    raw_beta: torch.Tensor | None = None,
+    beta_out: torch.Tensor | None = None,
 ) -> torch.Tensor:
     if cu_seqlens is not None:
         assert raw_g.shape[0] == 1, (
@@ -1210,6 +1232,14 @@ def fused_kda_gate_chunk_cumsum(
         g_bias = g_bias.reshape(-1)
     y = torch.empty_like(raw_g, dtype=output_dtype or raw_g.dtype)
 
+    assert (raw_beta is None) == (beta_out is None)
+    if raw_beta is not None:
+        assert beta_out is not None and beta_out.dtype == torch.float32
+        assert raw_beta.device == beta_out.device == raw_g.device
+        assert raw_beta.shape == beta_out.shape == (B, T, H)
+        assert beta_out.is_contiguous()
+    strides = raw_beta.stride() if raw_beta is not None else (0, 0, 0)
+
     def grid(meta):
         return (cdiv(meta["D"], meta["BD"]), NT, B * H)
 
@@ -1217,6 +1247,11 @@ def fused_kda_gate_chunk_cumsum(
         g=raw_g,
         A=A_log,
         y=y,
+        raw_beta=raw_beta,
+        beta_out=beta_out,
+        stride_beta_batch=strides[0],
+        stride_beta_token=strides[1],
+        stride_beta_head=strides[2],
         g_bias=g_bias,
         cu_seqlens=cu_seqlens,
         chunk_indices=chunk_indices,
@@ -1243,13 +1278,15 @@ def _chunk_kda_fwd_with_cumulative_g(
     g: torch.Tensor,
     beta: torch.Tensor,
     scale: float,
-    initial_state: torch.Tensor,
+    initial_state: torch.Tensor | None,
     output_final_state: bool,
     cu_seqlens: torch.Tensor | None = None,
     chunk_indices: torch.Tensor | None = None,
     chunk_size: int = FLA_CHUNK_SIZE,
     checkpoint_state: torch.Tensor | None = None,
     checkpoint_offsets: torch.Tensor | None = None,
+    out: torch.Tensor | None = None,
+    chunk_offsets: torch.Tensor | None = None,
 ):
     # `g` must already be chunk-local cumulatively-summed AND scaled by
     # RCP_LN2 (so the downstream exp2-based kernels reproduce exp(g)).
@@ -1268,7 +1305,9 @@ def _chunk_kda_fwd_with_cumulative_g(
         chunk_size=chunk_size,
         output_dtype=torch.float32,
     )
-    A = solve_tril(A=A, cu_seqlens=cu_seqlens, output_dtype=k.dtype)
+    A = solve_tril(
+        A=A, cu_seqlens=cu_seqlens, chunk_indices=chunk_indices, output_dtype=k.dtype
+    )
     w, u, _, kg = recompute_w_u_fwd(
         k=k,
         v=v,
@@ -1288,18 +1327,20 @@ def _chunk_kda_fwd_with_cumulative_g(
         output_final_state=output_final_state,
         cu_seqlens=cu_seqlens,
         chunk_indices=chunk_indices,
+        chunk_offsets=chunk_offsets,
         use_exp2=True,
         checkpoint_state=checkpoint_state,
         checkpoint_offsets=checkpoint_offsets,
     )
     del w, u, kg
+    assert v_new is not None
     o = chunk_gla_fwd_o_gk(
         q=q,
         v=v_new,
         g=g,
         A=Aqk,
         h=h,
-        o=v,
+        o=v if out is None else out,
         scale=scale,
         cu_seqlens=cu_seqlens,
         chunk_indices=chunk_indices,
@@ -1363,19 +1404,30 @@ def chunk_kda_with_fused_gate_fwd(
     A_log: torch.Tensor,
     g_bias: torch.Tensor | None,
     scale: float,
-    initial_state: torch.Tensor,
+    initial_state: torch.Tensor | None,
     output_final_state: bool,
     lower_bound: float | None = None,
     cu_seqlens: torch.Tensor | None = None,
+    use_beta_sigmoid_in_kernel: bool = False,
+    checkpoint_state: torch.Tensor | None = None,
+    checkpoint_offsets: torch.Tensor | None = None,
+    out: torch.Tensor | None = None,
+    chunk_indices: torch.Tensor | None = None,
+    chunk_offsets: torch.Tensor | None = None,
 ):
     chunk_size = FLA_CHUNK_SIZE
-    chunk_indices = (
-        prepare_chunk_indices(cu_seqlens, chunk_size)
-        if cu_seqlens is not None
-        else None
-    )
+    if chunk_indices is None and cu_seqlens is not None:
+        chunk_indices = prepare_chunk_indices(cu_seqlens, chunk_size)
+    raw_beta = None
+    if use_beta_sigmoid_in_kernel:
+        raw_beta = beta
+        beta = torch.empty_like(
+            raw_beta, dtype=torch.float32, memory_format=torch.contiguous_format
+        )
     g = fused_kda_gate_chunk_cumsum(
         raw_g,
+        raw_beta=raw_beta,
+        beta_out=beta if use_beta_sigmoid_in_kernel else None,
         A_log=A_log,
         g_bias=g_bias,
         cu_seqlens=cu_seqlens,
@@ -1395,6 +1447,10 @@ def chunk_kda_with_fused_gate_fwd(
         cu_seqlens=cu_seqlens,
         chunk_indices=chunk_indices,
         chunk_size=chunk_size,
+        checkpoint_state=checkpoint_state,
+        checkpoint_offsets=checkpoint_offsets,
+        out=out,
+        chunk_offsets=chunk_offsets,
     )
 
 
@@ -1450,9 +1506,30 @@ def chunk_kda_with_fused_gate(
     lower_bound: float | None = None,
     use_qk_l2norm_in_kernel: bool = False,
     cu_seqlens: torch.Tensor | None = None,
+    use_beta_sigmoid_in_kernel: bool = False,
+    checkpoint_state: torch.Tensor | None = None,
+    checkpoint_offsets: torch.Tensor | None = None,
+    out: torch.Tensor | None = None,
+    chunk_indices: torch.Tensor | None = None,
+    chunk_offsets: torch.Tensor | None = None,
     **kwargs,
 ):
-    """Run chunk KDA from raw gate projection using fused gate+cumsum."""
+    """Fuse gate activation and chunk-local cumsum.
+
+    By default beta is preactivated. Set use_beta_sigmoid_in_kernel for raw
+    logits, including a strided view of a packed projection. Checkpoints store
+    one [H, V, K] state per sequence at an interior chunk boundary.
+    """
+    assert (checkpoint_offsets is None) == (checkpoint_state is None)
+    if checkpoint_state is not None:
+        n = len(cu_seqlens) - 1 if cu_seqlens is not None else q.size(0)
+        assert checkpoint_offsets is not None and checkpoint_offsets.shape == (n,)
+        assert checkpoint_state.shape == (n, q.size(2), v.size(3), k.size(3))
+        assert checkpoint_state.is_contiguous() and checkpoint_offsets.is_contiguous()
+        assert checkpoint_state.device == checkpoint_offsets.device == q.device
+    if out is not None:
+        assert out.shape == v.shape and out.is_contiguous()
+        assert out.dtype == v.dtype and out.device == v.device
     if scale is None:
         scale = k.shape[-1] ** -0.5
 
@@ -1465,13 +1542,19 @@ def chunk_kda_with_fused_gate(
         k=k,
         v=v.contiguous(),
         raw_g=raw_g.contiguous(),
-        beta=beta.contiguous(),
+        beta=beta if use_beta_sigmoid_in_kernel else beta.contiguous(),
         A_log=A_log,
         g_bias=g_bias,
         scale=scale,
         initial_state=initial_state.contiguous() if initial_state is not None else None,
         output_final_state=output_final_state,
         lower_bound=lower_bound,
+        use_beta_sigmoid_in_kernel=use_beta_sigmoid_in_kernel,
+        checkpoint_state=checkpoint_state,
+        checkpoint_offsets=checkpoint_offsets,
+        out=out,
+        chunk_indices=chunk_indices,
+        chunk_offsets=chunk_offsets,
         cu_seqlens=cu_seqlens,
     )
     return o, final_state
