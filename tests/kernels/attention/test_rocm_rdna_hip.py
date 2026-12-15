@@ -429,6 +429,17 @@ def test_rdna_valid_for_any_batch():
     assert 512 in backend.get_supported_head_sizes()
 
 
+@requires_gfx1151
+def test_rdna_prefers_built_page_size():
+    """Runs without --block-size get the pages the kernels are built for."""
+    from vllm.config.cache import CacheConfig
+    from vllm.v1.attention.backends import rocm_rdna_attn as rdna
+
+    backend = rdna.RocmRdnaAttentionBackend
+    assert backend.get_preferred_block_size(CacheConfig.DEFAULT_BLOCK_SIZE) == 16
+    assert any(v.page_size == 16 for v in hip.variants())
+
+
 # ---------------------------------------------------------------- prefill
 
 
@@ -1616,7 +1627,8 @@ def test_forward_passes_mm_ranges_to_the_decode_kernel(nseq):
     }.items():
         setattr(md, name, value)
     q = torch.zeros(2 * nseq, HQ, HEAD_DIM, dtype=torch.float16)
-    impl.forward(types.SimpleNamespace(), q, q, q, torch.empty(0), md, q.clone())
+    layer = types.SimpleNamespace(use_mm_prefix=True)
+    impl.forward(layer, q, q, q, torch.empty(0), md, q.clone())
     assert len(passed) == 1 and passed[0] is buf
 
 
