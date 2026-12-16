@@ -1,0 +1,70 @@
+tests/models/bailing_v3/__init__.py
+  s_76c90f73ad9bb0::t_13664dfb02a4c6 1-2
+.buildkite/test_areas/kernels.yaml
+  s_76c90f73ad9bb0::t_13664dfb02a4c6 795-798,810-813,1008-1011,1063
+  s_76c90f73ad9bb0::t_7e933da849d9d9 804
+tests/model_executor/test_bailing_mrope.py
+  s_76c90f73ad9bb0::t_69b94c853d9e4e 17,136
+tests/models/bailing_v3/test_kda.py
+  s_76c90f73ad9bb0::t_eb28581c8e9027 1-506
+tests/models/multimodal/processing/test_bailing_moe_v3_vl.py
+  s_76c90f73ad9bb0::t_b35b3aac1ace6d 13
+tests/models/multimodal/test_mapping.py
+  s_76c90f73ad9bb0::t_26f7e454575617 286
+tests/test_config.py
+  s_76c90f73ad9bb0::t_e19d239d288f83 1440-1445
+vllm/config/vllm.py
+  s_76c90f73ad9bb0::t_0a65868021e76f 110-112,177-179
+vllm/model_executor/models/ming_v3_asr.py
+  s_76c90f73ad9bb0::t_d561575bfa648a 62
+vllm/model_executor/models/registry.py
+  s_76c90f73ad9bb0::t_4df446853b9037 83,357,772
+vllm/models/bailing_v3/__init__.py
+  s_76c90f73ad9bb0::t_97ae47fe559667 1-12
+vllm/models/bailing_v3/common/__init__.py
+  s_76c90f73ad9bb0::t_95ae2b57a3f56c 1-2
+vllm/models/bailing_v3/common/attention.py
+  s_76c90f73ad9bb0::t_b2677478eaac37 1-256
+vllm/models/bailing_v3/common/kda.py
+  s_76c90f73ad9bb0::t_0567b9d88bd3c6 1-729
+vllm/models/bailing_v3/common/model.py
+  s_76c90f73ad9bb0::t_93002dbc7ffff7 22,49-50,57,59-65,405,495-497
+vllm/models/bailing_v3/common/mtp.py
+  s_76c90f73ad9bb0::t_2456be1b0840c9 12,37-44
+vllm/models/bailing_v3/common/multimodal.py
+  s_76c90f73ad9bb0::t_474bb8809701ea 23,32-33,42,47-48,54-75
+vllm/models/bailing_v3/common/ops/__init__.py
+  s_76c90f73ad9bb0::t_184116ca0b1709 1-2
+vllm/models/bailing_v3/common/ops/fused_recurrent.py
+  s_76c90f73ad9bb0::t_36dc3ee7d7f838 1-496
+vllm/models/bailing_v3/common/quantization.py
+  s_76c90f73ad9bb0::t_c49265644d6290 1-212
+vllm/models/bailing_v3/nvidia/__init__.py
+  s_76c90f73ad9bb0::t_8f60c815ffe992 1-2
+vllm/models/bailing_v3/nvidia/ops/__init__.py
+  s_76c90f73ad9bb0::t_029676e9dc346e 1-2
+vllm/models/bailing_v3/nvidia/ops/packed_conv.py
+  s_76c90f73ad9bb0::t_e00de91fb8f534 1-378
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f7fa1d6fc0a77509b22d0bd29fe051dc3acded7d",
+  "prompts": {},
+  "sessions": {
+    "s_76c90f73ad9bb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26e94-ecb6-76e3-b11a-d93ea2cb8b36",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_13664dfb02a4c6": 39,
+    "t_1a6c1d2ddc06f7": 34,
+    "t_4d62424373f95a": 11,
+    "t_ad7130d86edf73": 10
+  }
+}
