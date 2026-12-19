@@ -9,10 +9,7 @@ vLLM's parallel linear layers, MLA kernel, KDA kernel and fused MoE loader.
 """
 
 from collections.abc import Callable, Iterable
-from math import lcm
-from typing import TypeGuard
 
-import regex as re
 import torch
 import torch.nn as nn
 from transformers.configuration_utils import PreTrainedConfig
@@ -25,7 +22,6 @@ from vllm.config import (
 )
 from vllm.distributed import (
     get_pp_group,
-    get_tensor_model_parallel_world_size,
 )
 from vllm.logger import init_logger
 from vllm.model_executor.layers.activation import (
@@ -52,7 +48,6 @@ from vllm.model_executor.layers.mamba.mamba_utils import (
 )
 from vllm.model_executor.layers.powlu import powlu_mxfp8_quant
 from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
-from vllm.model_executor.layers.quantization.fp8 import Fp8Config
 from vllm.model_executor.layers.quantization.utils.quant_utils import (
     kMxfp8Dynamic,
 )
@@ -90,6 +85,12 @@ from vllm.transformers_utils.configs.bailing_moe_v3_vl import (
 
 from .attention import BailingMoeV3MLAAttention
 from .kda import BailingMoeV3KimiDeltaAttention
+from .quantization import (
+    _configure_ling_fp8_quant_config,
+    _get_block_fp8_mlp_padded_intermediate_size,
+    _maybe_pad_block_fp8_shared_expert_checkpoint_tensor,
+    _maybe_remap_ling_mxfp4_weight_names,
+)
 
 logger = init_logger(__name__)
 
@@ -123,183 +124,18 @@ def _get_layer_swiglu_limit(limit_list: list | None, layer_idx: int) -> float | 
     return float(limit)
 
 
-def _is_block_fp8_config(
-    quant_config: QuantizationConfig | None,
-) -> TypeGuard[Fp8Config]:
-    return (
-        isinstance(quant_config, Fp8Config)
-        and quant_config.weight_block_size is not None
-    )
 
 
-def _configure_ling_fp8_quant_config(
-    quant_config: QuantizationConfig | None,
-    config: PreTrainedConfig,
-) -> None:
-    if quant_config is None:
-        return
-    if quant_config.get_name() == "modelopt_mxfp8":
-        from vllm.model_executor.layers.quantization.modelopt import ModelOptMxFp8Config
-
-        if isinstance(quant_config, ModelOptMxFp8Config):
-            quant_config.ignored_layers_match_mode = "subtree"
-        return
-    if not _is_block_fp8_config(quant_config):
-        return
-
-    quant_config.ignored_layers_match_mode = (
-        "subtree" if is_bailing_max(config) else "suffix"
-    )
-    hf_quant_config = getattr(config, "quantization_config", None)
-    if hf_quant_config is None:
-        vllm_config = get_current_vllm_config_or_none()
-        model_config = getattr(vllm_config, "model_config", None)
-        hf_quant_config = getattr(
-            getattr(model_config, "hf_config", None), "quantization_config", None
-        )
-    if not isinstance(hf_quant_config, dict):
-        return
-
-    quant_config.is_scale_e8m0 = (  # type: ignore[attr-defined]
-        hf_quant_config.get("scale_fmt") == "ue8m0"
-    )
 
 
-_LING_MXFP4_WEIGHTS_MAPPER = WeightsMapper(
-    orig_to_new_regex={
-        re.compile(
-            r"(\.mlp\.experts\.\d+\."
-            r"(?:gate_proj|up_proj|down_proj)\.weight_scale)_inv$"
-        ): r"\1"
-    }
-)
 
 
-def _maybe_remap_ling_mxfp4_weight_names(
-    weights: Iterable[tuple[str, torch.Tensor]],
-    quant_config: QuantizationConfig | None,
-) -> Iterable[tuple[str, torch.Tensor]]:
-    """Map Ling's MXFP4 expert scales to Mxfp4MoEMethod parameters."""
-    if isinstance(quant_config, Fp8Config) and quant_config.store_dtype == "mxfp4":
-        return _LING_MXFP4_WEIGHTS_MAPPER.apply(weights)
-    return weights
 
 
-def _get_block_fp8_mlp_padded_intermediate_size(
-    quant_config: QuantizationConfig | None,
-    intermediate_size: int,
-    prefix: str,
-) -> int:
-    """Pad a block-FP8 MLP so each TP shard contains whole quant blocks."""
-    if not _is_block_fp8_config(quant_config):
-        return intermediate_size
-    block_size = quant_config.weight_block_size
-    assert block_size is not None
-
-    alignments: list[int] = []
-    if not quant_config.is_layer_excluded(f"{prefix}.gate_up_proj"):
-        alignments.append(int(block_size[0]))
-    if not quant_config.is_layer_excluded(f"{prefix}.down_proj"):
-        alignments.append(int(block_size[1]))
-    if not alignments:
-        return intermediate_size
-
-    tp_size = get_tensor_model_parallel_world_size()
-    tp_alignment = tp_size * lcm(*alignments)
-    return (intermediate_size + tp_alignment - 1) // tp_alignment * tp_alignment
 
 
-def _pad_block_fp8_mlp_checkpoint_tensor(
-    quant_config: QuantizationConfig,
-    name: str,
-    loaded_weight: torch.Tensor,
-    intermediate_size: int,
-    padded_intermediate_size: int,
-) -> torch.Tensor:
-    """Zero-pad an MLP checkpoint tensor on its intermediate dimension."""
-    if padded_intermediate_size == intermediate_size:
-        return loaded_weight
-
-    block_size = getattr(quant_config, "weight_block_size", None)
-    assert block_size is not None
-
-    if ".down_proj." in name:
-        if name.endswith(".bias"):
-            return loaded_weight
-        dim = 1
-        block = int(block_size[1])
-        logical_shards = 1
-    elif any(
-        projection in name
-        for projection in (".gate_proj.", ".up_proj.", ".gate_up_proj.")
-    ):
-        dim = 0
-        block = int(block_size[0])
-        logical_shards = 2 if ".gate_up_proj." in name else 1
-    else:
-        return loaded_weight
-
-    if name.endswith(".weight_scale_inv"):
-        expected_shard_size = (intermediate_size + block - 1) // block
-        target_shard_size = (padded_intermediate_size + block - 1) // block
-    elif name.endswith((".weight", ".bias")):
-        expected_shard_size = intermediate_size
-        target_shard_size = padded_intermediate_size
-    else:
-        return loaded_weight
-
-    current_size = loaded_weight.shape[dim]
-    if current_size % logical_shards != 0:
-        raise ValueError(
-            f"Cannot split {name} dimension {current_size} into "
-            f"{logical_shards} logical shards."
-        )
-    current_shard_size = current_size // logical_shards
-    if current_shard_size == target_shard_size:
-        return loaded_weight
-    if current_shard_size != expected_shard_size:
-        raise ValueError(
-            f"Cannot pad {name}: expected each logical intermediate dimension "
-            f"to be {expected_shard_size}, but got {current_shard_size}."
-        )
-
-    padded_shards: list[torch.Tensor] = []
-    for shard in loaded_weight.split(current_shard_size, dim=dim):
-        pad_shape = list(shard.shape)
-        pad_shape[dim] = target_shard_size - current_shard_size
-        padded_shards.extend([shard, shard.new_zeros(pad_shape)])
-    return torch.cat(padded_shards, dim=dim)
 
 
-def _maybe_pad_block_fp8_shared_expert_checkpoint_tensor(
-    quant_config: QuantizationConfig | None,
-    config: PreTrainedConfig,
-    name: str,
-    loaded_weight: torch.Tensor,
-) -> torch.Tensor:
-    if ".mlp.shared_experts." not in name:
-        return loaded_weight
-
-    shared_prefix = name.split(".shared_experts.", 1)[0] + ".shared_experts"
-    shared_intermediate = (
-        config.moe_shared_expert_intermediate_size * config.num_shared_experts
-    )
-    padded_shared_intermediate = _get_block_fp8_mlp_padded_intermediate_size(
-        quant_config,
-        shared_intermediate,
-        shared_prefix,
-    )
-    if padded_shared_intermediate == shared_intermediate:
-        return loaded_weight
-
-    assert quant_config is not None
-    return _pad_block_fp8_mlp_checkpoint_tensor(
-        quant_config,
-        name,
-        loaded_weight,
-        shared_intermediate,
-        padded_shared_intermediate,
-    )
 
 
 class BailingMoeV3MLP(nn.Module):

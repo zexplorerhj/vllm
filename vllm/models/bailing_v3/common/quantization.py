@@ -16,6 +16,7 @@ from vllm.model_executor.layers.quantization.base_config import QuantizationConf
 from vllm.model_executor.layers.quantization.fp8 import Fp8Config
 from vllm.model_executor.layers.quantization.utils.quant_utils import is_layer_skipped
 from vllm.model_executor.models.utils import WeightsMapper
+from vllm.transformers_utils.configs.bailing_moe_v3_vl import is_bailing_max
 from vllm.utils.math_utils import cdiv, round_up
 
 
@@ -32,10 +33,22 @@ def _configure_ling_fp8_quant_config(
     quant_config: QuantizationConfig | None,
     config: PreTrainedConfig,
 ) -> None:
+    if quant_config is None:
+        return
+    if quant_config.get_name() == "modelopt_mxfp8":
+        from vllm.model_executor.layers.quantization.modelopt import (
+            ModelOptMxFp8Config,
+        )
+
+        if isinstance(quant_config, ModelOptMxFp8Config):
+            quant_config.ignored_layers_match_mode = "subtree"
+        return
     if not _is_block_fp8_config(quant_config):
         return
 
-    quant_config.ignored_layers_match_mode = "suffix"
+    quant_config.ignored_layers_match_mode = (
+        "subtree" if is_bailing_max(config) else "suffix"
+    )
     hf_quant_config = getattr(config, "quantization_config", None)
     if hf_quant_config is None:
         vllm_config = get_current_vllm_config_or_none()
@@ -46,9 +59,7 @@ def _configure_ling_fp8_quant_config(
     if not isinstance(hf_quant_config, dict):
         return
 
-    e8m0 = hf_quant_config.get("scale_fmt") == "ue8m0"
-    setattr(quant_config, "is_scale_e8m0", e8m0)  # noqa: B010
-
+    quant_config.is_scale_e8m0 = hf_quant_config.get("scale_fmt") == "ue8m0"  # type: ignore[attr-defined]
     routed_quant_method = hf_quant_config.get("routed_experts_quant_method")
     if routed_quant_method is None:
         return
@@ -56,7 +67,6 @@ def _configure_ling_fp8_quant_config(
         raise ValueError(
             f"Unsupported routed experts quantization: {routed_quant_method!r}"
         )
-
     quant_config.store_dtype = "mxfp4"
 
 

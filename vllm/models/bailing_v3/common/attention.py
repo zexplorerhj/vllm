@@ -9,7 +9,6 @@ vLLM's parallel linear layers, MLA kernel, KDA kernel and fused MoE loader.
 """
 
 import copy
-from typing import TypeGuard
 
 import torch
 import torch.nn as nn
@@ -37,12 +36,13 @@ from vllm.model_executor.layers.mla import (
     MultiHeadLatentAttentionWrapper,
 )
 from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
-from vllm.model_executor.layers.quantization.fp8 import Fp8Config
 from vllm.model_executor.layers.rotary_embedding import get_rope
 from vllm.model_executor.layers.rotary_embedding.common import yarn_get_mscale
 from vllm.transformers_utils.configs.bailing_moe_v3_vl import (
     is_bailing_max,
 )
+
+from .quantization import _is_block_fp8_config
 
 logger = init_logger(__name__)
 
@@ -101,13 +101,6 @@ def _build_mla_rotary_embedding(
     )
 
 
-def _is_block_fp8_config(
-    quant_config: QuantizationConfig | None,
-) -> TypeGuard[Fp8Config]:
-    return (
-        isinstance(quant_config, Fp8Config)
-        and quant_config.weight_block_size is not None
-    )
 
 
 class _IdentityProjection(nn.Module):
