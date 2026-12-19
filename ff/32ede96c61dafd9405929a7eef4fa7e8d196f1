@@ -1,0 +1,40 @@
+tests/models/bailing/nvidia/test_csa_decode_selection.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 9-10
+  s_c97b465e7877d4::t_250efcb10783b0 11-13
+tests/models/bailing/nvidia/test_csa_decode_graph.py
+  s_c97b465e7877d4::t_a453164d764f21 266
+  s_c97b465e7877d4::t_8d13fd198dcd14 26,265,300-301,320,326
+tests/model_executor/test_bailing_mrope.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 25
+vllm/models/bailing_v3/nvidia/ops/csa_prefill.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 1-118
+tests/model_executor/test_ling_max_dspark.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 8
+vllm/models/bailing_v3/common/model.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 113,664
+  s_c97b465e7877d4::t_a453164d764f21 98-112
+tests/models/bailing/nvidia/test_csa_prefill.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 6-7,93
+vllm/models/bailing_v3/nvidia/ops/csa.py
+  s_c97b465e7877d4::t_8d13fd198dcd14 1-777
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "ff32ede96c61dafd9405929a7eef4fa7e8d196f1",
+  "prompts": {},
+  "sessions": {
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_8d13fd198dcd14": 15,
+    "t_a453164d764f21": 15
+  }
+}
