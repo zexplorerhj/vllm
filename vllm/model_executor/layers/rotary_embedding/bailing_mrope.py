@@ -249,8 +249,10 @@ class BailingMRotaryEmbedding(MRotaryEmbedding):
         is_neox_style: bool,
         dtype: torch.dtype,
         mrope_section: list[int],
+        fp32_cache: bool = False,
         **yarn_kwargs: Any,
     ) -> None:
+        self.fp32_cache = fp32_cache
         self.spatial_size = _validate_bailing_mrope_config(
             head_size, rotary_dim, mrope_section
         )
@@ -262,11 +264,20 @@ class BailingMRotaryEmbedding(MRotaryEmbedding):
             max_position_embeddings,
             base,
             is_neox_style,
-            dtype,
+            torch.float32 if fp32_cache else dtype,
             mrope_section=mrope_section,
             positions_factor=1,
             **yarn_kwargs,
         )
+        if fp32_cache:
+            self.apply_rotary_emb.enable_fp32_compute = True
+
+    def _match_cos_sin_cache_dtype(self, query: torch.Tensor) -> torch.Tensor:
+        if not self.fp32_cache:
+            return super()._match_cos_sin_cache_dtype(query)
+        if self.cos_sin_cache.device != query.device:
+            self.cos_sin_cache = self.cos_sin_cache.to(query.device)
+        return self.cos_sin_cache
 
     def select_cos_sin(
         self,

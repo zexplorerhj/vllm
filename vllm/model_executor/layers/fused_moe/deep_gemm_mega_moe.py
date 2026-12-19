@@ -55,15 +55,16 @@ class MegaMoEActivation:
     experts. `situ` is Kimi K3's SiTU with gate tanh scale `alpha` and
     linear tanh scale `beta`; `beta=0` leaves the linear branch unscaled.
     `relu2` is the non-gated `relu(x)²`: L1 has `intermediate_size` rows.
+    `powlu_3p5` is Ling Max's latent PowLU activation.
     """
 
-    name: Literal["swiglu", "situ", "relu2"] = "swiglu"
+    name: Literal["swiglu", "situ", "relu2", "powlu_3p5"] = "swiglu"
     clamp: float | None = None
     alpha: float = 1.0
     beta: float = 0.0
 
     def __post_init__(self) -> None:
-        if self.name not in ("swiglu", "situ", "relu2"):
+        if self.name not in ("swiglu", "situ", "relu2", "powlu_3p5"):
             raise ValueError(f"Unsupported MegaMoE activation {self.name!r}.")
         if not (math.isfinite(self.alpha) and math.isfinite(self.beta)):
             raise ValueError(f"MegaMoE activation scales must be finite: {self}.")
@@ -168,7 +169,7 @@ MEGA_MOE_MXFP4 = MegaMoEWeightFormat(
     routed=_MXFP4_WEIGHT,
     shared=(_MXFP8_WEIGHT,),
     hidden_quant=kMxfp8Dynamic,
-    activations=frozenset({"swiglu", "situ", "relu2"}),
+    activations=frozenset({"swiglu", "situ", "relu2", "powlu_3p5"}),
 )
 MEGA_MOE_MXFP8 = MegaMoEWeightFormat(
     name="mxfp8",
@@ -177,7 +178,7 @@ MEGA_MOE_MXFP8 = MegaMoEWeightFormat(
     routed=_MXFP8_WEIGHT,
     shared=(_MXFP8_WEIGHT,),
     hidden_quant=kMxfp8Dynamic,
-    activations=frozenset({"swiglu", "situ", "relu2"}),
+    activations=frozenset({"swiglu", "situ", "relu2", "powlu_3p5"}),
 )
 MEGA_MOE_NVFP4 = MegaMoEWeightFormat(
     name="nvfp4",

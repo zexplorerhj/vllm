@@ -33,6 +33,56 @@ class VerifyAndUpdateConfig:
         return
 
 
+class BailingModelConfig(VerifyAndUpdateConfig):
+    @staticmethod
+    def verify_and_update_model_config(model_config: "ModelConfig") -> None:
+        from vllm.transformers_utils.configs.bailing_moe_v3_vl import (
+            bailing_index_quant_group_size,
+            build_bailing_layer_types,
+            is_bailing_max,
+            normalize_bailing_expert_format,
+        )
+
+        text = model_config.hf_text_config
+        is_v3 = model_config.architecture in (
+            "BailingMoeV3ForCausalLM",
+            "BailingMoeV3VLForConditionalGeneration",
+        )
+        if is_v3 and is_bailing_max(text):
+            # Remote text configs may only export the group schedule.
+            text.layer_types = build_bailing_layer_types(
+                text.num_hidden_layers, text.layer_group_size, max_model=True
+            )
+            if getattr(text, "layers_block_type", None) is not None:
+                text.layers_block_type = None
+
+        if is_v3:
+            text.index_quant_group_size = bailing_index_quant_group_size(text)
+        ratio = getattr(text, "index_compress_ratio", None)
+        if (
+            is_v3
+            and getattr(text, "index_topk", None) is not None
+            and ratio
+            and ratio > 1
+        ):
+            # Sparse MLA uses the pool size to count the unfinished tail.
+            if getattr(text, "index_kpool", None) not in (None, ratio):
+                raise ValueError(
+                    "Ling CSA requires index_kpool == index_compress_ratio"
+                )
+            text.index_kpool = ratio
+
+        quant = model_config.model_arch_config.quantization_config
+        if quant is None or quant.get("routed_experts_quant_method") is None:
+            return
+        normalize_bailing_expert_format(quant)
+        # The checkpoint loader reads the HF config, including nested VL configs.
+        owner = model_config.hf_config
+        if getattr(owner, "quantization_config", None) is None:
+            owner = model_config.hf_text_config
+        owner.quantization_config = quant
+
+
 class AliceAIForCausalLMConfig(VerifyAndUpdateConfig):
     @staticmethod
     def verify_and_update_model_config(model_config: "ModelConfig") -> None:
@@ -2221,6 +2271,11 @@ class ZayaForCausalLMConfig(VerifyAndUpdateConfig):
 
 MODELS_CONFIG_MAP: dict[str, type[VerifyAndUpdateConfig]] = {
     "AliceAIForCausalLM": AliceAIForCausalLMConfig,
+    "BailingMoeV3ForCausalLM": BailingModelConfig,
+    "BailingMoeV3VLForConditionalGeneration": BailingModelConfig,
+    "BailingMoeV3MTPModel": BailingModelConfig,
+    "BailingMoeV25MTPModel": BailingModelConfig,
+    "BailingMoeV2_5ForCausalLM": BailingModelConfig,
     "ColBERTJinaRobertaModel": JinaRobertaModelConfig,
     "ColQwen3_5": ColQwen3_5Config,
     "D3ForSequenceClassification": D3ForSequenceClassificationConfig,

@@ -145,6 +145,8 @@ class K3DSparkDecoderLayer(nn.Module):
 
 
 class K3DSparkModel(nn.Module):
+    decoder_layer_cls = K3DSparkDecoderLayer
+
     def __init__(
         self,
         *,
@@ -174,7 +176,7 @@ class K3DSparkModel(nn.Module):
 
         self.layers = nn.ModuleList(
             [
-                K3DSparkDecoderLayer(
+                self.decoder_layer_cls(
                     vllm_config=vllm_config,
                     config=self.config,
                     layer_idx=layer_idx,
@@ -442,6 +444,7 @@ class K3DSparkModel(nn.Module):
 
 
 class K3DSparkForCausalLM(nn.Module):
+    model_cls = K3DSparkModel
     # The speculator this is a draft model of (see SpeculativeDraftModel).
     speculator_config_class = DSparkSpeculatorConfig
 
@@ -477,7 +480,7 @@ class K3DSparkForCausalLM(nn.Module):
                 orig_to_new_substr={"confidence_head": "confidence_head"}
             )
         target_layer_num = vllm_config.model_config.get_total_num_hidden_layers()
-        self.model = K3DSparkModel(
+        self.model = self.model_cls(
             vllm_config=vllm_config,
             start_layer_id=target_layer_num,
             prefix=maybe_prefix(prefix, "model"),

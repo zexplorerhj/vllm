@@ -35,6 +35,7 @@ class MoEActivation(Enum):
     SITU = "situ"
     SWIGLUOAI_UNINTERLEAVE = "swigluoai_uninterleave"
     SWIGLUSTEP = "swiglustep"
+    POWLU = "powlu"
 
     # Non-gated activations (no mul with gate) expect input of shape [..., d]
     # and produce output of shape [..., d].
@@ -85,6 +86,7 @@ _STR_ALIASES: dict[str, str] = {
 }
 
 _CUSTOM_OP_NAMES: dict[MoEActivation, str] = {
+    MoEActivation.POWLU: "powlu_and_mul",
     MoEActivation.SILU: "silu_and_mul",
     MoEActivation.GELU: "gelu_and_mul",
     MoEActivation.GELU_TANH: "gelu_tanh_and_mul",
@@ -122,6 +124,7 @@ def activation_without_mul(activation: str) -> str:
 
 _APPLY_MOE_ACTIVATIONS = frozenset(
     {
+        MoEActivation.POWLU,
         MoEActivation.SILU,
         MoEActivation.GELU,
         MoEActivation.GELU_TANH,
@@ -171,6 +174,7 @@ class ApplyMoEActivationConfig:
     beta: float = 0.0
     activation_situ_beta: float | None = None
     activation_situ_linear_beta: float | None = None
+    power_adaptive_m: float = 2.5
 
     @classmethod
     def from_configs(
@@ -194,6 +198,7 @@ class ApplyMoEActivationConfig:
             beta=0.0 if beta is None else beta,
             activation_situ_beta=moe_config.activation_situ_beta,
             activation_situ_linear_beta=moe_config.activation_situ_linear_beta,
+            power_adaptive_m=moe_config.power_adaptive_m,
         )
 
 
@@ -334,6 +339,39 @@ def apply_moe_activation(
         if activation_config is None
         else activation_config
     )
+
+    if activation == MoEActivation.POWLU:
+        from vllm.model_executor.layers.activation import powlu_and_mul
+        from vllm.triton_utils import HAS_TRITON
+
+        if config.clamp_limit is not None:
+            raise ValueError("PowLU does not support activation clipping")
+        _validate_moe_activation_shapes(
+            activation, output, input, expected_dim=input.dim()
+        )
+        if (
+            HAS_TRITON
+            and input.is_cuda
+            and input.device == output.device
+            and input.dtype == output.dtype == torch.bfloat16
+            and valid_token_counts is None
+            and input.is_contiguous()
+            and output.is_contiguous()
+            and not torch._C._overlaps(input, output)
+        ):
+            from vllm.model_executor.layers.powlu import powlu_mul_out
+
+            return powlu_mul_out(input, output, config.power_adaptive_m)
+
+        values = powlu_and_mul(input, config.power_adaptive_m)
+        if valid_token_counts is not None:
+            rows = torch.arange(input.shape[-2], device=input.device)
+            valid = rows < valid_token_counts.reshape(-1, 1)
+            if input.dim() == 2:
+                valid = valid.squeeze(0)
+            values = torch.where(valid.unsqueeze(-1), values, output)
+        output.copy_(values)
+        return output
 
     if valid_token_counts is not None:
         return _apply_moe_activation_masked(

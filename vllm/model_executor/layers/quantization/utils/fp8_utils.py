@@ -13,6 +13,7 @@ import torch
 import vllm.envs as envs
 from vllm import _custom_ops as ops
 from vllm.logger import init_logger
+from vllm.model_executor.layers.powlu import bf16_powlu_mul, bf16_powlu_table
 from vllm.model_executor.layers.quantization.utils.quant_utils import (
     QuantKey,
     amax_for_moe_activation_quant,
@@ -164,6 +165,7 @@ def _silu_mul_quant_fp8_packed_kernel(
     HAS_EXPERT_IDS: tl.constexpr,
     EXPERT_ALIGNMENT: tl.constexpr,
     RELU2: tl.constexpr = False,
+    powlu_table=None,
 ):
     GROUPS_PER_PACK: tl.constexpr = 4
     hidden_size: tl.constexpr = N if RELU2 else N // 2
@@ -243,11 +245,12 @@ def _silu_mul_quant_fp8_packed_kernel(
                 gate = tl.minimum(gate, clamp_limit)
                 up = tl.clamp(up, -clamp_limit, clamp_limit)
 
-            # Unified gated activation: silu == swigluoai with alpha=1, beta=0.
-            #   glu = gate * sigmoid(alpha * gate); y = (up + beta) * glu
-            glu = gate / (1.0 + tl.exp(-gate * alpha))
-            y = (up + beta) * glu
-            # Round through bf16 to match unfused precision path
+            # Unified gated activation, with Ling PowLU as an optional table lookup.
+            if powlu_table is not None:
+                y = bf16_powlu_mul(gate.to(tl.bfloat16), up, powlu_table)
+            else:
+                glu = gate / (1.0 + tl.exp(-gate * alpha))
+                y = (up + beta) * glu
             y = y.to(tl.bfloat16).to(tl.float32)
 
             absmax = tl.max(tl.abs(y), axis=2)
@@ -257,6 +260,9 @@ def _silu_mul_quant_fp8_packed_kernel(
 
             y_q = tl.clamp(y / scale[:, :, None], fp8_min, fp8_max)
             scale_byte = tl.clamp(exponent + 127.0, 0.0, 255.0).to(tl.int32)
+            if powlu_table is not None:
+                group_idx = pack_tile * groups_per_cta + tl.arange(0, groups_per_cta)
+                scale_byte = tl.where(group_idx[None, :] < GROUPS_PER_ROW, scale_byte, 0)
 
         y_q_flat = tl.reshape(y_q, (BLOCK_M, elems_per_cta))
         tl.store(
@@ -296,6 +302,7 @@ def silu_mul_quant_fp8_packed_triton(
     expert_alignment: int = 0,
     expert_ids: torch.Tensor | None = None,
     relu2: bool = False,
+    powlu_m: float | None = None,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     """Fuse activation and FP8 quantization, optionally skipping expert padding.
 
@@ -394,6 +401,9 @@ def silu_mul_quant_fp8_packed_triton(
         HAS_EXPERT_IDS=expert_ids is not None,
         EXPERT_ALIGNMENT=expert_alignment,
         RELU2=relu2,
+        powlu_table=bf16_powlu_table(input.device, powlu_m)
+        if powlu_m is not None
+        else None,
         num_warps=num_warps,
         num_stages=num_stages,
     )
@@ -1740,3 +1750,7 @@ def dequantize_fp8_moe_weights(
             w13_s = w13_s.reshape(n_exp * shards, w13_b.shape[1], 1)
             w2_s = w2_s.reshape(n_exp, w2.shape[1], 1)
         yield experts, dequant(w13_b, w13_s).reshape(w13.shape), dequant(w2, w2_s)
+
+
+# DeepGEMM uses the generic name for gated activation plus quantization.
+gated_mul_quant_fp8_packed_triton = silu_mul_quant_fp8_packed_triton

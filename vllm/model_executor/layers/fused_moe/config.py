@@ -1413,6 +1413,9 @@ class FusedMoEConfig:
     activation_situ_beta: float | None = None
     activation_situ_linear_beta: float | None = None
 
+    # Ling's exponent parameter for the positive branch of PowLU.
+    power_adaptive_m: float = 2.5
+
     max_capture_size: int = 0
 
     # Set by __post_init__

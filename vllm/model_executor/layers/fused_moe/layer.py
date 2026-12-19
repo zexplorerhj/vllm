@@ -116,6 +116,7 @@ def FusedMoEFactory(
     swiglu_alpha: float | None = None,
     swiglu_beta: float | None = None,
     activation_situ_beta: float | None = None,
+    power_adaptive_m: float = 2.5,
     activation_situ_linear_beta: float | None = None,
     qat_activation_key: QuantKey | None = None,
     e_score_correction_bias: torch.Tensor | None = None,
@@ -190,6 +191,7 @@ def FusedMoEFactory(
         routed_scaling_factor: Scaling factor applied to topk_weights or output
         swiglu_limit: SwiGLU activation limit
         activation_situ_beta: SituGLU activation beta
+        power_adaptive_m: Positive exponent parameter for Ling PowLU.
         activation_situ_linear_beta: SituGLU linear beta
         qat_activation_key: Activation quantization scheme the experts were
             trained against, for checkpoints that do not record it
@@ -423,6 +425,7 @@ def FusedMoEFactory(
         swiglu_alpha=swiglu_alpha,
         swiglu_beta=swiglu_beta,
         activation_situ_beta=activation_situ_beta,
+        power_adaptive_m=power_adaptive_m,
         activation_situ_linear_beta=activation_situ_linear_beta,
         qat_activation_key=qat_activation_key,
         max_capture_size=vllm_config.compilation_config.max_cudagraph_capture_size,

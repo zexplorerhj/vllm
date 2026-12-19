@@ -211,6 +211,10 @@ class QuantizationConfig(ABC):
         except ValueError:
             return default
 
+    def is_layer_excluded(self, prefix: str) -> bool:
+        """Whether the config explicitly excludes a module by name."""
+        return False
+
     @abstractmethod
     def get_quant_method(
         self, layer: torch.nn.Module, prefix: str

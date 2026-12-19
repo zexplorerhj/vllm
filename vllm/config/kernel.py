@@ -474,7 +474,7 @@ class KernelConfig:
     # TODO(roberto): Remove after registered CuTeDSL warmups are migrated
     # to the shared JIT warmup infrastructure.
     # https://github.com/vllm-project/vllm/pull/47451
-    enable_cutedsl_warmup: bool = True
+    enable_cutedsl_warmup: bool = False
     """Deprecated: run legacy CuTeDSL warmup providers."""
 
     enable_jit_warmup: bool = True

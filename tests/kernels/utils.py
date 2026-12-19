@@ -11,7 +11,6 @@ from torch._prims_common import TensorLikeType
 
 from tests.kernels.quant_utils import native_w8a8_block_matmul
 from vllm.model_executor.custom_op import op_registry
-from vllm.model_executor.layers.activation import SiluAndMul
 from vllm.model_executor.layers.fused_moe.activation import MoEActivation
 from vllm.model_executor.layers.fused_moe.utils import moe_kernel_quantize_input
 
@@ -214,6 +213,7 @@ def torch_experts(
     swiglu_limit: float | None = None,
     swiglu_alpha: float | None = None,
     swiglu_beta: float | None = None,
+    power_adaptive_m: float = 2.5,
 ) -> torch.Tensor:
     assert (
         global_num_experts == -1
@@ -258,7 +258,9 @@ def torch_experts(
     f32 = torch.float32
 
     act = op_registry[activation.custom_op_name]
-    if activation == MoEActivation.SITU and activation_situ_beta is not None:
+    if activation == MoEActivation.POWLU:
+        act_kwargs = {"m": power_adaptive_m}
+    elif activation == MoEActivation.SITU and activation_situ_beta is not None:
         act_kwargs = {
             "beta": activation_situ_beta,
             "linear_beta": activation_situ_linear_beta,
@@ -274,6 +276,7 @@ def torch_experts(
     else:
         act_kwargs = {}
 
+    apply_activation = act(**act_kwargs)
     for i in range(num_experts):
         mask = topk_ids == i
         if mask.sum():
@@ -281,13 +284,13 @@ def torch_experts(
                 tmp1 = a[mask] @ w1[i].transpose(0, 1)
                 if b_bias1 is not None:
                     tmp1 = tmp1 + b_bias1[i].view(1, -1).to(tmp1.dtype)
-                tmp2 = act(**act_kwargs)(tmp1)
+                tmp2 = apply_activation(tmp1)
                 out[mask] = tmp2 @ w2[i].transpose(0, 1)
                 if b_bias2 is not None:
                     out[mask] = out[mask] + b_bias2[i].view(1, -1).to(tmp1.dtype)
             elif quant_input_only:
                 tmp1 = a[mask] @ w1[i].transpose(0, 1)
-                tmp2 = SiluAndMul()(tmp1)
+                tmp2 = apply_activation(tmp1)
                 tmp2, tmp2_scale = moe_kernel_quantize_input(
                     tmp2, None, quant_dtype, per_act_token_quant
                 )
@@ -306,7 +309,7 @@ def torch_experts(
                 )
                 if b_bias1 is not None:
                     tmp1 = tmp1 + b_bias1[i].view(1, -1).to(tmp1.dtype)
-                tmp2 = SiluAndMul()(tmp1)
+                tmp2 = apply_activation(tmp1)
                 tmp2, b_scale = moe_kernel_quantize_input(
                     tmp2, a2_scale, quant_dtype, per_act_token_quant, block_shape
                 )
@@ -330,7 +333,7 @@ def torch_experts(
                 if b_bias1 is not None:
                     tmp1 = tmp1 + b_bias1[i].view(1, -1).to(out.dtype)
 
-                tmp2 = act(**act_kwargs)(tmp1).to(out.dtype)
+                tmp2 = apply_activation(tmp1).to(out.dtype)
 
                 tmp2, b_scale = moe_kernel_quantize_input(
                     tmp2, a2_scale, quant_dtype, per_act_token_quant, block_shape

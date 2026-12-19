@@ -499,6 +499,9 @@ def test_activation(
 
 HUMMING_ACTIVATION_CASES = MOE_ACTIVATION_CASES + [
     pytest.param(MoEActivation.RELU2, ApplyMoEActivationConfig(), id="relu2"),
+    pytest.param(
+        MoEActivation.POWLU, ApplyMoEActivationConfig(power_adaptive_m=3.5), id="powlu"
+    ),
 ]
 HUMMING_ACTIVATION_CASES += [
     pytest.param(
@@ -511,6 +514,51 @@ HUMMING_ACTIVATION_CASES += [
     )
     for linear_beta in (None, 0.0, -1.0)
 ]
+
+
+@pytest.mark.skipif(not current_platform.is_cuda(), reason="Humming requires CUDA")
+def test_humming_powlu_mxfp8_quantization():
+    pytest.importorskip("humming")
+    if not current_platform.is_device_capability_family(100):
+        pytest.skip("Blackwell MXFP4 W4A8")
+    from humming import dtypes
+    from humming.config import LayerConfig
+
+    from vllm.model_executor.layers.activation import powlu_and_mul
+    from vllm.model_executor.layers.quantization.utils.humming.activation import (
+        get_humming_activation,
+    )
+    from vllm.utils.humming import may_process_input
+
+    config = LayerConfig(
+        shape_n=3584,
+        shape_k=640,
+        num_experts=8,
+        a_dtype=dtypes.float8e4m3,
+        b_dtype=dtypes.float4e2m1,
+        c_dtype=dtypes.bfloat16,
+        as_dtype=dtypes.float8e8m0,
+        bs_dtype=dtypes.float8e8m0,
+        input_scale_group_size=32,
+        weight_scale_group_size=32,
+    )
+    x = torch.randn(
+        64,
+        1280,
+        device="cuda",
+        dtype=torch.bfloat16,
+        generator=torch.Generator(device="cuda").manual_seed(194),
+    )
+    activation = get_humming_activation(
+        MoEActivation.POWLU,
+        ApplyMoEActivationConfig(power_adaptive_m=3.5),
+        input_dtype=x.dtype,
+    )
+    q, scales, _ = may_process_input(config, x, **activation)
+    ref, ref_scales, _ = may_process_input(config, powlu_and_mul(x, 3.5))
+    # All 20 scale bytes per row are used at width 640.
+    torch.testing.assert_close(q.view(torch.uint8), ref.view(torch.uint8))
+    torch.testing.assert_close(scales.view(torch.uint8), ref_scales.view(torch.uint8))
 
 
 @pytest.mark.skipif(not current_platform.is_cuda(), reason="Humming requires CUDA")
@@ -545,7 +593,7 @@ def test_humming_activation_matches_framework(
         x,
         quant_mode="none",
         hadamard_block_size=0,
-        **get_humming_activation(activation, activation_config),
+        **get_humming_activation(activation, activation_config, input_dtype=dtype),
     )
     expected = torch.empty(num_tokens, d, dtype=dtype, device=x.device)
     if activation == MoEActivation.RELU2:

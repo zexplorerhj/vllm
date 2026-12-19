@@ -12,6 +12,56 @@ from typing import Any
 from transformers.configuration_utils import PreTrainedConfig
 
 
+def bailing_index_quant_group_size(config: PreTrainedConfig) -> int:
+    """Resolve index Q/K activation scales independently of weight quantization."""
+    field = "index_quant_group_size"
+    alias = "ling_csa_index_quant_group_size"
+    legacy = getattr(config, alias, 128)
+    group = getattr(config, field, legacy)
+    for value in (group, legacy):
+        if not isinstance(value, int) or value not in (32, 128):
+            raise ValueError(f"{field} must be 32 or 128, got {value!r}")
+    if hasattr(config, alias) and group != legacy:
+        raise ValueError(f"Conflicting {field} and {alias}")
+    if group == 32 and not (
+        getattr(config, "index_topk", None)
+        and (getattr(config, "index_compress_ratio", None) or 0) > 1
+    ):
+        raise ValueError(f"{field}=32 requires Ling CSA")
+    return group
+
+
+def normalize_bailing_expert_format(quant: dict[str, Any]) -> None:
+    """Translate Ling's routed expert format to the selected FP8 backend."""
+    if quant["quant_method"] in ("mxfp8", "modelopt_mxfp8"):
+        key, value = "moe_quant_algo", "MXFP4"
+    elif quant["quant_method"] == "fp8" and quant.get("weight_block_size") is not None:
+        key, value = "store_dtype", "mxfp4"
+    else:
+        return
+
+    expected = {
+        "routed_experts_quant_method": ("mxfp4",),
+        "routed_experts_weight_dtype": ("e2m1", "fp4", "float4_e2m1fn"),
+        "routed_experts_scale_dtype": ("e8m0", "ue8m0", "float8_e8m0fnu"),
+    }
+    for field, allowed in expected.items():
+        if str(quant.get(field, allowed[0])).lower() not in allowed:
+            raise ValueError(f"Unsupported {field}: {quant[field]!r}")
+    if (
+        quant.get("routed_experts_group_size", 32) != 32
+        or quant.get("is_fp4_experts", True) is not True
+    ):
+        raise ValueError(
+            "routed_experts_quant_method=mxfp4 requires FP4 experts with group size 32"
+        )
+    for field in (key, "expert_dtype") if key == "store_dtype" else (key,):
+        if quant.get(field) is not None and str(quant[field]).lower() != "mxfp4":
+            raise ValueError(f"Conflicting routed_experts_quant_method and {field}")
+    quant[key] = value
+    del quant["routed_experts_quant_method"]
+
+
 def _normalize_mrope_parameters(
     config: PreTrainedConfig,
     mrope_section: list[int],
@@ -27,24 +77,61 @@ def _normalize_mrope_parameters(
 
     if "rope_type" not in rope_parameters and "type" not in rope_parameters:
         rope_parameters["rope_type"] = "default"
+    if rope_parameters.get("rope_type") == "video_rope":
+        # This checkpoint spells the Bailing VideoRoPE axis layout as a type.
+        # Its frequency schedule is the unscaled schedule for both MLA and CSA.
+        rope_parameters["rope_type"] = "default"
+        rope_parameters.setdefault("video_rope", True)
     rope_parameters.setdefault("rope_theta", getattr(config, "rope_theta", 10_000))
     rope_parameters["mrope_section"] = list(mrope_section)
     config.rope_parameters = rope_parameters
 
 
-def _build_layer_types(
+def is_bailing_max(config: PreTrainedConfig) -> bool:
+    return bool(
+        getattr(config, "use_attention_residual", False)
+        or getattr(config, "use_latent_moe", False)
+    )
+
+
+def bailing_is_kda_layer(
+    layer: int, group_size: int | list[int], depth: int, *, max_model: bool = False
+) -> bool:
+    if isinstance(group_size, list):
+        if len(group_size) != depth:
+            raise ValueError("layer_group_size must describe every decoder layer")
+        return group_size[layer] == 1
+    if group_size <= 0:
+        return False
+    if (layer + 1) % group_size == 0:
+        return False
+    # Earlier Bailing checkpoints put MLA throughout the trailing short group.
+    return layer != depth - 1 if max_model else layer < depth // group_size * group_size
+
+
+def build_bailing_layer_types(
     num_hidden_layers: int,
-    layer_group_size: int,
+    layer_group_size: int | list[int],
+    *,
+    max_model: bool,
 ) -> list[str]:
-    if layer_group_size <= 0:
+    if isinstance(layer_group_size, list):
+        if len(layer_group_size) != num_hidden_layers or any(
+            type(kind) is not int or kind not in (0, 1) for kind in layer_group_size
+        ):
+            raise ValueError(
+                "Bailing V3 VL layer_group_size must contain one 0/1 per layer"
+            )
+    elif layer_group_size <= 0:
         raise ValueError(
             f"Bailing V3 VL layer_group_size must be positive, got {layer_group_size}"
         )
 
-    grouped_layers = num_hidden_layers // layer_group_size * layer_group_size
     return [
         "linear_attention"
-        if ((layer_idx + 1) % layer_group_size != 0 and layer_idx < grouped_layers)
+        if bailing_is_kda_layer(
+            layer_idx, layer_group_size, num_hidden_layers, max_model=max_model
+        )
         else "full_attention"
         for layer_idx in range(num_hidden_layers)
     ]
@@ -98,7 +185,7 @@ class BailingMoeV3TextConfig(PreTrainedConfig):
         mtp_loss_scaling_factor: float = 0,
         moe_router_enable_expert_bias: bool = True,
         routed_scaling_factor: float = 1.0,
-        layer_group_size: int = 5,
+        layer_group_size: int | list[int] = 5,
         layer_types: list[str] | None = None,
         layers_block_type: list[str] | None = None,
         kv_lora_rank: int = 512,
@@ -189,9 +276,12 @@ class BailingMoeV3TextConfig(PreTrainedConfig):
         self.kda_lower_bound = kda_lower_bound
         self.short_conv_kernel_size = short_conv_kernel_size
 
-        expected_layer_types = _build_layer_types(
+        expected_layer_types = build_bailing_layer_types(
             num_hidden_layers,
             layer_group_size,
+            max_model=bool(
+                kwargs.get("use_attention_residual") or kwargs.get("use_latent_moe")
+            ),
         )
         if layers_block_type is not None:
             legacy_type_mapping = {

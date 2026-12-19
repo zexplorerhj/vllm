@@ -13,22 +13,46 @@ import torch.nn as nn
 from transformers import AutoProcessor, BatchFeature
 
 from vllm.config import VllmConfig
+from vllm.config.multimodal import MultiModalDummyOptions
+from vllm.inputs import MultiModalDataDict
 from vllm.model_executor.layers.linear import (
     ColumnParallelLinear,
     RowParallelLinear,
 )
 from vllm.model_executor.layers.quantization import QuantizationConfig
-from vllm.model_executor.layers.quantization.fp8 import Fp8Config
 from vllm.model_executor.layers.rotary_embedding import get_rope
+from vllm.model_executor.models.module_mapping import MultiModelKeys
+from vllm.multimodal import MULTIMODAL_REGISTRY
+from vllm.multimodal.inputs import (
+    MultiModalFeatureSpec,
+    MultiModalFieldConfig,
+    MultiModalKwargsItem,
+    MultiModalKwargsItems,
+)
+from vllm.multimodal.parse import MultiModalDataItems, VideoProcessorItems
+from vllm.multimodal.processing import (
+    BaseMultiModalProcessor,
+    PromptReplacement,
+    PromptUpdate,
+    PromptUpdateDetails,
+)
+from vllm.multimodal.processing.processor import (
+    MultiModalPromptUpdates,
+    PlaceholderFeaturesInfo,
+)
+from vllm.sequence import IntermediateTensors
+
+from .model import BailingMoeV3ForCausalLM, _configure_ling_fp8_quant_config
 from vllm.model_executor.models.interfaces import (
     HasInnerState,
     IsHybrid,
     MultiModalEmbeddings,
+    SupportsEagle3,
     SupportsMRoPE,
     SupportsMultiModal,
     SupportsPP,
+    _require_is_multimodal,
 )
-from vllm.model_executor.models.module_mapping import MultiModelKeys
 from vllm.model_executor.models.qwen2_5_vl import (
     Qwen2_5_VLDummyInputsBuilder,
     Qwen2_5_VLImageEmbeddingInputs,
@@ -47,30 +71,10 @@ from vllm.model_executor.models.qwen3_vl import Qwen3_VisionTransformer
 from vllm.model_executor.models.utils import (
     AutoWeightsLoader,
     WeightsMapper,
+    _merge_multimodal_embeddings,
     maybe_prefix,
 )
 from vllm.model_executor.models.vision import run_dp_sharded_mrope_vision_model
-from vllm.multimodal import MULTIMODAL_REGISTRY
-from vllm.multimodal.inputs import (
-    MultiModalFeatureSpec,
-    MultiModalFieldConfig,
-    MultiModalKwargsItem,
-    MultiModalKwargsItems,
-)
-from vllm.multimodal.parse import ImageSize, MultiModalDataItems, VideoProcessorItems
-from vllm.multimodal.processing import (
-    BaseMultiModalProcessor,
-    PromptReplacement,
-    PromptUpdate,
-    PromptUpdateDetails,
-)
-from vllm.multimodal.processing.processor import (
-    MultiModalPromptUpdates,
-    PlaceholderFeaturesInfo,
-)
-from vllm.sequence import IntermediateTensors
-
-from .model import BailingMoeV3ForCausalLM
 
 IMAGE_TOKEN = "<|image_pad|>"
 IMAGE_PLACEHOLDER = f"<|vision_start|>{IMAGE_TOKEN}<|vision_end|>"
@@ -159,6 +163,9 @@ class BailingMoeV3VLProcessingInfo(Qwen2VLProcessingInfo):
             allow_missing_mm_embeddings=self.allow_missing_mm_embeddings,
         )
 
+    def get_supported_mm_limits(self) -> Mapping[str, int | None]:
+        return {"image": None, "video": None}
+
     def get_supported_mm_processor_kwargs(self) -> dict[str, set[str]]:
         processor = self.get_hf_processor()
         kwargs = get_type_hints(processor.valid_processor_kwargs)
@@ -169,11 +176,15 @@ class BailingMoeV3VLProcessingInfo(Qwen2VLProcessingInfo):
             "videos_kwargs": vision_kwargs,
         }
 
-    def _get_video_size_with_most_features(self, use_hints: bool = True) -> ImageSize:
-        return self.get_image_size_with_most_features()
-
-    def _get_video_default_size(self) -> Mapping[str, int]:
-        return self.get_image_processor().size
+    def get_mm_max_tokens_per_item(
+        self,
+        seq_len: int,
+        mm_counts: Mapping[str, int],
+    ) -> Mapping[str, int]:
+        return {
+            "image": self.get_max_image_tokens(),
+            "video": self.get_max_video_tokens(seq_len, mm_counts),
+        }
 
 
 class BailingMoeV3VLDummyInputsBuilder(Qwen2_5_VLDummyInputsBuilder):
@@ -181,6 +192,31 @@ class BailingMoeV3VLDummyInputsBuilder(Qwen2_5_VLDummyInputsBuilder):
         num_images = mm_counts.get("image", 0)
         num_videos = mm_counts.get("video", 0)
         return IMAGE_PLACEHOLDER * num_images + VIDEO_PLACEHOLDER * num_videos
+
+    def get_dummy_mm_data(
+        self,
+        seq_len: int,
+        mm_counts: Mapping[str, int],
+        mm_options: MultiModalDummyOptions,
+    ) -> MultiModalDataDict:
+        target_width, target_height = self.info.get_image_size_with_most_features()
+        return {
+            "image": self._get_dummy_images(
+                width=target_width,
+                height=target_height,
+                num_images=mm_counts.get("image", 0),
+                overrides=mm_options.get("image"),
+            ),
+            "video": self._get_dummy_videos(
+                width=target_width,
+                height=target_height,
+                num_frames=self.info.get_num_frames_with_most_features(
+                    seq_len, mm_counts.get("video", 0)
+                ),
+                num_videos=mm_counts.get("video", 0),
+                overrides=mm_options.get("video"),
+            ),
+        }
 
 
 class BailingMoeV3VLMultiModalProcessor(BaseMultiModalProcessor[Qwen2VLProcessingInfo]):
@@ -383,10 +419,7 @@ class BailingMoeV3VisionTransformer(Qwen3_VisionTransformer):
         prefix: str = "",
     ) -> None:
         # Honor whole-tower exclusions before the parent creates linear layers.
-        if (
-            isinstance(quant_config, Fp8Config)
-            and prefix in quant_config.ignored_layers
-        ):
+        if quant_config is not None and quant_config.is_layer_excluded(prefix):
             quant_config = None
 
         super().__init__(
@@ -429,10 +462,7 @@ class BailingMoeV3VLProjector(nn.Module):
         disable_tp: bool = False,
     ) -> None:
         super().__init__()
-        if (
-            isinstance(quant_config, Fp8Config)
-            and prefix in quant_config.ignored_layers
-        ):
+        if quant_config is not None and quant_config.is_layer_excluded(prefix):
             quant_config = None
 
         self.linear_fc1 = ColumnParallelLinear(
@@ -494,6 +524,7 @@ class BailingMoeV3VLForConditionalGeneration(
     IsHybrid,
     SupportsMultiModal,
     SupportsPP,
+    SupportsEagle3,
     SupportsMRoPE,
 ):
     """Native vLLM wrapper for `BailingMoeV3VLConfig` checkpoints."""
@@ -554,6 +585,7 @@ class BailingMoeV3VLForConditionalGeneration(
         vision_config = config.vision_config
         text_config = config.text_config
         quant_config = vllm_config.quant_config
+        _configure_ling_fp8_quant_config(quant_config, text_config)
 
         self.config = config
         self.model_config = vllm_config.model_config
@@ -581,6 +613,7 @@ class BailingMoeV3VLForConditionalGeneration(
             self.language_model = BailingMoeV3ForCausalLM(
                 vllm_config=vllm_config.with_hf_config(text_config),
                 prefix=maybe_prefix(prefix, "language_model"),
+                defer_weight_validation=True,
             )
 
         self.make_empty_intermediate_tensors = (
@@ -674,6 +707,27 @@ class BailingMoeV3VLForConditionalGeneration(
                 embeddings += self._process_vision_input(vision_input, modality)
         return embeddings
 
+    def embed_input_ids(
+        self,
+        input_ids: torch.Tensor,
+        multimodal_embeddings: MultiModalEmbeddings | None = None,
+        *,
+        is_multimodal: torch.Tensor | None = None,
+    ) -> torch.Tensor:
+        inputs_embeds = self._embed_text_input_ids(
+            input_ids,
+            self.language_model.embed_input_ids,
+            is_multimodal=is_multimodal,
+        )
+        if multimodal_embeddings is None or len(multimodal_embeddings) == 0:
+            return inputs_embeds
+
+        return _merge_multimodal_embeddings(
+            inputs_embeds=inputs_embeds,
+            multimodal_embeddings=multimodal_embeddings,
+            is_multimodal=_require_is_multimodal(is_multimodal),
+        )
+
     def get_mrope_input_positions(
         self,
         input_tokens: list[int],
@@ -690,7 +744,7 @@ class BailingMoeV3VLForConditionalGeneration(
         intermediate_tensors: IntermediateTensors | None = None,
         inputs_embeds: torch.Tensor | None = None,
         **kwargs: object,
-    ) -> torch.Tensor | IntermediateTensors:
+    ) -> torch.Tensor | tuple[torch.Tensor, list[torch.Tensor]] | IntermediateTensors:
         if intermediate_tensors is not None:
             inputs_embeds = None
         return self.language_model(
@@ -705,7 +759,14 @@ class BailingMoeV3VLForConditionalGeneration(
 
     def load_weights(self, weights: Iterable[tuple[str, torch.Tensor]]) -> set[str]:
         loader = AutoWeightsLoader(self)
-        return loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+        try:
+            loaded = loader.load_weights(weights, mapper=self.hf_to_vllm_mapper)
+            self.language_model.validate_ling_max_weights(
+                loaded, prefix="language_model"
+            )
+            return loaded
+        finally:
+            self.language_model.reset_mla_load_state()
 
     def get_mm_mapping(self) -> MultiModelKeys:
         return MultiModelKeys.from_string_field(

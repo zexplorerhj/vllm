@@ -26,12 +26,10 @@ from vllm.model_executor.layers.fused_moe.topk_weight_and_reduce import (
 )
 from vllm.model_executor.layers.fused_moe.utils import _resize_cache
 from vllm.model_executor.layers.quantization.utils.fp8_utils import (
+    gated_mul_quant_fp8_packed_triton,
     per_token_group_quant_fp8,
     per_token_group_quant_fp8_packed_for_deepgemm,
     silu_mul_per_token_group_quant_fp8_colmajor,
-)
-from vllm.model_executor.layers.quantization.utils.fp8_utils import (
-    silu_mul_quant_fp8_packed_triton as fused_silu_mul_fp8_quant_packed,
 )
 from vllm.model_executor.layers.quantization.utils.quant_utils import (
     QuantKey,
@@ -226,6 +224,7 @@ class DeepGemmExperts(mk.FusedMoEExpertsModular):
         # (gate = first half, up = second half), so it implements the
         # *uninterleaved* SwiGLU-OAI variant.
         return activation in [
+            MoEActivation.POWLU,
             MoEActivation.SILU,
             MoEActivation.SWIGLUSTEP,
             MoEActivation.SWIGLUOAI_UNINTERLEAVE,
@@ -319,7 +318,7 @@ class DeepGemmExperts(mk.FusedMoEExpertsModular):
         # 1. DeepGemm UE8M0: fused gate+mul+clamp+quant+pack
         if scale_fmt == DeepGemmQuantScaleFMT.UE8M0:
             if fused_gated:
-                return fused_silu_mul_fp8_quant_packed(
+                return gated_mul_quant_fp8_packed_triton(
                     input=input,
                     output_q=output,
                     group_size=block_k,
@@ -755,10 +754,25 @@ class DeepGemmFP4Experts(mk.FusedMoEExpertsModular):
         M_sum, N = input.size()
         activation_out_dim = self.adjust_N_for_activation(N, activation)
 
+        if (
+            activation == MoEActivation.POWLU
+            and scale_fmt == DeepGemmQuantScaleFMT.UE8M0
+            and input.dtype == torch.bfloat16
+            and self.activation_config.clamp_limit is None
+        ):
+            return gated_mul_quant_fp8_packed_triton(
+                input=input,
+                output_q=output,
+                group_size=block_k,
+                powlu_m=self.activation_config.power_adaptive_m,
+                expert_ends=expert_ends,
+                expert_alignment=expert_alignment,
+            )
+
         if activation == MoEActivation.SILU:
             # Fused gate+mul+quant kernels for the common SILU case.
             if scale_fmt == DeepGemmQuantScaleFMT.UE8M0:
-                return fused_silu_mul_fp8_quant_packed(
+                return gated_mul_quant_fp8_packed_triton(
                     input=input,
                     output_q=output,
                     group_size=block_k,

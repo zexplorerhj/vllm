@@ -69,6 +69,42 @@ def swiglustep_and_mul_triton(
     )
 
 
+def powlu_and_mul(x: torch.Tensor, m: float) -> torch.Tensor:
+    gate, up = x.chunk(2, dim=-1)
+    if x.dtype in (torch.float16, torch.bfloat16):
+        gate, up = gate.float(), up.float()
+    positive = gate > 0
+    safe = torch.where(positive, gate, torch.ones_like(gate))
+    power = m / (safe.sqrt() + 1)
+    activated = torch.where(positive, safe.pow(power) * safe.sigmoid(), F.silu(gate))
+    return (activated * up).to(x.dtype)
+
+
+@CustomOp.register("powlu_and_mul")
+class PowLUAndMul(CustomOp):
+    def __init__(self, m: float = 2.5):
+        super().__init__()
+        if not math.isfinite(m) or m <= 0:
+            raise ValueError("power_adaptive_m must be finite and positive")
+        self.m = m
+
+    def forward_native(self, x: torch.Tensor) -> torch.Tensor:
+        return powlu_and_mul(x, self.m)
+
+    def forward_cuda(self, x: torch.Tensor) -> torch.Tensor:
+        if (
+            x.is_cuda
+            and x.dtype == torch.bfloat16
+            and x.is_contiguous()
+            and x.shape[-1] % 2 == 0
+        ):
+            from vllm.model_executor.layers.powlu import powlu_mul_out
+
+            out = x.new_empty((*x.shape[:-1], x.shape[-1] // 2))
+            return powlu_mul_out(x, out, self.m)
+        return self.forward_native(x)
+
+
 # --8<-- [start:fatrelu_and_mul]
 @CustomOp.register("fatrelu_and_mul")
 class FatreluAndMul(CustomOp):

@@ -188,3 +188,18 @@ def test_fused_sigmoid_gate_mul_block_fp8_matches_chain(shape, strided_gate, dty
     dist = (_fp8_codes(q) - _fp8_codes(ref_q)).abs()
     assert dist.max().item() <= 1
     assert (dist > 0).float().mean().item() <= 1e-4
+
+
+@pytest.mark.parametrize("device", ["cpu", pytest.param("cuda", marks=requires_cuda)])
+@pytest.mark.parametrize("rows", [0, 1, 17])
+@pytest.mark.parametrize("group_size", [1, 128])
+def test_ling_gate_grouped_fp32_multiply(device, rows, group_size):
+    groups = 8
+    storage = (
+        torch.arange(groups * 8, device=device).repeat(rows, 1).to(torch.bfloat16) % 5
+    )
+    gate = storage[:, groups : 2 * groups]
+    x = torch.randn(rows, groups * group_size, device=device, dtype=torch.bfloat16)
+    actual, _ = fused_sigmoid_gate_mul(x, gate)
+    expected = x.float() * gate.float().sigmoid().repeat_interleave(group_size, dim=-1)
+    torch.testing.assert_close(actual, expected.to(x.dtype), rtol=0, atol=0)

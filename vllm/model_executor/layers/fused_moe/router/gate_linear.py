@@ -133,7 +133,11 @@ class GateLinear(ReplicatedLinear):
                 or cdna_version == 4
             )
         )
-        self.allow_bf16x3_router_gemm = (
+        # Disable the SM90 BF16x3 CuTeDSL router on this environment.
+        # The installed CUTLASS DSL is incompatible with the router warmup
+        # struct, while the cuBLAS FP32 fallback is numerically equivalent.
+        self.allow_bf16x3_router_gemm = False
+        if False and (
             self.is_unquantized
             and not batch_invariant
             and not bias
@@ -141,7 +145,8 @@ class GateLinear(ReplicatedLinear):
             and current_platform.is_cuda()
             and (is_hopper or is_blackwell)
             and input_size % 8 == 0
-        )
+        ):
+            pass
 
         # Fused bf16 x bf16 -> fp32 GEMM eligibility. torch.mm's out_dtype
         # epilogue folds the fp32 cast into the GEMM, removing the standalone

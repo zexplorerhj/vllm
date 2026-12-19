@@ -5,7 +5,7 @@ from collections.abc import Callable, Hashable, Iterator
 from dataclasses import dataclass
 from enum import Enum
 from fnmatch import fnmatch
-from typing import Any, cast
+from typing import Any, Literal, cast
 
 import torch
 
@@ -126,6 +126,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
     kFp8StaticTensorSym,
     kInt8Static,
     kInt8StaticGroupScale,
+    kMxfp4Static,
     kMxfp8Dynamic,
     kMxfp8Static,
     kNvfp4Dynamic,
@@ -1337,6 +1338,7 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
         # MiniMax-M3.1 checkpoints keep MXFP8 linears but store routed experts
         # as compressed-tensors NVFP4 (`moe_quant_algo: NVFP4`).
         self.moe_quant_algo = moe_quant_algo
+        self.ignored_layers_match_mode: Literal["subtree"] | None = None
 
         if not is_checkpoint_mxfp8_serialized:
             raise ValueError(
@@ -1348,6 +1350,16 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
 
     def get_name(self) -> QuantizationMethods:
         return "modelopt_mxfp8"
+
+    def is_layer_excluded(self, prefix: str) -> bool:
+        if self.ignored_layers_match_mode is not None:
+            return is_layer_skipped(
+                prefix,
+                self.exclude_modules,
+                self.packed_modules_mapping,
+                match_mode=self.ignored_layers_match_mode,
+            )
+        return super().is_layer_excluded(prefix)
 
     def get_supported_act_dtypes(self) -> list[torch.dtype]:
         return [torch.bfloat16]
@@ -1373,11 +1385,18 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
         # schema and reuse the shared parser.
         if "quantization" not in config and not config.get("quant_algo"):
             moe_quant_algo = (config.get("moe_quant_algo") or "").upper() or None
-            if moe_quant_algo is not None and (
-                moe_quant_algo != "NVFP4"
-                or config.get("moe_quant_format") != "nvfp4-pack-quantized"
-                or config.get("group_size") != 16
-            ):
+            if moe_quant_algo == "MXFP4":
+                valid_layout = (
+                    config.get("moe_quant_format") is None
+                    and config.get("group_size", 32) == 32
+                )
+            else:
+                valid_layout = moe_quant_algo is None or (
+                    moe_quant_algo == "NVFP4"
+                    and config.get("moe_quant_format") == "nvfp4-pack-quantized"
+                    and config.get("group_size") == 16
+                )
+            if not valid_layout:
                 raise ValueError(
                     "Unsupported MXFP8 checkpoint MoE quantization: "
                     f"moe_quant_algo={config.get('moe_quant_algo')!r}, "
@@ -1389,7 +1408,10 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
                 "quantization": {
                     "quant_algo": "MXFP8",
                     "kv_cache_quant_algo": config.get("kv_cache_quant_algo"),
-                    "exclude_modules": config.get("ignored_layers", []) or [],
+                    "exclude_modules": config.get(
+                        "ignored_layers", config.get("modules_to_not_convert", [])
+                    )
+                    or [],
                     "moe_quant_algo": moe_quant_algo,
                 },
             }
@@ -1407,9 +1429,9 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
     ) -> "ModelOptMxFp8Config":
         is_checkpoint_mxfp8_serialized = "MXFP8" in quant_method.upper()
 
+        quant_config = original_config.get("quantization", {})
         # For MXFP8, validate required fields in the config
         if is_checkpoint_mxfp8_serialized and "quantization" in original_config:
-            quant_config = original_config["quantization"]
             required_fields = ["kv_cache_quant_algo", "exclude_modules"]
             missing_fields = [
                 field for field in required_fields if field not in quant_config
@@ -1424,16 +1446,16 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
             is_checkpoint_mxfp8_serialized,
             kv_cache_quant_method,
             exclude_modules,
-            moe_quant_algo=original_config.get("quantization", {}).get(
-                "moe_quant_algo"
-            ),
+            moe_quant_algo=quant_config.get("moe_quant_algo"),
         )
 
     def routed_expert_weight_key(self) -> QuantKey:
         """The weight format the routed experts are stored in.
 
-        MXFP8, or NVFP4 (`moe_quant_algo: NVFP4`).
+        MXFP8, MXFP4, or NVFP4, as declared by the checkpoint.
         """
+        if self.moe_quant_algo == "MXFP4":
+            return kMxfp4Static
         if self.moe_quant_algo != "NVFP4":
             return kMxfp8Static
         return kNvfp4Static
@@ -1442,22 +1464,27 @@ class ModelOptMxFp8Config(ModelOptQuantConfigBase):
         self, layer: torch.nn.Module, prefix: str
     ) -> "QuantizeMethodBase | None":
         if (
-            self.moe_quant_algo == "NVFP4"
-            and isinstance(layer, RoutedExperts)
-            and not self.is_layer_excluded(prefix)
+            not isinstance(layer, RoutedExperts)
+            or self.moe_quant_algo not in ("MXFP4", "NVFP4")
+            or self.is_layer_excluded(prefix)
         ):
-            from vllm.model_executor.layers.quantization.compressed_tensors.compressed_tensors_moe.compressed_tensors_moe_w4a4_nvfp4 import (  # noqa: E501
-                CompressedTensorsW4A4Nvfp4MoEMethod,
-            )
+            return super().get_quant_method(layer, prefix)
 
-            # Nothing in the checkpoint says how its FC1 input was
-            # quantized during QAT, so the model declares it.
-            return CompressedTensorsW4A4Nvfp4MoEMethod(
-                layer.moe_config,
-                layer_name=prefix,
-                activation_key=(layer.moe_config.qat_activation_key or kNvfp4Dynamic),
-            )
-        return super().get_quant_method(layer, prefix)
+        if self.moe_quant_algo == "MXFP4":
+            from vllm.model_executor.layers.quantization.mxfp4 import Mxfp4MoEMethod
+
+            return Mxfp4MoEMethod(layer.moe_config)
+
+        from vllm.model_executor.layers.quantization.compressed_tensors.compressed_tensors_moe.compressed_tensors_moe_w4a4_nvfp4 import (  # noqa: E501
+            CompressedTensorsW4A4Nvfp4MoEMethod,
+        )
+
+        # The checkpoint does not specify the FC1 input quantization used in QAT.
+        return CompressedTensorsW4A4Nvfp4MoEMethod(
+            layer.moe_config,
+            layer_name=prefix,
+            activation_key=(layer.moe_config.qat_activation_key or kNvfp4Dynamic),
+        )
 
 
 class ModelOptMxFp8FusedMoE(FusedMoEMethodBase):

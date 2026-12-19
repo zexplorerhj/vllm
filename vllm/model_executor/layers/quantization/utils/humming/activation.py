@@ -2,7 +2,10 @@
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 """MoE activation expressions for Humming input processing."""
 
+import math
 from dataclasses import replace
+
+import torch
 
 from vllm.model_executor.layers.fused_moe.activation import (
     ApplyMoEActivationConfig,
@@ -52,6 +55,17 @@ _HUMMING_ACTIVATIONS: dict[MoEActivation, dict[str, str]] = {
         "activation_type": "binary_split",
         "activation_impl": f"({_RELU2_IMPL}) * b",
     },
+    MoEActivation.POWLU: {
+        "activation_type": "binary_split",
+        "activation_impl": """[](float a, float b) {{
+            const float denom = 1.f + expf(-a);
+            const float gate = a > 0.f
+                ? powf(a, {m} / (sqrtf(a) + 1.f)) * (1.f / denom)
+                : a / denom;
+            const float y = gate * b;
+            return {rounded};
+        }}(a, b)""",
+    },
     MoEActivation.SWIGLUOAI: {
         "activation_type": "binary_interleaved",
         "activation_impl": _CLAMPED_SILU_IMPL,
@@ -97,9 +111,16 @@ _HUMMING_ACTIVATIONS: dict[MoEActivation, dict[str, str]] = {
 }
 
 
+def is_humming_activation_supported(activation: MoEActivation) -> bool:
+    """Only advertise activations implemented by Humming's fused input path."""
+    return activation in _HUMMING_ACTIVATIONS
+
+
 def get_humming_activation(
     activation: MoEActivation,
     config: ApplyMoEActivationConfig | None = None,
+    *,
+    input_dtype: torch.dtype | None = None,
 ) -> dict[str, str]:
     config = config or ApplyMoEActivationConfig()
     use_clamped_silu = False
@@ -115,7 +136,21 @@ def get_humming_activation(
         use_clamped_silu = True
 
     definition = _HUMMING_ACTIVATIONS[activation].copy()
-    if activation == MoEActivation.SITU:
+    if activation == MoEActivation.POWLU:
+        if config.clamp_limit is not None:
+            raise ValueError("PowLU does not support activation clipping")
+        m = float(config.power_adaptive_m)
+        if not math.isfinite(m) or m <= 0:
+            raise ValueError("PowLU power_adaptive_m must be finite and positive")
+        # The unfused GEMM2 input is rounded before computing the group scale.
+        rounded = {
+            torch.bfloat16: "__bfloat162float(__float2bfloat16_rn(y))",
+            torch.float16: "__half2float(__float2half_rn(y))",
+        }.get(input_dtype, "y")
+        definition["activation_impl"] = definition["activation_impl"].format(
+            m=f"{m!r}f", rounded=rounded
+        )
+    elif activation == MoEActivation.SITU:
         if config.activation_situ_beta is None:
             raise ValueError("SITU requires activation_situ_beta")
         linear_beta = config.activation_situ_linear_beta

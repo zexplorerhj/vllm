@@ -79,6 +79,7 @@ def get_rope(
             is_neox_style,
             dtype,
             mrope_section=rope_parameters["mrope_section"],
+            fp32_cache=rope_parameters.get("fp32_cache", False),
         )
     elif scaling_type == "default":
         if "mrope_section" in rope_parameters:

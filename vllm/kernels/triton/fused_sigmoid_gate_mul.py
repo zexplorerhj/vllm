@@ -12,11 +12,7 @@ from vllm.model_executor.layers.quantization.utils.quant_utils import (
 from vllm.platforms import current_platform
 from vllm.triton_utils import tl, triton
 
-_QUANT = {
-    None: "none",
-    kFp8StaticTensorSym: "fp8",
-    kFp8Dynamic128Sym: "fp8_group128",
-}
+_QUANT = {None: "none", kFp8StaticTensorSym: "fp8", kFp8Dynamic128Sym: "fp8_group128"}
 
 
 @triton.jit
@@ -30,22 +26,24 @@ def _fused_sigmoid_gate_mul_kernel(
     gate_stride_t,
     out_stride_t,
     BLOCK: tl.constexpr,
-    # "none" | "fp8" | "fp8_group128"
     QUANT: tl.constexpr,
+    GATE_GROUP_SIZE: tl.constexpr,
 ):
     row = tl.program_id(0).to(tl.int64)
     offs = tl.program_id(1) * BLOCK + tl.arange(0, BLOCK)
     mask = offs < hidden
 
     x = tl.load(x_ptr + row * x_stride_t + offs, mask=mask, other=0.0)
-    g = tl.load(gate_ptr + row * gate_stride_t + offs, mask=mask, other=0.0)
+    g = tl.load(
+        gate_ptr + row * gate_stride_t + offs // GATE_GROUP_SIZE,
+        mask=mask,
+        other=0.0,
+    )
     out = x.to(tl.float32) * tl.sigmoid(g.to(tl.float32))
     if QUANT != "none":
-        # Quantize the rounded product, as in the unfused chain.
         out = out.to(x_ptr.dtype.element_ty).to(tl.float32)
     if QUANT == "fp8":
-        scale = tl.load(scale_ptr)
-        out = tl.clamp(out * tl.math.div_rn(1.0, scale), -448.0, 448.0)
+        out = tl.clamp(out * tl.math.div_rn(1.0, tl.load(scale_ptr)), -448.0, 448.0)
     elif QUANT == "fp8_group128":
         out = out.reshape(BLOCK // 128, 128)
         scale = tl.math.div_rn(tl.maximum(tl.max(tl.abs(out), 1), 1e-10), 448.0)
@@ -55,13 +53,8 @@ def _fused_sigmoid_gate_mul_kernel(
             scale,
             mask=groups * 128 < hidden,
         )
-        out = (out * tl.math.div_rn(1.0, scale[:, None])).reshape(BLOCK)
-        out = tl.clamp(out, -448.0, 448.0)
-    tl.store(
-        out_ptr + row * out_stride_t + offs,
-        out.to(out_ptr.dtype.element_ty),
-        mask=mask,
-    )
+        out = tl.clamp((out * tl.math.div_rn(1.0, scale[:, None])).reshape(BLOCK), -448.0, 448.0)
+    tl.store(out_ptr + row * out_stride_t + offs, out.to(out_ptr.dtype.element_ty), mask=mask)
 
 
 def fused_sigmoid_gate_mul(
@@ -72,48 +65,50 @@ def fused_sigmoid_gate_mul(
 ) -> tuple[torch.Tensor, torch.Tensor | None]:
     """Compute `x * sigmoid(gate)` in a single Triton kernel.
 
-    Falls back to the eager `x * torch.sigmoid(gate)` sequence unless both
-    inputs are same-shape, same-dtype, contiguous 2D CUDA tensors.
-
-    Args:
-        x: (num_tokens, hidden) tensor, e.g. attention output.
-        gate: (num_tokens, hidden) pre-sigmoid gate.
-        scale: static per-tensor FP8 scale, or None for other formats.
-        key: static per-tensor FP8, dynamic group-128 FP8, or None.
-
-    Returns:
-        Output and scale: None for unquantized output, the supplied scale for
-        static FP8, or column-major FP32 group scales for group-128 FP8.
-
+    Gate values can be shared by adjacent feature groups. The group size is
+    inferred from the last dimensions of ``x`` and ``gate``.
     """
     quant = _QUANT[key]
     assert (scale is not None) == (quant == "fp8")
     if quant == "fp8_group128":
         assert x.ndim == 2 and x.shape[-1] % 128 == 0
+
+    gate_group_size = 1
+    if x.ndim == gate.ndim == 2 and 0 < gate.size(1) < x.size(1):
+        gate_group_size, remainder = divmod(x.size(1), gate.size(1))
+        if remainder:
+            raise ValueError("gate width must evenly divide the hidden size")
+
     if (
         x.ndim != 2
-        or x.shape != gate.shape
+        or gate.ndim != 2
+        or x.size(0) != gate.size(0)
+        or x.size(1) != gate.size(1) * gate_group_size
         or x.dtype != gate.dtype
         or not x.is_contiguous()
-        or not gate.is_contiguous()
+        or gate.stride(-1) != 1
+        or (key is not None and not gate.is_contiguous())
         or not x.is_cuda
-        # The FP8 output is hardcoded to e4m3fn; ROCm GEMMs take fnuz.
+        or x.device != gate.device
         or (key is not None and not current_platform.is_cuda())
     ):
+        g = gate.float().sigmoid()
+        if gate_group_size == 1:
+            out = x * g
+        else:
+            out = (
+                x.unflatten(-1, (gate.shape[-1], gate_group_size)) * g.unsqueeze(-1)
+            ).flatten(-2)
         if quant == "fp8_group128":
             from vllm.model_executor.layers.quantization.utils.fp8_utils import (
                 per_token_group_quant_fp8,
             )
 
-            out, _ = fused_sigmoid_gate_mul(x, gate)
             return per_token_group_quant_fp8(
-                out, 128, column_major_scales=True, use_ue8m0=False
+                out.to(x.dtype), 128, column_major_scales=True, use_ue8m0=False
             )
-        out = x * torch.sigmoid(gate)
         if quant == "none":
-            return out, None
-        # Strided gate view (num_heads == 1 per TP rank): quantize the eager
-        # result, matching the unfused chain.
+            return out.to(x.dtype), None
         from vllm import _custom_ops as ops
 
         return ops.scaled_fp8_quant(out, scale, group_shape=(-1, -1))
@@ -152,6 +147,7 @@ def fused_sigmoid_gate_mul(
         out.stride(0),
         BLOCK=block,
         QUANT=quant,
+        GATE_GROUP_SIZE=gate_group_size,
         num_warps=num_warps,
     )
     return out, scale

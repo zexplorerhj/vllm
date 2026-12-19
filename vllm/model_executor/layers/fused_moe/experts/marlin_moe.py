@@ -64,6 +64,19 @@ if TYPE_CHECKING:
     from vllm.model_executor.layers.fused_moe.routed_experts import RoutedExperts
 
 
+def _order_ling_marlin_rows(sorted_ids, expert_ids, num_padded, block_size, num_routes):
+    """Keep each routed row on a reproducible Marlin reduction tile."""
+    positions = torch.arange(sorted_ids.numel(), device=sorted_ids.device)
+    experts = expert_ids[positions // block_size].long()
+    # The native aligner allocates a slot with atomicAdd. Sort live expert
+    # segments by route ID, keeping their padding (sentinel num_routes) last.
+    radix = num_routes + 1
+    keys = experts * radix + sorted_ids.long()
+    tail = torch.iinfo(torch.int64).max
+    ordered = torch.where(positions < num_padded, keys, tail).sort().values
+    return torch.where(ordered == tail, num_routes, ordered % radix).int()
+
+
 def _fused_marlin_moe(
     hidden_states: torch.Tensor,
     w1: torch.Tensor,
@@ -325,6 +338,14 @@ def fused_marlin_moe(
         expert_map,
         ignore_invalid_experts=True,
     )
+    if activation == MoEActivation.POWLU and expert_map is None and M > 1:
+        sorted_token_ids = _order_ling_marlin_rows(
+            sorted_token_ids,
+            expert_ids,
+            num_tokens_post_padded,
+            block_size_m,
+            topk_ids.numel(),
+        )
 
     assert activation is not None
     moe_output = _fused_marlin_moe(

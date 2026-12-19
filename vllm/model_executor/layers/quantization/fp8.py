@@ -116,9 +116,9 @@ class Fp8Config(QuantizationConfig):
             raise ValueError(f"Unsupported activation scheme {activation_scheme}")
         self.activation_scheme = activation_scheme
         self.ignored_layers = ignored_layers or []
-        self.ignored_layers_match_mode: Literal["exact", "substring", "suffix"] = (
-            "exact"
-        )
+        self.ignored_layers_match_mode: Literal[
+            "exact", "substring", "suffix", "subtree"
+        ] = "exact"
         self.store_dtype = store_dtype
         if weight_block_size is not None:
             if len(weight_block_size) != 2:
@@ -180,25 +180,23 @@ class Fp8Config(QuantizationConfig):
             scale_fmt=cls.get_from_keys_or(config, ["scale_fmt"], None),
         )
 
+    def is_layer_excluded(self, prefix: str) -> bool:
+        return is_layer_skipped(
+            prefix,
+            self.ignored_layers,
+            self.packed_modules_mapping,
+            match_mode=self.ignored_layers_match_mode,
+        )
+
     def get_quant_method(
         self, layer: torch.nn.Module, prefix: str
     ) -> "QuantizeMethodBase | None":
         if isinstance(layer, LinearBase):
-            if is_layer_skipped(
-                prefix=prefix,
-                ignored_layers=self.ignored_layers,
-                fused_mapping=self.packed_modules_mapping,
-                match_mode=self.ignored_layers_match_mode,
-            ):
+            if self.is_layer_excluded(prefix):
                 return UnquantizedLinearMethod()
             return Fp8LinearMethod(self)
         elif isinstance(layer, RoutedExperts):
-            if is_layer_skipped(
-                prefix=prefix,
-                ignored_layers=self.ignored_layers,
-                fused_mapping=self.packed_modules_mapping,
-                match_mode=self.ignored_layers_match_mode,
-            ):
+            if self.is_layer_excluded(prefix):
                 return UnquantizedFusedMoEMethod(layer.moe_config)
             if self.store_dtype == "mxfp4":
                 from vllm.model_executor.layers.quantization.mxfp4 import (

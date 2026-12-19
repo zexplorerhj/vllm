@@ -19,6 +19,45 @@ from vllm.platforms import current_platform
 from vllm.transformers_utils.configs.bailing_moe_v3_vl import BailingMoeV3TextConfig
 
 
+@pytest.mark.parametrize("interleave", [False, True])
+@pytest.mark.parametrize("dtype", [torch.float32, torch.bfloat16])
+def test_csa_mrope_keeps_full_rotary_width_and_ling_frequency_layout(interleave, dtype):
+    from vllm.models.bailing_v3.nvidia.ops.csa import LingCSARotary
+
+    config = BailingMoeV3TextConfig(
+        max_position_embeddings=128,
+        qk_rope_head_dim=64,
+        rope_theta=6_000_000,
+        partial_rotary_factor=0.5,
+        mrope_section=[8, 12, 12],
+        indexer_rope_interleave=interleave,
+        index_compress_ratio=4,
+    )
+    original = copy.deepcopy(config.rope_parameters)
+    with set_current_vllm_config(VllmConfig(device_config=DeviceConfig("cpu"))):
+        rotary = LingCSARotary(config)
+        main_rotary = _build_mla_rotary_embedding(config, head_size=64)
+    assert rotary.embedding.rotary_dim == 64
+    assert main_rotary.cos_sin_cache.shape[0] == rotary.embedding.cos_sin_cache.shape[0]
+    assert config.rope_parameters == original
+    x = torch.randn(3, 2, 128, generator=torch.Generator().manual_seed(42)).to(dtype)
+    positions = torch.tensor([[129, 135, 137], [-130, 131, -132], [150, -151, 152]])
+    axes = torch.tensor([1, 2] * 12 + [0] * 8)
+    frequencies = 1.0 / (6_000_000 ** (torch.arange(0, 64, 2).float() / 64))
+    angles = positions.T[:, axes].float() * frequencies
+    cos, sin = angles.cos().unsqueeze(1), angles.sin().unsqueeze(1)
+    if interleave:
+        left, right = x[..., :64:2].float(), x[..., 1:64:2].float()
+    else:
+        left, right = x[..., :32].float(), x[..., 32:64].float()
+    expected = torch.cat(
+        (left * cos - right * sin, right * cos + left * sin, x[..., 64:].float()),
+        dim=-1,
+    ).to(dtype)
+    torch.testing.assert_close(rotary(x, positions), expected, rtol=1e-6, atol=1e-6)
+    assert rotary.embedding.cos_sin_cache.dtype == torch.float32
+
+
 def test_bailing_mrope_selects_alternating_spatial_then_temporal():
     with set_current_vllm_config(VllmConfig(device_config=DeviceConfig("cpu"))):
         rotary_emb = BailingMRotaryEmbedding(

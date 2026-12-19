@@ -348,6 +348,16 @@ class Mxfp8NativeTritonExperts(Mxfp8TritonExpertsBase):
     def _supports_current_device() -> bool:
         return current_platform.is_rocm() and current_platform.supports_mx()
 
+    @staticmethod
+    def _supports_activation(activation) -> bool:
+        from vllm.model_executor.layers.fused_moe.activation import MoEActivation
+
+        # This kernel has its own fixed activation, not apply_moe_activation.
+        return (
+            activation != MoEActivation.POWLU
+            and Mxfp8TritonExpertsBase._supports_activation(activation)
+        )
+
     def apply(
         self,
         output: torch.Tensor,

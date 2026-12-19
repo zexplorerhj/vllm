@@ -49,6 +49,41 @@ def torch_topk(
     return topk_weights, topk_ids
 
 
+@pytest.mark.skipif(
+    not current_platform.is_cuda(), reason="CUDA sigmoid specialization"
+)
+@pytest.mark.parametrize("indices_type", [torch.int32, torch.int64])
+@pytest.mark.parametrize("renormalize", [False, True])
+def test_ling_768_biased_sigmoid(indices_type, renormalize):
+    tokens, experts, topk = 17, 768, 8
+    gen = torch.Generator(device="cuda").manual_seed(184)
+    logits = torch.randn(tokens, experts, device="cuda", generator=gen)
+    logits[0].zero_()  # ties spanning the warp's lanes and load iterations
+    logits[1].fill_(-50.0)  # bias completely hides the unbiased weight in FP32
+    logits[2].fill_(-1000.0)  # zero denominator
+    bias = torch.zeros(experts, device="cuda")
+    bias[::7] = 0.125
+    pad = torch.arange(tokens, device="cuda") % 5 == 4
+    weights = torch.empty(tokens, topk, device="cuda")
+    ids = torch.empty_like(weights, dtype=indices_type)
+    source_rows = torch.empty_like(weights, dtype=torch.int32)
+    ops.topk_sigmoid(weights, ids, source_rows, logits, renormalize, bias, 2.5, pad)
+
+    scores = logits.sigmoid()
+    selected = torch.argsort(scores + bias, dim=-1, descending=True, stable=True)
+    selected = selected[:, :topk]
+    expected = scores.gather(1, selected)
+    if renormalize:
+        denom = expected.sum(-1, keepdim=True)
+        expected = expected / torch.where(denom > 0, denom, 1.0)
+    torch.testing.assert_close(weights, expected * 2.5, atol=1e-30, rtol=2e-6)
+    torch.testing.assert_close(
+        ids, selected.masked_fill(pad[:, None], -1).to(ids.dtype)
+    )
+    expected_rows = torch.arange(tokens * topk, device="cuda", dtype=torch.int32)
+    torch.testing.assert_close(source_rows, expected_rows.view(topk, tokens).T)
+
+
 @pytest.mark.parametrize("scoring_func", ["softmax", "sigmoid"])
 @pytest.mark.parametrize("indices_type", [torch.int32, torch.int64])
 def test_fused_topk_empty_input(scoring_func: str, indices_type: torch.dtype):
