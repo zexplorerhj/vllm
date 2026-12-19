@@ -1,0 +1,39 @@
+.buildkite/test_areas/kernels.yaml
+  s_76c90f73ad9bb0::t_2fe05040d5aa32 800,999-1001,1053
+vllm/model_executor/layers/mamba/ops/kda/fused_recurrent.py
+  s_76c90f73ad9bb0::t_91b1e993bcb5a6 1-496
+tests/kernels/mamba/test_bailing_kda.py
+  s_76c90f73ad9bb0::t_d4d1ed54a1e5ad 1-337
+tests/kernels/mamba/test_kda.py
+  s_76c90f73ad9bb0::t_aaa43557bf234c 1-135
+vllm/model_executor/layers/mamba/gdn/bailing_kda.py
+  s_76c90f73ad9bb0::t_9b470306b5c6eb 1-753
+vllm/model_executor/layers/mamba/ops/kda/__init__.py
+  s_76c90f73ad9bb0::t_226c7da4720f2c 1-13
+vllm/model_executor/layers/mamba/ops/kda/packed_conv.py
+  s_76c90f73ad9bb0::t_46bb4a2f9c3454 1-378
+vllm/model_executor/models/bailing_moe_v3.py
+  s_76c90f73ad9bb0::t_2bddc63447f795 47-54,854,944-946
+vllm/third_party/flash_linear_attention/ops/kda.py
+  s_76c90f73ad9bb0::t_4261ba881e669c 1104,1115,1122-1126,1139,1160-1172,1218-1219,1235-1242,1250-1254,1281,1288-1289,1308-1310,1330,1336,1343,1407,1411-1416,1419-1426,1429-1430,1450-1453,1509-1514,1517-1532,1545,1552-1557
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "964f35c7206d99b30b5d5df8fe7eaa22195dc2a3",
+  "prompts": {},
+  "sessions": {
+    "s_76c90f73ad9bb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a26e94-ecb6-76e3-b11a-d93ea2cb8b36",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2fe05040d5aa32": 42,
+    "t_91b1e993bcb5a6": 22
+  }
+}
