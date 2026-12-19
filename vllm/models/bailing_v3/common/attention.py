@@ -1,18 +1,30 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: Copyright contributors to the vLLM project
-"""Bailing V3 multi-head latent attention."""
+"""vLLM implementation for BailingMoeV3ForCausalLM.
+
+The HuggingFace reference model mixes MLA full-attention layers with Kimi
+Delta Attention linear layers and Bailing MoE blocks.  This file keeps the V3
+module/weight names aligned with the reference implementation while reusing
+vLLM's parallel linear layers, MLA kernel, KDA kernel and fused MoE loader.
+"""
 
 import copy
+from typing import TypeGuard
 
 import torch
 import torch.nn as nn
 from transformers.configuration_utils import PreTrainedConfig
 
-from vllm.config import CacheConfig
+from vllm.config import (
+    CacheConfig,
+    get_current_vllm_config,
+)
 from vllm.distributed import (
     get_tensor_model_parallel_rank,
     get_tensor_model_parallel_world_size,
 )
+from vllm.kernels.triton.fused_sigmoid_gate_mul import fused_sigmoid_gate_mul
+from vllm.logger import init_logger
 from vllm.model_executor.layers.layernorm import RMSNorm
 from vllm.model_executor.layers.linear import (
     ColumnParallelLinear,
@@ -25,10 +37,14 @@ from vllm.model_executor.layers.mla import (
     MultiHeadLatentAttentionWrapper,
 )
 from vllm.model_executor.layers.quantization.base_config import QuantizationConfig
+from vllm.model_executor.layers.quantization.fp8 import Fp8Config
 from vllm.model_executor.layers.rotary_embedding import get_rope
 from vllm.model_executor.layers.rotary_embedding.common import yarn_get_mscale
+from vllm.transformers_utils.configs.bailing_moe_v3_vl import (
+    is_bailing_max,
+)
 
-from .quantization import _is_block_fp8_config, _is_fp8_module_excluded
+logger = init_logger(__name__)
 
 
 def _build_rope_parameters(config: PreTrainedConfig) -> dict | None:
@@ -68,12 +84,46 @@ def _build_mla_rotary_embedding(
             "bailing_mrope_yarn" if rope_type == "yarn" else "bailing_mrope"
         )
 
+    max_position = getattr(config, "max_position_embeddings", 8192)
+    if (
+        getattr(config, "index_compress_ratio", 1) > 1
+        and rope_parameters
+        and rope_parameters.get("rope_type") == "bailing_mrope"
+    ):
+        # Ling VideoRoPE has signed axes outside the logical token interval.
+        max_position = 4 * max_position + 1
+        rope_parameters["fp32_cache"] = True
     return get_rope(
         head_size=head_size,
-        max_position=getattr(config, "max_position_embeddings", 8192),
+        max_position=max_position,
         is_neox_style=False,
         rope_parameters=rope_parameters,
     )
+
+
+def _is_block_fp8_config(
+    quant_config: QuantizationConfig | None,
+) -> TypeGuard[Fp8Config]:
+    return (
+        isinstance(quant_config, Fp8Config)
+        and quant_config.weight_block_size is not None
+    )
+
+
+class _IdentityProjection(nn.Module):
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, None]:
+        return x, None
+
+
+def _apply_mla_gate(
+    output: torch.Tensor, gate: torch.Tensor, dtype: torch.dtype, *, max_model: bool
+) -> torch.Tensor:
+    if max_model:
+        return fused_sigmoid_gate_mul(output, gate)[0]
+    gate = gate.float().sigmoid().to(dtype)
+    if gate.shape[-1] == output.shape[-1]:
+        return output * gate
+    return (output.unflatten(-1, (gate.shape[-1], -1)) * gate.unsqueeze(-1)).flatten(-2)
 
 
 class BailingMoeV3MLAAttention(nn.Module):
@@ -84,6 +134,8 @@ class BailingMoeV3MLAAttention(nn.Module):
         layer_id: int = 0,
         prefix: str = "attention",
         cache_config: CacheConfig | None = None,
+        topk_indices_buffer: torch.Tensor | None = None,
+        index_group_builder=None,
     ) -> None:
         super().__init__()
         self.hidden_size = config.hidden_size
@@ -169,7 +221,8 @@ class BailingMoeV3MLAAttention(nn.Module):
             and tp_size > 1
             and block_size is not None
             and g_out <= block_size[0]
-            and not _is_fp8_module_excluded(quant_config, f"{prefix}.g_proj")
+            and quant_config is not None
+            and not quant_config.is_layer_excluded(f"{prefix}.g_proj")
             and self.num_local_heads % block_size[0] != 0
         )
         # A gate spanning at most one FP8 row block cannot split its scales
@@ -203,19 +256,40 @@ class BailingMoeV3MLAAttention(nn.Module):
             config,
             head_size=self.qk_rope_head_dim,
         )
+        self.max_model = is_bailing_max(config)
+        self.indexer = None
+        if getattr(config, "index_topk", None) is not None:
+            if getattr(config, "index_compress_ratio", 1) <= 1:
+                raise NotImplementedError(
+                    "Bailing sparse bring-up currently requires CSA"
+                )
+            if topk_indices_buffer is None or self.q_lora_rank is None:
+                raise ValueError(
+                    "Ling CSA requires shared top-k storage and q_lora_rank"
+                )
+            from vllm.models.bailing_v3.nvidia.ops.csa import LingCSAIndexer
+
+            self.indexer = LingCSAIndexer(
+                get_current_vllm_config(),
+                config,
+                topk_indices_buffer,
+                f"{prefix}.indexer",
+                quant_config,
+            )
         mla_modules = MLAModules(
             kv_a_layernorm=self.kv_a_layernorm,
             kv_b_proj=self.kv_b_proj,
             rotary_emb=self.rotary_emb,
-            o_proj=nn.Identity(),
+            o_proj=_IdentityProjection(),
             fused_qkv_a_proj=self.fused_qkv_a_proj,
             kv_a_proj_with_mqa=self.kv_a_proj_with_mqa,
             q_a_layernorm=self.q_a_layernorm,
             q_b_proj=self.q_b_proj,
             q_proj=self.q_proj,
-            indexer=None,
-            is_sparse=False,
-            topk_indices_buffer=None,
+            indexer=self.indexer,
+            is_sparse=self.indexer is not None,
+            topk_indices_buffer=topk_indices_buffer,
+            index_group_builder=index_group_builder,
         )
         self.mla_attn = MultiHeadLatentAttentionWrapper(
             self.hidden_size,
@@ -233,19 +307,15 @@ class BailingMoeV3MLAAttention(nn.Module):
         )
 
     def forward(self, hidden_states: torch.Tensor, positions: torch.Tensor):
-        attn_out = self.mla_attn(positions, hidden_states, skip_o_proj=True)
+        attn_out = self.mla_attn(positions, hidden_states)
         if self.g_proj is not None:
             gate = self.g_proj(hidden_states)[0]
             if self.replicate_g_proj:
                 gate = gate[
                     ..., self.g_proj_start : self.g_proj_start + self.num_local_heads
                 ]
-            gate = torch.sigmoid(gate.float()).to(hidden_states.dtype)
-            if self.gated_attention_proj_granularity_type == "head_wise":
-                attn_out = attn_out.view(-1, self.num_local_heads, self.v_head_dim)
-                attn_out = attn_out * gate.unsqueeze(-1)
-                attn_out = attn_out.reshape(hidden_states.shape[0], -1)
-            else:
-                attn_out = attn_out * gate
+            attn_out = _apply_mla_gate(
+                attn_out, gate, hidden_states.dtype, max_model=self.max_model
+            )
 
         return self.dense(attn_out)[0]
