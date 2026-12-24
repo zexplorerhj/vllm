@@ -1,0 +1,22 @@
+vllm/v1/spec_decode/llm_base_proposer.py
+  s_8bf236288ebc6a::t_7c81b589ac8970 350-354
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "afc578d12e932f427c0d6a220ff52427d789d72b",
+  "prompts": {},
+  "sessions": {
+    "s_8bf236288ebc6a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5147e50-3193-477d-82ce-e50c55a75ae6",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7c81b589ac8970": 26
+  }
+}

@@ -1,0 +1,43 @@
+docs/features/disagg_prefill.md
+  s_257af261887c14::t_b7984d86934eaa 52-75
+tests/v1/core/test_prefix_caching.py
+  s_257af261887c14::t_bd4cace9419821 610,674-675,680-683
+tests/v1/core/test_scheduler.py
+  s_257af261887c14::t_51f8d75cfeccb7 8287-8290,8293-8296,8301-8303
+tests/v1/kv_connector/unit/test_mooncake_store_connector.py
+  s_257af261887c14::t_bb2f8c3d521a14 1139-1141
+tests/v1/kv_connector/unit/test_mooncake_store_scheduler.py
+  s_257af261887c14::t_a14598b57fad2a 1072,1098,1117,1143,1168,1190,1205-1216
+tests/v1/kv_connector/unit/test_mooncake_store_worker.py
+  s_257af261887c14::t_e24427e378e770 13-14,23-24,27,62,64-66,75,6283-6413
+tests/v1/kv_connector/unit/test_multi_connector.py
+  s_257af261887c14::t_ff419ccc730242 6,15-17,28-30,43,51-59,62,311-1313,1477,1480,1521,1524,2070,2079-2083,2086-2088
+tests/v1/kv_connector/unit/utils.py
+  s_257af261887c14::t_bfab4ab8ffc8e4 64-67
+vllm/distributed/kv_transfer/kv_connector/v1/base.py
+  s_257af261887c14::t_898d728739fa49 86-105,553-570,650-689
+vllm/distributed/kv_transfer/kv_connector/v1/mooncake/store/scheduler.py
+  s_257af261887c14::t_dfcb9afd7e1682 240
+vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
+  s_257af261887c14::t_949260ec39f70a 6-7,24,35,37-41,56-86,91,176-177,179-181,224-229,238-248,260-262,265-266,381-389,478-518,529-531,587-591,594-726,732-838,840,847-857,868-895,922-924,1001-1002
+vllm/v1/core/sched/scheduler.py
+  s_257af261887c14::t_c8ee62eb5ee7ee 1193-1196,1269-1271,1511-1513,3594-3595,3599-3601,3604,3670,3862,3944-3945
+vllm/v1/request.py
+  s_257af261887c14::t_8c23fa845289e7 245,363
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6542d359f9a9baf2cd3b4a9befd1a65544083f31",
+  "prompts": {},
+  "sessions": {
+    "s_257af261887c14": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27fa2-22ea-7e23-86a1-e4f80c792d93",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "miaoruolin <miaoruolin@U-YXCDC6X4-2241.local>"
+    }
+  }
+}

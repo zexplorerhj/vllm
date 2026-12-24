@@ -1,0 +1,22 @@
+vllm/renderers/chat_utils/chat_template.py
+  s_a7f1a95026a027::t_cdf065b8225950 86,105
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "679548f9fade019f76868338101301efac2ec541",
+  "prompts": {},
+  "sessions": {
+    "s_a7f1a95026a027": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241dd-5da0-7981-ae8e-7af134c4d4e5",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_cdf065b8225950": 1
+  }
+}

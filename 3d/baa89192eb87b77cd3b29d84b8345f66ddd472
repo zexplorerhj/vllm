@@ -1,0 +1,14 @@
+tests/kernels/moe/test_ascend_mc2.py
+  h_a69a7e4ab4fb8d 50-51,56-57,76,133-135,149-154,202
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "3dbaa89192eb87b77cd3b29d84b8345f66ddd472",
+  "prompts": {},
+  "humans": {
+    "h_a69a7e4ab4fb8d": {
+      "author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+.ascend-ops-cache/README.md
+  s_01412f63975f9a::t_79a8025e4dd65f 1-5
+.gitignore
+  s_01412f63975f9a::t_b0e5191375ae63 265-266
+docker/Dockerfile.npu_910c_arm64
+  s_01412f63975f9a::t_61a400df5a34fb 39-40,113,143-151,153-160,163-182,188,209,211-217,233-234
+docker/ling_a3.md
+  s_01412f63975f9a::t_fe9aab8519b2da 47-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9a839846599fe8996a3a30788de80520310fe667",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

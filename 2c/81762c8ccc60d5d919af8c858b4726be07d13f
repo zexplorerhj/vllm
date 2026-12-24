@@ -1,0 +1,38 @@
+.buildkite/test_areas/docker.yaml
+  s_01412f63975f9a::t_1b742701c24ed6 23-25
+.dockerignore
+  s_01412f63975f9a::t_7e05097319d68d 41-44
+.gitattributes
+  s_01412f63975f9a::t_7d83eaa68fdfc6 2
+docker/Dockerfile.npu_910c_arm64
+  s_01412f63975f9a::t_c1bc46113418bd 235
+docker/ling_a3.aci.yml
+  s_01412f63975f9a::t_fcdc57017a3ebc 36
+docker/ling_a3.md
+  s_01412f63975f9a::t_dfd36a2a201dd0 61-68,73-74
+docker/ling_a3_ops.py
+  s_01412f63975f9a::t_9e594f9c93664a 62-67,130-132,137-140
+docker/pkg/arm64/flash_linear_attention_npu_a3-26.11.0.dev20261126+7b0b1b7-py3-none-manylinux_2_34_aarch64.whl
+  s_01412f63975f9a::t_721e179317418d 1-3
+tests/tools/test_ling_a3_fla.py
+  s_01412f63975f9a::t_e04897ddeefccc 10,12,14,17-24,27-28,30-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "2c81762c8ccc60d5d919af8c858b4726be07d13f",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  },
+  "trace_turns": {
+    "t_f7c24d0cae151c": 216
+  }
+}

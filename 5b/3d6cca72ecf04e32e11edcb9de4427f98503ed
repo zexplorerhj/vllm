@@ -1,0 +1,35 @@
+tests/v1/core/test_repetition_detection.py
+  s_3bd6c69117174b::t_c15a298134d6f2 12-85
+tests/v1/engine/test_engine_args.py
+  s_3bd6c69117174b::t_e1bcd19191f216 23-33
+tests/v1/streaming_input/test_scheduler_streaming.py
+  s_3bd6c69117174b::t_498c6183ff06ce 109-127
+vllm/config/scheduler.py
+  s_3bd6c69117174b::t_927fd3187a2bb2 217-220,391
+vllm/engine/arg_utils.py
+  s_3bd6c69117174b::t_5272d1e11be18e 775-777,1856-1859,2779-2781
+vllm/v1/core/rolling_hash.py
+  s_3bd6c69117174b::t_d02ad097a9f1b6 7-14,131-143
+vllm/v1/core/sched/scheduler.py
+  s_3bd6c69117174b::t_a3db2db0bb1672 2160,2895,2952,3260,3298-3302,3606
+vllm/v1/core/sched/utils.py
+  s_3bd6c69117174b::t_a88ac9bc83059c 6,8,11-12,102-106,137-146,148-153,155-157
+vllm/v1/request.py
+  s_3bd6c69117174b::t_05147f89582ab7 34,107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "5b3d6cca72ecf04e32e11edcb9de4427f98503ed",
+  "prompts": {},
+  "sessions": {
+    "s_3bd6c69117174b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cf1-e2a1-7f02-ad6f-3acfef46bac9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+docker/Dockerfile.npu_910c_arm64
+  s_01412f63975f9a::t_8e588af03c6db5 15,38,204-230,232,315
+docker/ling_a3.aci.yml
+  s_01412f63975f9a::t_ba90c771c1eb2e 1-104
+docker/ling_a3.md
+  s_01412f63975f9a::t_b2660f9361e9c7 1-53
+docker/ling_a3_ops.py
+  s_01412f63975f9a::t_bbcd3532c30c4d 1-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "21cd154f57df3f9d0e768c47fd62ce85aee5c9c9",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

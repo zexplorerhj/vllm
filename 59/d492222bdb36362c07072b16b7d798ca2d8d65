@@ -1,0 +1,88 @@
+vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm90.py
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 46,60,155-175,215,219,258-259,261,263-266,270,416-424,488-490,496,502,504,506-508,510,512
+vllm/model_executor/layers/quantization/utils/quant_utils.py
+  s_5656c3e4fe44d3::t_1dd9871fe1d5db 7
+  s_5656c3e4fe44d3::t_af476658818e9d 618
+  s_5656c3e4fe44d3::t_4927802e0d8fce 635-640,647-648
+vllm/model_executor/models/bailing_moe_v3_vl.py
+  s_5656c3e4fe44d3::t_dd868a2507a88e 775-783
+vllm/model_executor/layers/quantization/fp8.py
+  s_5656c3e4fe44d3::t_555eb5af581a6b 115-117
+vllm/models/qwen4_exp/common/qsa_cache.py
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 104-106,296-297
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_5656c3e4fe44d3::t_2a8da263398553 56,58-68
+  s_5656c3e4fe44d3::t_52e38ceaa91e6e 15-33
+  s_5656c3e4fe44d3::t_3273fdfc6fb291 132
+vllm/model_executor/models/bailing_moe_v3.py
+  s_5656c3e4fe44d3::t_4ff5adeb315ef5 1375-1376
+  s_5656c3e4fe44d3::t_90170df48c04a8 1553-1556
+  s_5656c3e4fe44d3::t_889a0687eba014 1566-1568
+  s_5656c3e4fe44d3::t_e3a1fb21a52451 1731-1736
+  s_5656c3e4fe44d3::t_3bfbd498d936fd 590-608,619-622
+  s_5656c3e4fe44d3::t_294e0e8dde8298 265-267
+  s_5656c3e4fe44d3::t_80b72e31d9183e 490-491
+  s_5656c3e4fe44d3::t_6e90686014b159 212-220,223
+  s_5656c3e4fe44d3::t_fa395ad271281d 133,135-138
+  s_5656c3e4fe44d3::t_ecd609c65e16df 1348-1349
+  s_5656c3e4fe44d3::t_8b935599a8de58 1639-1676,1678-1684
+  s_5656c3e4fe44d3::t_b72e8eda230eb1 1461-1478,1489-1490
+vllm/model_executor/layers/rotary_embedding/__init__.py
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 111
+vllm/model_executor/layers/bailing_csa_decode.py
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 1-331
+vllm/model_executor/layers/rotary_embedding/bailing_mrope.py
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 252,255,267,272-280
+vllm/model_executor/models/config.py
+  s_5656c3e4fe44d3::t_3c55fa58a83ce4 1026-1027
+  s_5656c3e4fe44d3::t_76317e105c4b0e 28-51
+vllm/model_executor/layers/bailing_csa.py
+  s_5656c3e4fe44d3::t_2dfdb1231fe1a1 331-334
+  s_5656c3e4fe44d3::t_0a743f9bdd0332 1-2,7-60,62-203,211-326,330,336-340,342-454,459,461-471,473-478,480,482-492,494-519,523-533,535-553,555-576,579-656
+  s_5656c3e4fe44d3::t_fbbc2386fd8105 3-6,61,204-210,327-329,335,341,455-458,460,472,479,481,493,520-522,534,554,577-578
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "59d492222bdb36362c07072b16b7d798ca2d8d65",
+  "prompts": {},
+  "sessions": {
+    "s_5656c3e4fe44d3": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "f1f2cd61-9881-426b-9c6f-8708ffa30266",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a743f9bdd0332": 13,
+    "t_1dd9871fe1d5db": 13,
+    "t_294e0e8dde8298": 13,
+    "t_2a8da263398553": 13,
+    "t_2dfdb1231fe1a1": 13,
+    "t_3273fdfc6fb291": 13,
+    "t_3bfbd498d936fd": 13,
+    "t_3c55fa58a83ce4": 13,
+    "t_4927802e0d8fce": 13,
+    "t_4ff5adeb315ef5": 13,
+    "t_52e38ceaa91e6e": 13,
+    "t_555eb5af581a6b": 13,
+    "t_6e90686014b159": 13,
+    "t_76317e105c4b0e": 13,
+    "t_80b72e31d9183e": 13,
+    "t_889a0687eba014": 13,
+    "t_8b935599a8de58": 13,
+    "t_90170df48c04a8": 13,
+    "t_aacf24b90a791a": 13,
+    "t_af476658818e9d": 13,
+    "t_b72e8eda230eb1": 13,
+    "t_dd868a2507a88e": 13,
+    "t_e3a1fb21a52451": 13,
+    "t_ecd609c65e16df": 13,
+    "t_f086d386c577d8": 13,
+    "t_fa395ad271281d": 13,
+    "t_fbbc2386fd8105": 13
+  }
+}

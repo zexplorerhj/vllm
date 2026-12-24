@@ -1,0 +1,23 @@
+tests/kernels/mamba/test_kda_npu.py
+  s_01412f63975f9a::t_c3c9d4ce3d21b6 146-192
+vllm/model_executor/layers/mamba/ops/kda_npu.py
+  s_01412f63975f9a::t_e2259a5a890c72 118-143
+vllm/model_executor/models/bailing_moe_v3.py
+  s_01412f63975f9a::t_5e85619236ceb0 1002,1007-1010,1092-1143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "9ac39834b35391541f8d0b2a064b5877eb5cb6d7",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

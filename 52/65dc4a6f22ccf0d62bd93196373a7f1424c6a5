@@ -1,0 +1,27 @@
+.buildkite/native_npu/compute-backends.yaml
+  s_01412f63975f9a::t_cb76291ab73c55 18-21,45
+tests/kernels/mamba/test_kda_npu.py
+  s_01412f63975f9a::t_e73f1e32163010 1-98
+vllm/model_executor/layers/mamba/ops/kda_npu.py
+  s_01412f63975f9a::t_d4b46827c7f8cd 1-89
+vllm/model_executor/models/bailing_moe_v3.py
+  s_01412f63975f9a::t_b45c8c5bf9d432 807-819,997-1033,1206-1237
+vllm/v1/attention/backends/gdn_attn.py
+  s_01412f63975f9a::t_64e80a054ad5dd 209,709
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5265dc4a6f22ccf0d62bd93196373a7f1424c6a5",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

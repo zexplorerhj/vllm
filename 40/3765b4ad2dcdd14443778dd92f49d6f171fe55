@@ -1,0 +1,30 @@
+vllm/model_executor/layers/rotary_embedding/bailing_mrope.py
+  s_ffcdb55a967f62::t_ccc2653d69cd57 152-155,172-175,265
+tests/model_executor/test_bailing_mrope.py
+  s_ffcdb55a967f62::t_ccc2653d69cd57 150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "403765b4ad2dcdd14443778dd92f49d6f171fe55",
+  "prompts": {},
+  "sessions": {
+    "s_ffcdb55a967f62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85709a52-06a3-4c0f-907e-f3c3f1d1079a",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_54d6580d94fe8a": 36,
+    "t_8c0dbf289ec5a0": 36,
+    "t_8d479aa1f2d884": 36,
+    "t_8e296f93fbe714": 36,
+    "t_9a9e2f7a61971c": 36,
+    "t_9f814505b2610a": 37,
+    "t_ccc2653d69cd57": 36
+  }
+}
