@@ -1,0 +1,35 @@
+vllm/models/bailing_v3/common/attention.py
+  s_c97b465e7877d4::t_547861525be3e9 118-128
+  s_c97b465e7877d4::t_281d3f036734ac 270
+  s_c97b465e7877d4::t_1591ef8924c5e2 3-9,12,18-21,27,40,43-45,47,87-95,98,104-117,137-138,224-225,259-269,271-278,283,289-292,310,317-319
+  s_c97b465e7877d4::t_810136c9f58a7a 26
+vllm/models/bailing_v3/common/model.py
+  s_c97b465e7877d4::t_10fa39eb5cbd72 91-92
+  s_c97b465e7877d4::t_547861525be3e9 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "e50e7a52ddda08280f2d050faa216fbd2e523e3b",
+  "prompts": {},
+  "sessions": {
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10fa39eb5cbd72": 19,
+    "t_1591ef8924c5e2": 19,
+    "t_281d3f036734ac": 19,
+    "t_547861525be3e9": 19,
+    "t_689eb858541572": 19,
+    "t_810136c9f58a7a": 19,
+    "t_bd9f70bf0fb144": 19,
+    "t_ec9763912f3916": 19
+  }
+}

@@ -1,0 +1,31 @@
+vllm/config/speculative.py
+  s_8bf236288ebc6a::t_dd5ee94bc12b9d 856-860
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_8bf236288ebc6a::t_5c862fa1333730 323
+  s_8bf236288ebc6a::t_697ba6e6955eec 322,324-387
+tests/transformers_utils/test_dspark_mla_config.py
+  s_8bf236288ebc6a::t_0a73efc21273c4 9
+  s_8bf236288ebc6a::t_5aca595d47c2b2 154-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "a37bcb8ddec60c976e387c3ea84f71bcc65baddd",
+  "prompts": {},
+  "sessions": {
+    "s_8bf236288ebc6a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f5147e50-3193-477d-82ce-e50c55a75ae6",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_0a73efc21273c4": 36,
+    "t_5c862fa1333730": 36,
+    "t_697ba6e6955eec": 36,
+    "t_dd5ee94bc12b9d": 36
+  }
+}

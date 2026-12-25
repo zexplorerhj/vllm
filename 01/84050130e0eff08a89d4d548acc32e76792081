@@ -1,0 +1,24 @@
+vllm/kernels/triton/fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_d09bbbffca5ca3 36-37,63-64,74-78
+tests/kernels/core/test_fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_d09bbbffca5ca3 152
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0184050130e0eff08a89d4d548acc32e76792081",
+  "prompts": {},
+  "sessions": {
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_d09bbbffca5ca3": 13
+  }
+}

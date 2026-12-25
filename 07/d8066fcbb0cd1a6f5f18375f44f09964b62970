@@ -1,0 +1,28 @@
+tests/v1/core/test_output.py
+  h_833aeec65eedb4 3,14,16,150-181
+tests/v1/core/test_scheduler.py
+  h_833aeec65eedb4 4,6780-6938
+tests/v1/kv_connector/unit/test_multi_connector.py
+  h_833aeec65eedb4 1154-1187
+tests/v1/worker/test_gpu_model_runner_mm_gather.py
+  h_833aeec65eedb4 15,21-31,112-198
+vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
+  h_833aeec65eedb4 238-241
+vllm/v1/core/sched/output.py
+  h_833aeec65eedb4 59,64-71
+vllm/v1/core/sched/scheduler.py
+  h_833aeec65eedb4 220,879-885,941-944,1340-1343,1353,1363,1543-1551,1599-1601,1938,1955-1959,2015,3324-3378,3438-3449
+vllm/v1/request.py
+  h_833aeec65eedb4 229
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "07d8066fcbb0cd1a6f5f18375f44f09964b62970",
+  "prompts": {},
+  "humans": {
+    "h_833aeec65eedb4": {
+      "author": "miaoruolin <miaoruolin@U-YXCDC6X4-2241.local>"
+    }
+  }
+}

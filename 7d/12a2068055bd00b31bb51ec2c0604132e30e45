@@ -1,0 +1,25 @@
+tests/v1/engine/test_output_processor.py
+  s_3bd6c69117174b::t_89827335f54f50 2210-2254
+vllm/v1/engine/async_llm.py
+  s_3bd6c69117174b::t_e627cfeb6c5ba4 199-201
+vllm/v1/engine/llm_engine.py
+  s_3bd6c69117174b::t_c064df53c57921 121-123
+vllm/v1/engine/output_processor.py
+  s_3bd6c69117174b::t_787beb1d029487 623,634,934-938
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "7d12a2068055bd00b31bb51ec2c0604132e30e45",
+  "prompts": {},
+  "sessions": {
+    "s_3bd6c69117174b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29cf1-e2a1-7f02-ad6f-3acfef46bac9",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+vllm/models/bailing_v3/common/kda.py
+  s_a8e4f0bcdd43eb::t_cb51585b944097 402-403,439-443
+vllm/models/bailing_v3/common/model.py
+  s_a8e4f0bcdd43eb::t_9d882e82b9990a 935
+examples/offline_inference/bailing_graph_worker.py
+  s_a8e4f0bcdd43eb::t_7e601593ac1194 97
+  s_a8e4f0bcdd43eb::t_eb35d739a83346 10
+  s_a8e4f0bcdd43eb::t_7c6e0ae474792a 14
+  s_a8e4f0bcdd43eb::t_55b009e2f2b72f 98
+tests/kernels/moe/test_powlu_fusion.py
+  s_a8e4f0bcdd43eb::t_7c6e0ae474792a 103
+examples/offline_inference/bailing_max_smoke.py
+  s_a8e4f0bcdd43eb::t_7c6e0ae474792a 134
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "d21800e71282eec5ab64372612155195a92b334d",
+  "prompts": {},
+  "sessions": {
+    "s_a8e4f0bcdd43eb": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2915c-ebf4-7511-b697-12c10dee9207",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_7c6e0ae474792a": 2,
+    "t_7e601593ac1194": 2,
+    "t_96808acd8c5caf": 2,
+    "t_9d882e82b9990a": 2,
+    "t_cb51585b944097": 2,
+    "t_eb35d739a83346": 2
+  }
+}

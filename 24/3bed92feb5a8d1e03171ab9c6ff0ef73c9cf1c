@@ -1,0 +1,21 @@
+docker/ling_a3.aci.yml
+  s_01412f63975f9a::t_c5639d66c1333d 1-104
+docker/ling_a3.md
+  s_01412f63975f9a::t_dcb5cb0f3263c5 1-50
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "243bed92feb5a8d1e03171ab9c6ff0ef73c9cf1c",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

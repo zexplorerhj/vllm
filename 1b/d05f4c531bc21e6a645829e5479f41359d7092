@@ -1,0 +1,99 @@
+tests/models/test_dspark_mla.py
+  s_ffcdb55a967f62::t_15a363505622ce 16-20,25,501-538
+vllm/models/bailing_v3/common/multimodal.py
+  s_ffcdb55a967f62::t_f3bd013bad1fe1 695
+  s_41c5c4c56e7ed9::t_0adccf60174b56 27,498
+vllm/models/bailing_v3/common/weights.py
+  s_ffcdb55a967f62::t_6615f3300183d9 45-47,49-66,71-79
+  s_ffcdb55a967f62::t_191e3738bbf0c6 48,67-70
+vllm/model_executor/models/config.py
+  s_38f753860945bf::t_901e3011db770d 36-45,2301-2302
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_ffcdb55a967f62::t_b025e1d28864e0 37,39-49,52-58,109
+  s_ffcdb55a967f62::t_9b8a949b4f8d49 50-51
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_ffcdb55a967f62::t_9784b683cb99ed 154-159
+vllm/model_executor/layers/mla.py
+  s_ffcdb55a967f62::t_9e4961cf45803d 40,124
+tests/models/bailing_v3/test_csa.py
+  s_ffcdb55a967f62::t_2945b96f7794ae 1-120
+vllm/models/bailing_v3/__init__.py
+  s_41c5c4c56e7ed9::t_f0f8649bac1127 4,13
+vllm/models/bailing_v3/common/attention.py
+  s_ffcdb55a967f62::t_ef113efe03507e 11,16,72-79,82,89-90,98-100,167-170,222-240,242,252-255,270,272
+vllm/models/bailing_v3/common/dspark_mla.py
+  s_ffcdb55a967f62::t_e5891f67512798 331,394,407,535,609-629,642,646-653
+  s_ffcdb55a967f62::t_9b59f4555974e8 501-516
+  s_ffcdb55a967f62::t_b08321c2d3c8f6 65,536
+  s_ffcdb55a967f62::t_fdb08794700613 19,25-30,37,47,63
+  s_ffcdb55a967f62::t_e04d8c9e9737bc 630
+  s_38f753860945bf::t_9aab0d1d897969 1-18,20-24,31-36,38-46,48-62,64,132-241,243-330,332-385,387-393,395-406,408,410-500,517-525,527-534,537-608,631-641,643-645,654-657
+  s_ffcdb55a967f62::t_927bfe1c2954ad 66-131,242,386,409,526
+vllm/model_executor/models/registry.py
+  s_41c5c4c56e7ed9::t_f0f8649bac1127 766-769
+vllm/models/bailing_v3/common/quantization.py
+  s_ffcdb55a967f62::t_2f8c107fc64b9c 39-46
+vllm/models/bailing_v3/common/model.py
+  s_41c5c4c56e7ed9::t_0adccf60174b56 44-50,58,60-63,71,224-225,230,248-249,296,323-338,349-350,375,388-398,401-404,409-410,417-419,421,466
+tests/transformers_utils/test_dspark_mla_config.py
+  s_ffcdb55a967f62::t_d452c100b8a084 154-173
+vllm/models/bailing_v3/nvidia/ops/csa_decode.py
+  s_ffcdb55a967f62::t_749ff9e177c99f 1-73,79-412
+  s_41c5c4c56e7ed9::t_8f03bdc37b0d31 74-78
+vllm/models/bailing_v3/nvidia/ops/csa_prefill.py
+  s_41c5c4c56e7ed9::t_d7f618b16b95b6 10-14
+  s_ffcdb55a967f62::t_08b32255a3320d 1-9,15-84,88-107,112-121
+  s_41c5c4c56e7ed9::t_3c6bac084c4f56 108-111
+  s_41c5c4c56e7ed9::t_f0e40e5c86039f 85-87
+vllm/models/bailing_v3/nvidia/ops/csa.py
+  s_ffcdb55a967f62::t_40f4ba3d80295f 13
+  s_ffcdb55a967f62::t_fc9b6ff81c6536 517
+  s_41c5c4c56e7ed9::t_86990aa7e99ea7 373
+  s_ffcdb55a967f62::t_a0ca9a7d0452b3 645-648
+  s_ffcdb55a967f62::t_11029d32e10e31 1-12,14-218,220-372,374-382,384-516,518-537,542-644,649-772
+  s_41c5c4c56e7ed9::t_d735d0ab790c9d 383
+  s_ffcdb55a967f62::t_75a5295665d87e 538-541
+  s_41c5c4c56e7ed9::t_dbf532dd77a84f 219
+vllm/v1/worker/gpu/spec_decode/dspark/config.py
+  s_ffcdb55a967f62::t_57b6a1dea3fc03 12,134,136,231-239
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "1bd05f4c531bc21e6a645829e5479f41359d7092",
+  "prompts": {},
+  "sessions": {
+    "s_38f753860945bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "689f785b-81f2-4356-ae26-70f2e45425e3",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_41c5c4c56e7ed9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "509a441c-1f54-44b7-a6d5-a8bf930430e0",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_ffcdb55a967f62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85709a52-06a3-4c0f-907e-f3c3f1d1079a",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_191e3738bbf0c6": 45,
+    "t_40f4ba3d80295f": 45,
+    "t_75a5295665d87e": 45,
+    "t_9b8a949b4f8d49": 45,
+    "t_a0ca9a7d0452b3": 45,
+    "t_fc9b6ff81c6536": 45
+  }
+}

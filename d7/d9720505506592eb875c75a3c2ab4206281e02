@@ -1,0 +1,158 @@
+tests/models/bailing/nvidia/test_csa_prefill.py
+  s_c97b465e7877d4::t_f4a837657094dd 12,17
+  s_582df44d64a955::t_42e975f2ed01c3 90-136
+tests/model_executor/test_bailing_pp_boundary.py
+  s_3da892c78ffddc::t_e6417631c0fc04 1-62
+vllm/model_executor/layers/bailing_csa.py
+  s_c97b465e7877d4::t_f4a837657094dd 34-67,152-165,170-171,175-182,184-220,226-238,373-380,390-394,409
+  s_3da892c78ffddc::t_90eea84b3fca2e 11-12,29,507,510,513-516,518-519,522-535,538-547,569,584-603,615-617,636,659-660,680-684,686,688-691,693-697,700-701,711-712,726-730,740,746,752,756,758,763-765,771-776
+docs/models/bailing_max.md
+  s_3da892c78ffddc::t_301608ee631f6e 211-222
+  s_3da892c78ffddc::t_c9f8e4dab14392 204-206
+  s_3da892c78ffddc::t_fa1cccea9424c0 200-202
+  s_3da892c78ffddc::t_e781cd35ce5df2 207-210
+  s_3da892c78ffddc::t_add59845700076 1,3,6,17-20,29-41,49-51,59,62-67,90-95,116-141,203,236-306
+vllm/model_executor/layers/fused_moe/deep_gemm_mega_moe.py
+  s_3da892c78ffddc::t_8a769cd0999f46 869-875
+  s_3da892c78ffddc::t_909c392469276c 50-60,64-65
+  s_3da892c78ffddc::t_5c069e6acadf5a 78,89-90
+  s_3da892c78ffddc::t_dd4452230c9484 81,87,184,391,393-395,399,403-404,408,1115-1120,1127-1130
+  s_3da892c78ffddc::t_2d20a51c5f35f8 16,49,61-63,66-68,392,851,855,911
+  s_3da892c78ffddc::t_9eaa7e8c68da15 1038-1039,1043-1048,1107-1114,1133
+  s_3da892c78ffddc::t_851f92e1562017 329,396-398,400-402,405-407,1121-1126
+tests/model_executor/test_bailing_mega_moe.py
+  s_3da892c78ffddc::t_83b3d59457e59f 46-62
+  s_3da892c78ffddc::t_8b69e8437f34c3 1-45
+vllm/model_executor/models/bailing_moe_v3.py
+  s_3da892c78ffddc::t_5e2fb5facd5aa1 1792-1795
+  s_3da892c78ffddc::t_f7520924d62237 1440-1441,1444-1446,1448-1453,1813,1817,1998,2000
+  s_3da892c78ffddc::t_4501ff0d345aa0 925,977,1436-1439,1442-1443,1447,1454-1455,1457-1460,1488-1492,1494-1499,1997,2111
+  s_3da892c78ffddc::t_f181fa861db8b1 1736-1740,1797-1805,1814,1939
+  s_3da892c78ffddc::t_333815be643aef 714,895,931,975,1535,1541,1784-1788,1821-1823,1943-1944
+  s_3da892c78ffddc::t_4f8b6888c188bc 1493
+  s_8398fc71412c24::t_4707d0e30ec853 38,98,102-103,112-119,124-130,139-140,144-147,151-158,276-283,287-289,471,505-508,512-523,654,712-713,871-894,896-897,921-924,926-930,932-974,976,978-992,1010-1011,1013,1024,1026-1027,1419-1422,1432,1506-1512,1532-1534,1536-1540,1618,1626-1629,1663-1665,1684-1692,1753-1759,1773,1806-1812,1815-1816,1842-1843,1856-1858,1888-1890,1923,1969-1996,1999,2001-2006,2008-2017,2066-2069,2097,2107-2110,2116,2124-2126
+vllm/model_executor/models/bailing_mega_moe.py
+  s_3da892c78ffddc::t_8c097215413e94 1-6,8,10-21,25-31,41,49,51,53-54,57-60,66,68,76,82-84,94-96,110-111,113
+  s_3da892c78ffddc::t_5ca9855bdf83f6 9,61,64-65,97,101,112,114-117,120-121,125-128
+  s_3da892c78ffddc::t_685d875c34c9a0 99-100
+  s_3da892c78ffddc::t_61fdd2493fcab9 7,22-24,32-40,42-48,69-75,77-79,81,85-93,118-119,122-124
+  s_3da892c78ffddc::t_4188ac54a59e3a 50,52,55-56,62-63,67,80,98,102-109
+.buildkite/test_areas/kernels.yaml
+  s_582df44d64a955::t_78f3a97e1f5d2c 151,154-157,159,255-262,264-269
+.buildkite/test_areas/misc.yaml
+  s_582df44d64a955::t_9b216ad37dd453 911-915
+benchmarks/kernels/benchmark_ling_kda_verify.py
+  s_3da892c78ffddc::t_e8c0ee36f9324e 1-185
+docs/models/supported_models.md
+  s_582df44d64a955::t_41877dfc9e1524 391,560
+examples/offline_inference/bailing_max_smoke.py
+  s_582df44d64a955::t_31bf796417ea77 57-61,100-101
+examples/offline_inference/prepare_ling_dspark.py
+  s_3da892c78ffddc::t_25334f2da43476 1-74
+tests/kernels/moe/test_powlu_fusion.py
+  s_582df44d64a955::t_77f75cf7b0e5f6 96-156
+tests/kernels/utils.py
+  s_582df44d64a955::t_921ffddb67dfdc 177,222-224,240,248,254,273,297
+tests/model_executor/test_bailing_max.py
+  s_582df44d64a955::t_f367440e39968c 20,63-71,85,305,384-389,497,589-593,597-599,601,603-606,611,659-661,710,760-764,803-823,847-1043
+tests/model_executor/test_ling_max_dspark.py
+  s_3da892c78ffddc::t_ce61c6dad62505 1-141
+tests/models/bailing/nvidia/test_csa_decode_graph.py
+  s_582df44d64a955::t_e869bef8263112 8,26-29,35-36,57,119,138-139,141,143,153-154,163-196,238,266,297-367
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_582df44d64a955::t_6bb6a0cfe6f45d 249-342
+vllm/_custom_ops.py
+  s_8398fc71412c24::t_296fa4225db251 3046-3055
+vllm/config/kernel.py
+  s_8398fc71412c24::t_01da11c493fd8a 319
+vllm/model_executor/layers/activation.py
+  s_582df44d64a955::t_6226abe319125e 83-85,87-88,91,94-106
+vllm/model_executor/layers/bailing_csa_decode.py
+  s_582df44d64a955::t_69a0e8f0689bc0 11,22-27,31-37,40,43-47,280,315-321,329-331,388-398,402-404,432
+vllm/model_executor/layers/bailing_csa_prefill.py
+  s_582df44d64a955::t_ae10770e2fbc34 60-70,82-88
+vllm/model_executor/layers/fused_moe/router/gate_linear.py
+  s_8398fc71412c24::t_106e9f74f065b5 136-140,148-149
+vllm/model_executor/layers/quantization/modelopt.py
+  s_582df44d64a955::t_5509c265a98d5d 8,1315,1329,1334
+vllm/model_executor/models/bailing_dspark_mla.py
+  s_3da892c78ffddc::t_c3fa581b11bf42 1-169
+vllm/model_executor/models/bailing_moe_v3_vl.py
+  s_3da892c78ffddc::t_569a23adeee719 50,527,747,762-769
+vllm/model_executor/models/config.py
+  s_582df44d64a955::t_02f2386d5a5740 38-40,44-72
+vllm/model_executor/models/registry.py
+  s_3da892c78ffddc::t_1438655765dbe8 719-722
+vllm/models/kimi_k3/nvidia/dspark_mla.py
+  s_3da892c78ffddc::t_e69f4902f134b4 148-149,179,447,483
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_582df44d64a955::t_e00be7efaafd2a 15-33,90-96,112,115-116,125,132-134,279,282-284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "d7d9720505506592eb875c75a3c2ab4206281e02",
+  "prompts": {},
+  "sessions": {
+    "s_3da892c78ffddc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a23619-143d-7990-b2a4-bf498dbac6f7",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_582df44d64a955": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2680c-53ff-7472-992f-e9141cb27043",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_8398fc71412c24": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28bbc-72f5-7a90-b9f9-9ee4a1f8d8a5",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_2d20a51c5f35f8": 122,
+    "t_301608ee631f6e": 124,
+    "t_333815be643aef": 113,
+    "t_4188ac54a59e3a": 124,
+    "t_4501ff0d345aa0": 122,
+    "t_4f8b6888c188bc": 124,
+    "t_5c069e6acadf5a": 122,
+    "t_5ca9855bdf83f6": 122,
+    "t_5e2fb5facd5aa1": 109,
+    "t_61fdd2493fcab9": 122,
+    "t_685d875c34c9a0": 124,
+    "t_83b3d59457e59f": 124,
+    "t_851f92e1562017": 122,
+    "t_8a769cd0999f46": 124,
+    "t_8b69e8437f34c3": 122,
+    "t_8c097215413e94": 122,
+    "t_909c392469276c": 122,
+    "t_9eaa7e8c68da15": 124,
+    "t_c9f8e4dab14392": 122,
+    "t_dd4452230c9484": 122,
+    "t_e6417631c0fc04": 113,
+    "t_e781cd35ce5df2": 122,
+    "t_f181fa861db8b1": 109,
+    "t_f4a837657094dd": 5,
+    "t_f7520924d62237": 122,
+    "t_fa1cccea9424c0": 113
+  }
+}

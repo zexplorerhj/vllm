@@ -1,0 +1,22 @@
+vllm/entrypoints/generate/base/serving.py
+  s_a7f1a95026a027::t_ee263535a2b76e 205-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "989186b960c939803e10003ddc145abef3e17711",
+  "prompts": {},
+  "sessions": {
+    "s_a7f1a95026a027": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a241dd-5da0-7981-ae8e-7af134c4d4e5",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_ee263535a2b76e": 1
+  }
+}

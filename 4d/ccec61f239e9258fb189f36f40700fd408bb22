@@ -1,0 +1,19 @@
+vllm/v1/core/kv_cache_utils.py
+  s_7ff8f370835a56::t_2138bae8bda94a 1769,1793-1798,1800-1801,1807-1841
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "4dccec61f239e9258fb189f36f40700fd408bb22",
+  "prompts": {},
+  "sessions": {
+    "s_7ff8f370835a56": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2841d-f223-79d3-b5ad-2499a8c59e44",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+tests/v1/attention/test_npu_mla.py
+  s_01412f63975f9a::t_5888dfc86a38f5 189-248
+vllm/v1/attention/backends/mla/ascend.py
+  s_01412f63975f9a::t_621f06b854e4b5 85-90,105-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "22d2b0b6f414cd85df4dd7375208ac8fcd496ff2",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

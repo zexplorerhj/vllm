@@ -1,0 +1,21 @@
+tests/kernels/mamba/test_kda_npu.py
+  s_01412f63975f9a::t_70578d63e52349 50-52,60,65-69,72-73,76-79
+tests/v1/attention/test_npu_mla.py
+  s_01412f63975f9a::t_0e867e3bea6755 101
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "4107509d090628f94cc5a2b80f7b1d4e41d42e08",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

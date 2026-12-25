@@ -1,0 +1,19 @@
+vllm/models/bailing_v3/common/dspark_mla.py
+  s_ab448ad3682d33::t_0e47e326e043cd 6-7,12,14,16-20,22-32,34-35,37,41-114,116-145,151-153,155,158-159,162,180,186-267,269-468,470-471,474-480,483,500-566,572-573,575,582-596,598,600,603-609,614-623,625,628,630-632
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.1",
+  "base_commit_sha": "18aa401291ccf2e12f34bdbac404e029f24be871",
+  "prompts": {},
+  "sessions": {
+    "s_ab448ad3682d33": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297ba-b8cd-7f02-ae2e-bbe9c2f3eb0a",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}

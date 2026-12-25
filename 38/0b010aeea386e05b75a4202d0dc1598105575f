@@ -1,0 +1,29 @@
+vllm/models/bailing_v3/common/model.py
+  s_c97b465e7877d4::t_d988ee145da2dd 88-93
+vllm/models/bailing_v3/common/attention.py
+  s_c97b465e7877d4::t_6235178fd4b506 45
+  s_c97b465e7877d4::t_6cce0afcbfdc5f 46
+vllm/models/bailing_v3/common/quantization.py
+  s_c97b465e7877d4::t_d988ee145da2dd 36-45,49-51,62
+  s_c97b465e7877d4::t_6235178fd4b506 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "380b010aeea386e05b75a4202d0dc1598105575f",
+  "prompts": {},
+  "sessions": {
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_6235178fd4b506": 20,
+    "t_d988ee145da2dd": 20
+  }
+}

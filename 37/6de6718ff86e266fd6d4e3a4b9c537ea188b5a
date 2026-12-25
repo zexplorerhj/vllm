@@ -1,0 +1,32 @@
+vllm/models/bailing_v3/common/attention.py
+  s_ffcdb55a967f62::t_5272c31582c5f1 233-234
+  s_ffcdb55a967f62::t_ca20cc8e78f518 32
+vllm/models/bailing_v3/csa.py
+  s_ffcdb55a967f62::t_8d10f591300996 1-22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "376de6718ff86e266fd6d4e3a4b9c537ea188b5a",
+  "prompts": {},
+  "sessions": {
+    "s_ffcdb55a967f62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85709a52-06a3-4c0f-907e-f3c3f1d1079a",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zexplorerhj <zhjoneson@163.com>"
+    }
+  },
+  "trace_turns": {
+    "t_10dee41803a70d": 56,
+    "t_5272c31582c5f1": 59,
+    "t_67732c03d88fb1": 51,
+    "t_6f0ed2128c4b78": 56,
+    "t_8d10f591300996": 59,
+    "t_963b1cde508e44": 51,
+    "t_ca20cc8e78f518": 59,
+    "t_d33ba988d93433": 51
+  }
+}

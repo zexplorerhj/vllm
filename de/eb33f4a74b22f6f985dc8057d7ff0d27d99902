@@ -1,0 +1,19 @@
+vllm/v1/attention/backends/utils.py
+  s_7ff8f370835a56::t_df14bdc86e45e0 303-310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "deeb33f4a74b22f6f985dc8057d7ff0d27d99902",
+  "prompts": {},
+  "sessions": {
+    "s_7ff8f370835a56": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2841d-f223-79d3-b5ad-2499a8c59e44",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}
