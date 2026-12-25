@@ -1,0 +1,19 @@
+vllm/model_executor/models/bailing_moe_v3_mtp.py
+  s_2f4069cbc7747f::t_8971233e9cd755 176-183,230-232,444-449
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "932a9fa66e9d09bdaf2c58592c75288363e60ee2",
+  "prompts": {},
+  "sessions": {
+    "s_2f4069cbc7747f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a19a46-75cb-7ed0-82e8-62ba023df23b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

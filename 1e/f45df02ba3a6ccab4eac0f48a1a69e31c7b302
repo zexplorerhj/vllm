@@ -1,0 +1,25 @@
+tests/entrypoints/e2e/openai/chat_completion/test_completion_with_function_calling.py
+  s_01412f63975f9a::t_f72447caa64ec4 131,148-149,377-389,391,426,460
+tests/entrypoints/unit_tests/openai/chat_completion/test_serving_chat.py
+  s_01412f63975f9a::t_c86597e90225f5 3277-3288
+vllm/entrypoints/serve/utils/tool_calls_utils.py
+  s_01412f63975f9a::t_1b753af7a573a7 5,50-52,58-60
+vllm/envs.py
+  s_01412f63975f9a::t_20deb1ecd7e683 29,872-875,2662
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "1ef45df02ba3a6ccab4eac0f48a1a69e31c7b302",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

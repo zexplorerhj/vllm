@@ -1,0 +1,16 @@
+tests/kernels/mamba/test_kda_npu.py
+  h_a69a7e4ab4fb8d 193-246
+vllm/model_executor/models/bailing_moe_v3.py
+  h_a69a7e4ab4fb8d 1008,1010,1014-1033,1036,1040-1041,1044,1046-1049,1051,1203,1319,1330
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "1d2a594383909b10695c84d8ad1c10ba831bafda",
+  "prompts": {},
+  "humans": {
+    "h_a69a7e4ab4fb8d": {
+      "author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

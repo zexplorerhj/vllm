@@ -1,0 +1,21 @@
+tools/mirror_cmake_deps.py
+  s_1053bc57915cba::t_3a5c13c108face 164-166
+tools/test_mirror_cmake_deps.py
+  s_1053bc57915cba::t_5e98aa675e9ae6 1-49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "3d6603f8ccd5584c4d5596f240e24b41af435d63",
+  "prompts": {},
+  "sessions": {
+    "s_1053bc57915cba": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1ac76-8cad-76a0-bff2-4816eb2bcc87",
+        "model": "gpt-6-astra"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    }
+  }
+}

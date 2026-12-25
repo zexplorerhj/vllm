@@ -1,0 +1,21 @@
+tests/models/qwen4_exp/test_qwen4_exp_npu.py
+  s_01412f63975f9a::t_5c9468a7e3e4ef 424,426,439-440,453-456
+vllm/model_executor/layers/mamba/ops/causal_conv1d_npu.py
+  s_01412f63975f9a::t_5c9468a7e3e4ef 52-53
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f737fe2eb4a6510564a30468c6eb4ad56aebc13b",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

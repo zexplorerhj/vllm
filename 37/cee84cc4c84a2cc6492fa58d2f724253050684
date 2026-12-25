@@ -1,0 +1,16 @@
+tests/kernels/mamba/test_kda_npu.py
+  h_a69a7e4ab4fb8d 50-52,58,62-64,70-72,101,103-104,108-145
+vllm/model_executor/layers/mamba/ops/kda_npu.py
+  h_a69a7e4ab4fb8d 74-96,112-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "37cee84cc4c84a2cc6492fa58d2f724253050684",
+  "prompts": {},
+  "humans": {
+    "h_a69a7e4ab4fb8d": {
+      "author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

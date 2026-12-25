@@ -1,0 +1,23 @@
+.buildkite/native_npu/native-mc2.yaml
+  s_01412f63975f9a::t_60e21afa0437ce 18
+tests/kernels/moe/test_ascend_mc2.py
+  s_01412f63975f9a::t_9f1b9f2458215e 19,26,50-51,80-81,97-113,159,205,209
+vllm/model_executor/models/bailing_moe_v3.py
+  s_01412f63975f9a::t_b4ef373660b24e 34,115,451,459,468,1314-1321,1354,1358,1382-1383,1388-1390
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "fbca047c8ceb55287c8c7ff8ab1e451daa2e1d34",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+vllm/v1/core/single_type_kv_cache_manager.py
+  s_02192fcd3e1eb5::t_1dd25d07001be2 301,313-316
+  s_02192fcd3e1eb5::t_65ad9e1a565b27 295-300,302-312,317
+tests/v1/core/test_single_type_kv_cache_manager.py
+  s_02192fcd3e1eb5::t_5006f8e2beeda1 214
+  s_02192fcd3e1eb5::t_bcdc698bacd178 233-262
+  s_02192fcd3e1eb5::t_e6616aab6af704 220-221,227
+  s_02192fcd3e1eb5::t_25d3734fe35ee3 200-213,215-219,222-226,228-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "8a6620e2b8a81aed1f9fe4598fe07364c6192136",
+  "prompts": {},
+  "sessions": {
+    "s_02192fcd3e1eb5": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1edd1-8477-77f2-b997-87ce778cdcbe",
+        "model": "gpt-6.1-terra"
+      },
+      "human_author": "yunzhi <ningyunxiao.nyx@antgroup.com>"
+    }
+  }
+}

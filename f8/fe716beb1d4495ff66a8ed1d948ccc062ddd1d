@@ -1,0 +1,21 @@
+tests/v1/kv_connector/unit/test_decode_bench_connector.py
+  s_4c7ab0f14e842d::t_03aa8b78ddde4c 1166-1184
+vllm/distributed/kv_transfer/kv_connector/v1/decode_bench_connector.py
+  s_4c7ab0f14e842d::t_cad39a00fcddc1 38-42,445-456,509-514,564
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f8fe716beb1d4495ff66a8ed1d948ccc062ddd1d",
+  "prompts": {},
+  "sessions": {
+    "s_4c7ab0f14e842d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2493e-6a32-7163-96fe-83324691230d",
+        "model": "gpt-6.2-astra"
+      },
+      "human_author": "funanyang <fny02324681@antgroup.com>"
+    }
+  }
+}

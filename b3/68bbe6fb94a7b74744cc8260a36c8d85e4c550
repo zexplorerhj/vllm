@@ -1,0 +1,134 @@
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_c97b465e7877d4::t_f909bb60095bed 42-92,140-157,249-342
+vllm/model_executor/layers/powlu.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-103
+vllm/model_executor/layers/fused_moe/experts/mxfp8_native_moe.py
+  s_c97b465e7877d4::t_f909bb60095bed 351-360
+vllm/model_executor/layers/quantization/utils/config_utils.py
+  s_c97b465e7877d4::t_f909bb60095bed 386,388-389
+examples/template_bailing_max.jinja
+  s_c97b465e7877d4::t_f909bb60095bed 1-178
+tests/kernels/utils.py
+  s_c97b465e7877d4::t_f909bb60095bed 216,261-263,279,287,293,312,336
+vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
+  s_c97b465e7877d4::t_f909bb60095bed 67-79,341-348
+vllm/model_executor/models/config.py
+  s_c97b465e7877d4::t_f909bb60095bed 36-85,2274-2278
+vllm/model_executor/layers/quantization/utils/quant_utils.py
+  s_c97b465e7877d4::t_f909bb60095bed 7,679,696-701,708-709
+vllm/model_executor/layers/bailing_csa.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-777
+examples/offline_inference/prepare_ling_dspark.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-74
+docs/models/bailing_max.md
+  s_c97b465e7877d4::t_f909bb60095bed 1-306
+tests/kernels/moe/test_powlu_fusion.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-156
+vllm/model_executor/layers/fused_moe/activation.py
+  s_c97b465e7877d4::t_f909bb60095bed 38,89,127,177,201,343-374
+  s_c97b465e7877d4::t_af7372293cadd5 375
+vllm/model_executor/layers/rotary_embedding/__init__.py
+  s_c97b465e7877d4::t_f909bb60095bed 82
+vllm/model_executor/models/registry.py
+  s_c97b465e7877d4::t_f909bb60095bed 744-747
+tests/models/bailing/nvidia/test_csa_decode_selection.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-55
+tests/model_executor/test_bailing_mega_moe.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-62
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_c97b465e7877d4::t_f909bb60095bed 15-64,80-84,90-112,114-116,118-125,132-134,188,279,282-284
+tests/model_executor/test_ling_max_dspark.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-141
+vllm/config/kernel.py
+  s_c97b465e7877d4::t_f909bb60095bed 477
+tests/kernels/moe/test_fused_topk.py
+  s_c97b465e7877d4::t_f909bb60095bed 52-86
+vllm/model_executor/layers/rotary_embedding/bailing_mrope.py
+  s_c97b465e7877d4::t_f909bb60095bed 252,255,267,272-280
+tests/kernels/core/test_activation.py
+  s_c97b465e7877d4::t_f909bb60095bed 502-504,519-563,596
+vllm/model_executor/layers/fused_moe/layer.py
+  s_c97b465e7877d4::t_f909bb60095bed 119,194,428
+vllm/model_executor/layers/quantization/utils/fp8_utils.py
+  s_c97b465e7877d4::t_f909bb60095bed 16
+  s_c97b465e7877d4::t_d82aa3c5c8ffa0 168,248-253,263-265,305,404-406,1753-1756
+vllm/model_executor/layers/quantization/fp8.py
+  s_c97b465e7877d4::t_f909bb60095bed 119-121,183-190,195,199
+vllm/models/kimi_k3/nvidia/dspark_mla.py
+  s_c97b465e7877d4::t_f909bb60095bed 148-149,179,447,483
+tests/models/bailing/nvidia/test_csa_decode_graph.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-367
+tests/model_executor/test_bailing_mrope.py
+  s_c97b465e7877d4::t_f909bb60095bed 22-60
+vllm/model_executor/layers/quantization/modelopt.py
+  s_c97b465e7877d4::t_f909bb60095bed 8,129,1341,1354-1363,1388-1399,1411-1414,1432,1449,1455,1457-1458,1467-1469,1471,1473-1487
+tests/models/bailing/nvidia/test_csa_prefill.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-136
+tests/model_executor/test_bailing_pp_boundary.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-62
+vllm/model_executor/layers/fused_moe/experts/deep_gemm_moe.py
+  s_c97b465e7877d4::t_f909bb60095bed 29,227,321,757-771,775
+vllm/kernels/triton/fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_f909bb60095bed 30,37-41,46,56-57,68-69,75-81,84-86,89-90,92,95-96
+  s_c97b465e7877d4::t_f0569b801e541a 15,97-101,108,111,150
+vllm/model_executor/layers/activation.py
+  s_c97b465e7877d4::t_f909bb60095bed 72-107
+vllm/model_executor/layers/quantization/base_config.py
+  s_c97b465e7877d4::t_f909bb60095bed 214-217
+vllm/model_executor/layers/fused_moe/config.py
+  s_c97b465e7877d4::t_f909bb60095bed 1416-1418
+examples/offline_inference/bailing_max_smoke.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-209
+tests/kernels/core/test_fused_sigmoid_gate_mul.py
+  s_c97b465e7877d4::t_f909bb60095bed 191-204
+  s_c97b465e7877d4::t_824ae962a1dea0 205
+vllm/model_executor/layers/bailing_csa_prefill.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-118
+vllm/model_executor/layers/fused_moe/router/gate_linear.py
+  s_c97b465e7877d4::t_f909bb60095bed 136-140,148-149
+vllm/_custom_ops.py
+  s_c97b465e7877d4::t_f909bb60095bed 3100-3109
+examples/offline_inference/bailing_graph_worker.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-188
+vllm/model_executor/layers/quantization/utils/humming/activation.py
+  s_c97b465e7877d4::t_f909bb60095bed 5,8-9,58-68,114-118,122-123,139-153
+vllm/model_executor/layers/bailing_csa_decode.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-434
+benchmarks/kernels/benchmark_ling_kda_verify.py
+  s_c97b465e7877d4::t_f909bb60095bed 1-185
+docs/models/supported_models.md
+  s_c97b465e7877d4::t_f909bb60095bed 392
+vllm/model_executor/layers/fused_moe/deep_gemm_mega_moe.py
+  s_c97b465e7877d4::t_a23f6651647eb0 58,61,67,172,181
+vllm/models/bailing_v3/common/attn_res.py
+  s_c97b465e7877d4::t_64c10955c5a3ec 1-198
+vllm/models/bailing_v3/common/dspark_mla.py
+  s_c97b465e7877d4::t_b73697c2289be4 1-169
+vllm/models/bailing_v3/common/mega_moe.py
+  s_c97b465e7877d4::t_84400f342047a6 1-128
+vllm/models/bailing_v3/common/model.py
+  s_c97b465e7877d4::t_7ec94b4911253b 11-14,16,19,22-23,28-43,48,50,53,55,59-66,71-79,81,83-88,93-130,134,139,142-158,162-168,189-242,252-446,471,477-490,494-508,512-1374,1387-1401,1404,1419-1422,1432,1436-1455,1458-1460,1463,1468-1472,1488-1511,1513,1526-1527,1532-1541,1559-1560,1583-1610,1617-1618,1620-1641,1648,1655-1665,1682,1684-1692,1701-1718,1729-1730,1736-1740,1744-1747,1750-1758,1773,1784-1788,1790-1817,1820-1829,1833-1838,1842-1843,1847-1853,1856-1867,1879-1885,1887-1890,1896-1899,1923,1929-1946,1969-2006,2008-2126
+vllm/models/bailing_v3/common/mtp.py
+  s_c97b465e7877d4::t_f59e1a9b595840 5,11,13-15,24-35,209-217,295-301,304-420
+vllm/models/bailing_v3/common/multimodal.py
+  s_c97b465e7877d4::t_6ead96c27f41da 16-17,24-45,50,54,74,166-168,179-187,196-220,422,465,527,588,616,710-730,747,762-769
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "b368bbe6fb94a7b74744cc8260a36c8d85e4c550",
+  "prompts": {},
+  "sessions": {
+    "s_c97b465e7877d4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24e78-23e6-7763-b571-0fd7a3f5448f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_f909bb60095bed": 11
+  }
+}

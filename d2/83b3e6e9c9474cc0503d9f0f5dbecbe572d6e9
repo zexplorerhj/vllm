@@ -1,0 +1,1355 @@
+.buildkite/intel_jobs/models_language_intel.yaml
+  s_07418465d78e22::t_16b8ed2cb80157 5-22
+.buildkite/test-amd.yaml
+  s_07418465d78e22::t_b81e482023da49 912-929,1577,2945-2946,3138-3140,3157,5022-5028,6392-6479
+.buildkite/test_areas/attention.yaml
+  s_07418465d78e22::t_6337e16351f69f 72,76
+.buildkite/test_areas/distributed.yaml
+  s_07418465d78e22::t_a083a1faebf2c8 228-230,236,260-262,266,457-461,467,717-719,743,973-974,991-992,1010-1011
+.buildkite/test_areas/expert_parallelism.yaml
+  s_07418465d78e22::t_dc3700c84b4109 126-141
+.buildkite/test_areas/kernels.yaml
+  s_07418465d78e22::t_8bac00783d3a54 751
+.buildkite/test_areas/model_executor.yaml
+  s_07418465d78e22::t_1babde39d813cb 71
+.buildkite/test_areas/models_basic.yaml
+  s_07418465d78e22::t_f910f81459d27d 102,130-131,203,235,597-614
+.buildkite/test_areas/monokernels.yaml
+  s_07418465d78e22::t_953c22f191d989 67-70
+.buildkite/test_areas/spec_decode.yaml
+  s_07418465d78e22::t_afbb075ba18c9e 20
+CMakeLists.txt
+  s_07418465d78e22::t_1d3859c03bf908 376-377,379,1177-1181,1192-1200,1339
+benchmarks/kernels/benchmark_moe.py
+  s_07418465d78e22::t_906acd69bca473 895
+cmake/cpu_extension.cmake
+  s_07418465d78e22::t_df4cb86d9fd389 107,207-212,215,217-230,543,718-767
+cmake/external_projects/deepgemm.cmake
+  s_07418465d78e22::t_d868de6239a61a 46-55,57,178-182
+cmake/external_projects/vllm_flash_attn.cmake
+  s_07418465d78e22::t_2fd72dcbd876bb 42
+csrc/attention/octave_arch.cuh
+  s_07418465d78e22::t_771a26ef191eab 9-10,19-25,29-34
+csrc/attention/octave_attn.cu
+  s_07418465d78e22::t_e887223297f7b4 1076-1077
+csrc/attention/octave_decode_wmma_rdna3.cu
+  s_07418465d78e22::t_03266a2ac3419c 29,32,610-611,615
+csrc/attention/octave_prefill_rdna3.cu
+  s_07418465d78e22::t_ac4498531b13ba 37,39,480-481,743,747,751
+csrc/attention/octave_torch_bindings.cpp
+  s_07418465d78e22::t_31d3f7af7a49e7 2
+csrc/cpu/cpu_arch_macros.h
+  s_07418465d78e22::t_098fa012be5ebe 1-3,67-158,160-282
+csrc/cpu/cpu_attn_vec.hpp
+  s_07418465d78e22::t_33bb3870ccd931 112-113
+csrc/cpu/cpu_types.hpp
+  s_07418465d78e22::t_3521193bec6f49 1-3,18-24
+csrc/cpu/cpu_types_arm.hpp
+  s_07418465d78e22::t_93a2e4253fae08 1-2,4,6-7,10,44,184,231-307,318-324
+csrc/cpu/generate_cpu_attn_dispatch.py
+  s_07418465d78e22::t_8b0df63593b723 160
+csrc/cpu/mla_decode.cpp
+  s_07418465d78e22::t_fd7eb206965ecd 72
+csrc/cpu/neon/cpu_attn_neon.hpp
+  s_07418465d78e22::t_bdc1e566413d48 4
+csrc/cpu/neon/cpu_attn_neon_bfmmla.hpp
+  s_07418465d78e22::t_b15722263831ea 6,364-367,371-377
+csrc/cpu/neon/cpu_types_neon.hpp
+  s_07418465d78e22::t_f396078c003901 1-725
+csrc/cpu/neon/topk_topp_sampler_neon.hpp
+  s_07418465d78e22::t_4b080f6aedcd5f 1-126
+csrc/cpu/sgl-kernels/conv.cpp
+  s_07418465d78e22::t_2fdc65be8e1316 69-72
+csrc/cpu/sgl-kernels/fla.cpp
+  s_07418465d78e22::t_303e1a78bbd200 1314-1316,1625-1628,2249-2251,2265-2267,2308-2310,2352-2369,2393-2395,2408-2410
+csrc/cpu/sve/conv_sve.hpp
+  s_07418465d78e22::t_0667f86d88e1fa 1-131
+csrc/cpu/sve/cpu_erf_data.hpp
+  s_07418465d78e22::t_5cc9c8148c1d2b 1-286
+csrc/cpu/sve/cpu_erf_sve.hpp
+  s_07418465d78e22::t_8c086c2beebec9 1-77
+csrc/cpu/sve/cpu_tanhf_sve.hpp
+  s_07418465d78e22::t_e2f80a4fd3c3b4 1-112
+csrc/cpu/sve/cpu_types_sve128.hpp
+  s_07418465d78e22::t_a272d7cb7e5070 1-639
+csrc/cpu/sve/cpu_types_sve256.hpp
+  s_07418465d78e22::t_0c14cc41d808f2 1-759
+csrc/cpu/sve/topk_topp_sampler_sve.hpp
+  s_07418465d78e22::t_60c49085124f59 1-41
+csrc/cpu/topk_topp_sampler.cpp
+  s_07418465d78e22::t_53a507a056c851 10-16,91-94,122-123,142,167,190,215-216,380,549
+csrc/cpu/torch_bindings.cpp
+  s_07418465d78e22::t_0c9449f7d71473 254-256,939-941
+csrc/gdn/fused_gdn_decode.h
+  s_07418465d78e22::t_3f47810f838e73 42
+csrc/gdn/fused_gdn_decode_16bit_kernel.cu
+  s_07418465d78e22::t_17afde78aebc66 33,177,187,205-218,425-447,459,461-471,480,486
+csrc/gdn/fused_gdn_decode_kernel.cu
+  s_07418465d78e22::t_813975ed61c69f 216-218,238-243,448-449,453-455,468,480-492,498-499,513,530-534,536-538,556-557,567-568,597-598,730
+csrc/hy_v4_ihc_kernels.cu
+  s_07418465d78e22::t_a7b897143e981d 529,532-533,537,541-544
+csrc/ops.h
+  s_07418465d78e22::t_6c15dbb3710a03 461-462
+csrc/qwen4_exp/hc_down_silu.cu
+  s_07418465d78e22::t_33a481eddb7f4a 897-929
+csrc/qwen4_exp/hc_up_gate_mix.cu
+  s_07418465d78e22::t_caad28fc2b0926 52,61-62,64,99-102,286,296,310,353,383-385,533,536-540,542,585-591,614-619,621-625
+csrc/rocm/moe_q4_wmma_rdna3.cu
+  s_07418465d78e22::t_8b0960520360bb 1-364
+csrc/rocm/ops.h
+  s_07418465d78e22::t_bfb283a0f2938a 18-22,56-64
+csrc/rocm/skinny_gemms_int8.cuh
+  s_07418465d78e22::t_a45c3179e7e061 1-348
+csrc/rocm/skinny_gemms_int8.h
+  s_07418465d78e22::t_a9fe0a5fd7c09d 1-42
+csrc/rocm/skinny_gemms_int8_api.cu
+  s_07418465d78e22::t_66876f1ae75643 1-27
+csrc/rocm/skinny_gemms_int8_n1.cu
+  s_07418465d78e22::t_81eb03dec2f082 1-7
+csrc/rocm/skinny_gemms_int8_n2.cu
+  s_07418465d78e22::t_d933245af07560 1-7
+csrc/rocm/skinny_gemms_int8_n3.cu
+  s_07418465d78e22::t_44afb013a57b12 1-7
+csrc/rocm/skinny_gemms_int8_n4.cu
+  s_07418465d78e22::t_bffd31d6b316b3 1-7
+csrc/rocm/skinny_gemms_int8_n5.cu
+  s_07418465d78e22::t_2aeb0c4be98b95 1-7
+csrc/rocm/torch_bindings.cpp
+  s_07418465d78e22::t_6837ebf06cf436 43-48,94-102
+csrc/torch_bindings.cpp
+  s_07418465d78e22::t_7814085a93508f 590
+docker/Dockerfile.rocm
+  s_07418465d78e22::t_f3e00dc046572e 143-144,173
+docker/Dockerfile.rocm_base
+  s_07418465d78e22::t_0b46847bc9ae55 3,12
+docker/Dockerfile.rocm_base_gfx1250
+  s_07418465d78e22::t_85161b44ad726c 13
+docker/docker-bake-rocm.hcl
+  s_07418465d78e22::t_ea03cee4effa35 10
+docs/configuration/conserving_memory.md
+  s_07418465d78e22::t_9fbe25165c3163 184
+docs/design/moe_kernel_features.md
+  s_07418465d78e22::t_23312d656e613f 87-94
+docs/design/nixl_kv_push_connector.md
+  s_07418465d78e22::t_dc67e1bb330aa6 192-196
+docs/design/plugin_system.md
+  s_07418465d78e22::t_cc1563f0d16c82 115
+docs/design/rocm_octave.md
+  s_07418465d78e22::t_ee4b4c9426da3b 157-162
+docs/features/automatic_prefix_caching.md
+  s_07418465d78e22::t_d7ebeee7328201 92
+docs/features/engram.md
+  s_07418465d78e22::t_c9b081685f3cd8 25
+docs/features/kv_offloading_usage.md
+  s_07418465d78e22::t_00ba6fb7f86204 113-144,182-183,252-253,575-579
+docs/features/nixl_connector_compatibility.md
+  s_07418465d78e22::t_c3b822e96a307c 66,70
+docs/features/preload.md
+  s_07418465d78e22::t_7aeab50f456dda 274-277,411-415
+docs/features/quantization/b12x.md
+  s_07418465d78e22::t_8a4b2522e2f5e6 34-37
+docs/features/quantization/online.md
+  s_07418465d78e22::t_9c4391cd72e630 282-283,305-306,421-422,424-425,427
+docs/features/reasoning_outputs.md
+  s_07418465d78e22::t_fe6e84b976bc47 32
+docs/features/sleep_mode.md
+  s_07418465d78e22::t_903f19209b1d07 189,191-199,201-209,217-220,382-384
+docs/features/speculative_decoding/dfly.md
+  s_07418465d78e22::t_2608f8c3de8af6 32-34
+docs/features/tool_calling.md
+  s_07418465d78e22::t_bc3255609802da 534-544
+docs/models/supported_models.md
+  s_07418465d78e22::t_c5ed545b406972 665,700-703,838-851,889,902-903
+docs/serving/data_parallel_deployment.md
+  s_07418465d78e22::t_7547480803d1fd 151-179
+docs/serving/online_serving/speech_to_text.md
+  s_07418465d78e22::t_326bc6ba127eda 242-243
+docs/training/rollout_artifacts/routed_experts.md
+  s_07418465d78e22::t_99dfa5334543b4 19
+docs/training/weight_updates/README.md
+  s_07418465d78e22::t_c19c2ab26f5f1a 51,72
+docs/training/weight_updates/engines/inproc.md
+  s_07418465d78e22::t_3c9c273e26f6d7 1-84
+docs/training/weight_updates/layerwise.md
+  s_07418465d78e22::t_12109d1e358d7d 106-108
+examples/disaggregated/lmcache/README.md
+  s_07418465d78e22::t_dfdfec95318927 20-38,43-49
+pyproject.toml
+  s_07418465d78e22::t_818a794a86ebf1 229-230
+recipes/models/MiniMaxAI/MiniMax-M3.1-Flash.yaml
+  s_07418465d78e22::t_2b25cc0899c5f2 7,150,154-156,1797-1845,2063,2082-2092
+recipes/models/Qwen/Qwen4-35B-A3B.yaml
+  s_07418465d78e22::t_af42903ddfdf4b 21,25
+recipes/models/tencent/Hy4.yaml
+  s_07418465d78e22::t_467fb81e089c11 8,85-98,107-122,146,152-153,168-171,186-188,190,200-219,262-263,304-305
+requirements/kv_connectors.txt
+  s_07418465d78e22::t_a935e325826739 1
+requirements/kv_connectors_cu12.txt
+  s_07418465d78e22::t_bb4be667b64e11 3-4
+requirements/test/kv_connectors_cuda.in
+  s_07418465d78e22::t_0e61e335fc708e 4
+requirements/test/kv_connectors_cuda.txt
+  s_07418465d78e22::t_22107330b98a19 1298-1311
+requirements/test/kv_connectors_xpu.in
+  s_07418465d78e22::t_de85db31f9bd24 2
+requirements/test/kv_connectors_xpu.txt
+  s_07418465d78e22::t_fb6f20ba6728ed 1454-1467,3007-3009
+rust/src/chat/src/backend/hf.rs
+  s_07418465d78e22::t_81c5666ac83aca 28,135-138,899
+rust/src/chat/src/lib.rs
+  s_07418465d78e22::t_27b1cd18576260 42,647,658
+rust/src/chat/src/multimodal/models.rs
+  s_07418465d78e22::t_b52671d597d414 39,55
+rust/src/chat/src/output/default/mod.rs
+  s_07418465d78e22::t_222540d97f73a0 652-700
+rust/src/chat/src/parser/reasoning/mod.rs
+  s_07418465d78e22::t_63a7fa11fb3df3 37,82,96-97
+rust/src/chat/src/parser/reasoning/tests.rs
+  s_07418465d78e22::t_4ef1c605240305 59-62,136,152-154,160
+rust/src/chat/src/parser/tool/mod.rs
+  s_07418465d78e22::t_79e1737162aed6 47-48,96,105-106
+rust/src/chat/src/parser/tool/tests.rs
+  s_07418465d78e22::t_f28ee9d2748ce1 102
+rust/src/chat/src/reasoning.rs
+  s_07418465d78e22::t_81d7429597d493 121
+rust/src/chat/src/renderer/hf/mod.rs
+  s_07418465d78e22::t_a7b4a3777aff3d 708
+rust/src/chat/src/renderer/mod.rs
+  s_07418465d78e22::t_ce78d053d81124 25,38
+rust/src/chat/src/renderer/qwen4/encoding.rs
+  s_07418465d78e22::t_a1d8307d0163b0 1-458
+rust/src/chat/src/renderer/qwen4/fixtures/tools.json
+  s_07418465d78e22::t_d51517c9f81b6c 1-14
+rust/src/chat/src/renderer/qwen4/mod.rs
+  s_07418465d78e22::t_09f6125f2e5160 1-48
+rust/src/chat/src/renderer/qwen4/tests.rs
+  s_07418465d78e22::t_a5e8b9569c7faf 1-272
+rust/src/chat/src/renderer/selection.rs
+  s_07418465d78e22::t_d48cbb2e7feee0 35-36,56-57,74,105-106,130,188
+rust/src/cmd/src/cli/tests.rs
+  s_07418465d78e22::t_1dd95d7bcbca35 2439
+rust/src/parser/src/reasoning/deepseek_v3.rs
+  s_07418465d78e22::t_46d214a5ba5f4a 41-44
+rust/src/parser/src/reasoning/delimited.rs
+  s_07418465d78e22::t_74771b9e6ffc6a 89-90,103,139-141,152-156
+rust/src/parser/src/reasoning/tests.rs
+  s_07418465d78e22::t_eb0dd0f08d8473 254-265
+rust/src/parser/src/tool/qwen_coder.rs
+  s_07418465d78e22::t_08fc50c41f52d5 145-147,178-181,232-235,418-430
+rust/src/tokenizer/src/tiktoken.rs
+  s_07418465d78e22::t_4e21685026bbf2 21-23,550-553,561,575,861,873
+setup.py
+  s_07418465d78e22::t_6f23a8c6e81c37 1120-1123,1627-1634,1661-1663
+tests/basic_correctness/memory/cumem/test_cumem.py
+  s_07418465d78e22::t_0eb15836cac1c8 162,165,167,200,202,204-205,207-209,211,216,250,265-266,692,710-715,738,740-746
+tests/config/test_aux_output_config.py
+  s_07418465d78e22::t_5f2df0ec72a7eb 106-107,115-119
+tests/config/test_speculative_draft_quantization_config.py
+  s_07418465d78e22::t_aef931154b6eeb 1-57
+tests/conftest.py
+  s_07418465d78e22::t_368b8f3db19c97 334,359-363
+tests/cuda/test_cuda_context.py
+  s_07418465d78e22::t_d92ce9a67d6c45 6,13-14,202-242
+tests/distributed/test_comm_ops.py
+  s_07418465d78e22::t_2e192d17501ab1 32
+tests/distributed/test_context_parallel.py
+  s_07418465d78e22::t_67cf25d98a2c12 13,18,22,27,31,35-36,67-96,458-581
+tests/distributed/test_cpu_all_reduce.py
+  s_07418465d78e22::t_761c12ffe92f02 13,77-86
+tests/distributed/test_pp_transport.py
+  s_07418465d78e22::t_cbe18ca95e4efe 7-9,34-39,58-66,102-107,111-116,122-125,139-156,166,169,174,178-179,183-187,189,191-192,194-199,245-246,261-329,396-398,407,448-452,470-474
+tests/distributed/test_torchrun_inproc_weight_transfer.py
+  s_07418465d78e22::t_03965949fc6161 1-89
+tests/distributed/test_weight_transfer.py
+  s_07418465d78e22::t_77cac761d7712e 3778-3845
+tests/entrypoints/anthropic/test_anthropic_messages_conversion.py
+  s_07418465d78e22::t_4d334a2d20323f 64-65,1533-1534,1572,1577-1585,1601-1604,1608-1612
+tests/entrypoints/generate/structured_decisions/test_slot_strategy.py
+  s_07418465d78e22::t_0b59d9ba41138b 140
+tests/entrypoints/generate/structured_decisions/test_strategies.py
+  s_07418465d78e22::t_32e474e6b7d2e9 82,85,207,211,223-228,230,232-233,240,275-276,298-300,341,610,875,1094,1155,1288
+tests/entrypoints/launchers/render/test_app_state.py
+  s_07418465d78e22::t_995a14d05a5b79 51-57,61-63
+tests/entrypoints/llm/test_prompt_validation.py
+  s_07418465d78e22::t_6d449b31683aa6 8,94-127
+tests/entrypoints/openai/chat_completion/test_batched_chat_completions.py
+  s_07418465d78e22::t_daa0a7697e0d91 16-17,39,41,536-538,622-626,683-685
+tests/entrypoints/openai/chat_completion/test_chat.py
+  s_07418465d78e22::t_8be77263c22a05 1053,1056
+tests/entrypoints/openai/chat_completion/test_chat_error.py
+  s_07418465d78e22::t_c54e038b8216d5 26,556-566,568-570,572-573,597,599-600,620-624
+tests/entrypoints/openai/chat_completion/test_serving_chat.py
+  s_07418465d78e22::t_ed3f7fe377749c 54,58,600-602,986-990,1484,1501-1504
+tests/entrypoints/openai/responses/test_custom_chat_template.py
+  s_07418465d78e22::t_c381b1635f059f 1-75
+tests/entrypoints/openai/responses/test_serving_responses.py
+  s_07418465d78e22::t_d0cac0c014420a 77,82,89-99,104-109,370-383,385,389,436-440,481-483,485-487,490,539,634-636,638,706-707,738,767,856,981,1161,1360,1418,1808
+tests/entrypoints/openai/test_render_parity.py
+  s_07418465d78e22::t_1e0d0e3610faad 33,36,231-240,432
+tests/entrypoints/pooling/scoring/test_io_processor_unit.py
+  s_07418465d78e22::t_1bce482a0ec747 225,258,714-716,725,727-730
+tests/entrypoints/pooling/scoring/test_late_interaction_online.py
+  s_07418465d78e22::t_5ea9bcc0cb1343 29-37,39-40
+tests/entrypoints/pooling/test_io_processor.py
+  s_07418465d78e22::t_ce9f9eb15d96bc 4,6,10-14,17-23,26-27,35-49,51,62-108,185,231,277
+tests/entrypoints/scale_out/derender/test_derender.py
+  s_07418465d78e22::t_5c6c944a175c4b 22,26,1962-1965,2074-2077
+tests/entrypoints/scale_out/derender/test_derender_stream.py
+  s_07418465d78e22::t_9c13763832a9c7 63,276-277,307-308,397-400,687,1894-1895
+tests/entrypoints/scale_out/render/test_launch_render.py
+  s_07418465d78e22::t_a276f206b15ad9 17-18,23-36,38,93-141
+tests/entrypoints/scale_out/render/test_render.py
+  s_07418465d78e22::t_eb3822b65ca7b5 42,44,94-96,103-105,167,451-463
+tests/entrypoints/serve/tokenize/test_max_tokenize_tokens.py
+  s_07418465d78e22::t_437a6811d26ce6 215,235
+tests/entrypoints/serve/tokenize/test_serving_tokenization.py
+  s_07418465d78e22::t_2f6a078f01f430 136
+tests/entrypoints/serve/tokenize/test_tokenize_then_chat_vlm.py
+  s_07418465d78e22::t_be473496a1858d 3,11,14,79-114
+tests/entrypoints/speech_to_text/realtime/test_realtime_validation.py
+  s_07418465d78e22::t_4a5fbd62af13f7 6-7,15,19-22,25,357-473
+tests/kernels/attention/test_flashinfer.py
+  s_07418465d78e22::t_bc6c8202f6af2d 729,738-787
+tests/kernels/attention/test_rocm_octave.py
+  s_07418465d78e22::t_cc10d7983e3549 23-24,26-29,1065-1099
+tests/kernels/fla/test_fused_gdn_post_conv.py
+  s_07418465d78e22::t_63fec341f8c520 22,362-370,549-583
+tests/kernels/mamba/cpu/test_cpu_gdn_ops.py
+  s_07418465d78e22::t_1e7e167909adab 503-558
+tests/kernels/mamba/test_gather_scatter_states.py
+  s_07418465d78e22::t_aeaeb0e48eae4a 10,12,80-110
+tests/kernels/mamba/test_gdn_fused_mtp.py
+  s_07418465d78e22::t_86ae4c7a9bb819 158
+tests/kernels/mamba/test_replayssm_prefill_decode_equivalence_gdn.py
+  s_07418465d78e22::t_3898547a4559ed 34,133-135
+tests/kernels/mamba/test_replayssm_standard_decode_gdn.py
+  s_07418465d78e22::t_a01b607a145f5e 22-26,122-124,129-141,160,202,365-392,429
+tests/kernels/moe/test_deep_gemm_mega_moe.py
+  s_07418465d78e22::t_8e680716f3e345 13,36,245-247,274-275,285-292,295,305,372-377,384-385,388,390-392,434-565,580,588,590,599,601,603-636,654-655,658,660-664,667-670,1705
+tests/kernels/moe/test_flashinfer.py
+  s_07418465d78e22::t_604f2cdf2e3b26 648,651,658,691-692
+tests/kernels/moe/test_flashinfer_moe_ep.py
+  s_07418465d78e22::t_58c09171abbcd6 1365-1368
+tests/kernels/moe/test_moe_kernel_oracle.py
+  s_07418465d78e22::t_595deaa5571ca9 1035-1057
+tests/kernels/moe/test_ocp_mx_moe.py
+  s_07418465d78e22::t_b7865e6002477d 6,17,23-38,42-45,51,3010-3150,3155-3156,3169,3198-3201,3205,3864-4298
+tests/kernels/moe/test_rocm_aiter_moe.py
+  s_07418465d78e22::t_0f1d2ca93ae515 35,197,227-229,1756-1910
+tests/kernels/moe/test_silu_mul_fp8_quant_deep_gemm.py
+  s_07418465d78e22::t_b84fa32544a40a 188-189
+tests/kernels/quantization/test_mxfp4_kernel_selection.py
+  s_07418465d78e22::t_9adb25b2a36c72 22,32,310-335
+tests/kernels/quantization/test_rdna3_moe_w4a16.py
+  s_07418465d78e22::t_0eb58d23d0a729 339-391
+tests/kernels/quantization/test_rdna_w8a16.py
+  s_07418465d78e22::t_180de7cd3d193d 1-331
+tests/kernels/quantization/test_rocm_aiter_per_token_fp8.py
+  s_07418465d78e22::t_fe430d334c8792 1-156
+tests/kernels/quantization/test_rocm_mxfp4.py
+  s_07418465d78e22::t_71dd15aaf7aa84 690,692-698,701-702,705,709-710
+tests/kernels/test_bf16_skinny_gemm.py
+  s_07418465d78e22::t_783de71782b594 127-132,873-874,892,1083-1084,1088,1114-1142
+tests/lora/test_add_lora.py
+  s_07418465d78e22::t_e6ec8e11c96d29 14,17,22-24,94-95,101-117,122-125
+tests/lora/test_qwen3_with_multi_loras.py
+  s_07418465d78e22::t_10650b986f327a 10,55-57
+tests/lora/test_whisper.py
+  s_07418465d78e22::t_2891ba64fb8d5f 89,113
+tests/model_executor/kernels/test_b12x_linear.py
+  s_07418465d78e22::t_1cdef618bed360 927-929,932,934-940,949-953,955,969-974,992-994,1006-1008,1011-1023,1025-1044,1063-1129
+tests/model_executor/model_loader/test_direct_reload.py
+  s_07418465d78e22::t_15bcebc6dfb15c 781,783,785
+tests/model_executor/model_loader/test_filter_duplicate_safetensors.py
+  s_07418465d78e22::t_12d94d13457e30 19
+tests/model_executor/model_loader/test_weight_cache.py
+  s_07418465d78e22::t_b424518b8d01fe 37-38,50-53,64,97-101,172-174,1360,1374,1386,1407,1431,1472,1540-1542,1579,1582-1584,1605,1635-1636,1645-1647,1684-1685,1720,1751,1791-1793,1821-1823,1837-1839,1882-1884,1909-1911,1925-1927,1972,2007,2056-2057,2097-2099,2177-2178,2365,2380,2430,2448,2472,2479-2480,2508-2509,2536,2548-2549,2572-2573,2602,2737
+tests/model_executor/test_b12x_warmup.py
+  s_07418465d78e22::t_39dd26307b1a3f 18-43
+tests/model_executor/test_deepseek_v2_sequence_parallel.py
+  s_07418465d78e22::t_d528314cf24498 1-112
+tests/model_executor/test_mistral_large_3_eagle.py
+  s_07418465d78e22::t_b1c9553b4f22f1 68-77
+tests/model_executor/test_qwen_triton_warmup.py
+  s_07418465d78e22::t_38d186d020c154 11,19,105-176
+tests/models/hy_v4/test_hy_v4_mrope.py
+  s_07418465d78e22::t_4b86a0a7da808a 122-159
+tests/models/hy_v4_flash/test_rocm_modules.py
+  s_07418465d78e22::t_8cc2f8c27de77a 488
+tests/models/hy_v4_flash/test_sm120_sink.py
+  s_07418465d78e22::t_6f5e39caa8ba88 1-85
+tests/models/hy_v4_flash/test_sm120_sink_gpu.py
+  s_07418465d78e22::t_78cae0e0848c5b 1-165
+tests/models/kimi_k3/test_kda_metadata.py
+  s_07418465d78e22::t_f52082843eb068 64
+tests/models/kimi_k3/test_sequence_parallel.py
+  s_07418465d78e22::t_aad8e420df5d25 46-66,158-240
+tests/models/minimax_m3/amd_specialized_decode/_reference.py
+  s_07418465d78e22::t_099c05899d7b32 1-45
+tests/models/minimax_m3/amd_specialized_decode/test_model.py
+  s_07418465d78e22::t_e30105b562c85d 9-10,22,125,127-128,138,174,177,179-181,186-189,191,193-201,205-227,408-409,411,675-676,817
+tests/models/minimax_m3/amd_specialized_decode/test_ops.py
+  s_07418465d78e22::t_61ab4c4ab3ce5a 40-42,90,92-97,101-104,107,197,225
+tests/models/minimax_m3/test_finalize_allreduce_norm.py
+  s_07418465d78e22::t_b1131fe4496cc5 1-39
+tests/models/minimax_m3/test_mono_host.py
+  s_07418465d78e22::t_dde4ffcdb3312e 127-146,196-221
+tests/models/multimodal/generation_ppl_test/ppl_utils.py
+  s_07418465d78e22::t_b5d1f8002eafa5 39,112,149-152
+tests/models/multimodal/generation_ppl_test/test_llava.py
+  s_07418465d78e22::t_16a2411e1741e1 18-22
+tests/models/quantization/test_nvfp4.py
+  s_07418465d78e22::t_1b99d1820ae53c 148-159
+tests/models/qwen3_5/test_gemma_add_rms_norm_quant.py
+  s_07418465d78e22::t_1755f8f6970ad3 14,137-205
+tests/models/qwen4_exp/amd_specialized_decode/test_mono_forward_dispatch.py
+  s_07418465d78e22::t_413a6aa8244550 1-58
+tests/models/qwen4_exp/amd_specialized_decode/test_mono_full.py
+  s_07418465d78e22::t_bcbe4b33c31b55 1-731
+tests/models/qwen4_exp/amd_specialized_decode/test_mono_gdn.py
+  s_07418465d78e22::t_50da21247f7e47 1-508
+tests/models/qwen4_exp/test_config.py
+  s_07418465d78e22::t_1973aa1251f51e 4,14,19,64-88
+tests/models/qwen4_exp/test_hc_ops.py
+  s_07418465d78e22::t_d092dbaa07d27a 13,112-121,128,133,142-161,183-212,214,238,242-244,247-248,250,257,259,264-266,277,279,284,289
+tests/models/qwen4_exp/test_hc_ops_amd.py
+  s_07418465d78e22::t_04cbbdcd834bcb 5-6,33-62,69-74,76-77,80,88,95,97,99-100,108,111,120,122-123,127-128,135,137-139,148,150,152-155,188,192,194,202,210,213,218-223,228,241,261,271-272,287,289-290,302-304,345
+tests/models/qwen4_exp/test_model_xpu.py
+  s_07418465d78e22::t_7fa394c43174c0 1-88
+tests/models/qwen4_exp/test_qsa_amd.py
+  s_07418465d78e22::t_d3a91225252d85 12,518-673,704-717,769,801,814-815,822,824
+tests/models/qwen4_exp/test_qsa_prepare.py
+  s_07418465d78e22::t_44704d2952ed7f 17,39-42,68-70,77-78,95-97,101,106,134-151,153-156,168,170-175,182,186-208,221,377-379
+tests/models/qwen4_exp/test_qsa_reference.py
+  s_07418465d78e22::t_f9953d36fcf610 7,23,27-28,49-60,228,260,449-1139,1545,1728-1732,1737,1749-1750,1765,1773-1774,2007-2009,2023,2144,2146,2176,2184-2185,2191,2290-2291,2293,2308,2391-2392,2412-2413,2416-2429,2458,2465-2466,2472,2854,2856,2881,2908-2909,2918-2919,3062-3090
+tests/models/qwen4_exp/test_qsa_xpu.py
+  s_07418465d78e22::t_a268b01a723769 1-70
+tests/models/registry.py
+  s_07418465d78e22::t_04cbf205a300c6 1295,1401-1405,1515-1517
+tests/models/test_dsv41_mono_decode.py
+  s_07418465d78e22::t_82823ced3a7358 29,117,119,574-600,632,647,849-857
+tests/models/test_dsv41_mono_numerics.py
+  s_07418465d78e22::t_e9f91f06cd04a4 42-45,81,83-86,107-113,149-156,162-163,177,223,304,317,320-332,335-338,440-441,446,451-461,491-493,500,548-560,565-581,711,713-715,719-721
+tests/models/test_minimax_m3_mega_moe.py
+  s_07418465d78e22::t_977d00a811420c 61
+tests/models/test_muse_spark_rocm_fp8_dense.py
+  s_07418465d78e22::t_3ac11f5fb96029 1-634
+tests/models/test_muse_spark_rocm_ulysses_sp.py
+  s_07418465d78e22::t_84ab5271bc8fd4 274-275,277-279,309,311,398,403-404,407-421,439-444,453-463,486,490-495,498,500,513-526
+tests/models/utils.py
+  s_07418465d78e22::t_c715a5968acd9b 586-587
+tests/multimodal/test_encoder_budget.py
+  s_07418465d78e22::t_0d6dde1b4127ab 1-46
+tests/multimodal/test_parse.py
+  s_07418465d78e22::t_8e440728b82e82 3-4,12,15,151-240
+tests/parser/engine/test_parser_engine.py
+  s_07418465d78e22::t_0373300d970e5f 1057-1160
+tests/parser/engine/test_qwen3_reasoning.py
+  s_07418465d78e22::t_db7f4c563a79a6 216,780-781,784
+tests/quantization/test_online.py
+  s_07418465d78e22::t_1ff53a63a3b344 2295-2301
+tests/quantization/test_online_lm_head.py
+  s_07418465d78e22::t_6f7a89727747b2 3-6,8,11-12,39-47,49,52-53,64,72-128,130-131,136,140,142-143,152-164,171-173,175,177,180-182,186,192-193,200-201,204,207-208,211,213-215,219,222-223,232,237,239,243,249-256,264,270,272,278,290,296-297,300-304,306-309,312-313,316,320-321,324-326,328-329,331,333-339,341,350,357-358,362-384,387,389-391,401,403,412,414-415,420-421,437,441,449
+tests/reasoning/test_k2_horizon_reasoning_parser.py
+  s_07418465d78e22::t_ba8ba955993e32 7,15,94-98
+tests/reasoning/test_kimi_k3_reasoning_parser.py
+  s_07418465d78e22::t_a60dd386313b68 45-48,160-161,414-627
+tests/renderers/test_completions.py
+  s_07418465d78e22::t_6c30aecdc440a0 13,19,927-954
+tests/renderers/test_deepseek_v32.py
+  s_07418465d78e22::t_acc8b40609afdc 4-5,10,107-110
+tests/renderers/test_inkling.py
+  s_07418465d78e22::t_3a63c8fbe2c9f5 894
+tests/renderers/test_kimi_k3.py
+  s_07418465d78e22::t_4cc75d430908ed 187-200
+tests/renderers/test_media_io_kwargs.py
+  s_07418465d78e22::t_93551b9121610d 24,304-307,337-340
+tests/renderers/test_qwen4.py
+  s_07418465d78e22::t_069a13ada13446 1-276
+tests/renderers/test_reasoning_effort.py
+  s_07418465d78e22::t_e951cab7bf2b81 4-6,10,12-14,16-20,23-64,67-68,72-86,88-103,105-108,111-112,114-116,118-120,123,126-127,129-130,132-138,140-147,150,152-164,166-168,170-172,174-176,178-188,190-193,195-247,249-274,276-279,281-299
+tests/renderers/test_validate_and_resolve.py
+  s_07418465d78e22::t_c43d623f67352b 1-446
+tests/test_config.py
+  s_07418465d78e22::t_12b8c8fb96b4ea 2774,4246-4273,6222-6280
+tests/tokenizers_/test_deepseek_v4.py
+  s_07418465d78e22::t_fea369f41765e3 7,13,16,408-411
+tests/tokenizers_/test_deepseek_v41.py
+  s_07418465d78e22::t_bfe22f6eb42d46 11,19,239-242,524
+tests/tool_use/test_kimi_k3_tool_parser.py
+  s_07418465d78e22::t_8eb5cc53325640 748,758,819,831,845
+tests/v1/attention/test_attention_backends_selection.py
+  s_07418465d78e22::t_540e52882e9615 5,40
+tests/v1/attention/test_flash_attn_sm90_fp8_mma_selection.py
+  s_07418465d78e22::t_ee7dbac3c07d46 99-100,106-110,129,159
+tests/v1/attention/test_gdn_aiter_flydsl.py
+  s_07418465d78e22::t_90ee5bb4580d40 155-158,164-165,218,225,229-241
+tests/v1/attention/test_group_head_counts.py
+  s_07418465d78e22::t_2b200517f043ed 19,212
+tests/v1/attention/test_mla_prefill_quant_output.py
+  s_07418465d78e22::t_42b68523c99637 119-122
+tests/v1/attention/test_shardq.py
+  s_07418465d78e22::t_0ea037f2ace14f 20,291-293,303-305,310-315,340-407,531,534-537,554-557,614,618-691,698-701,710-714
+tests/v1/attention/test_sparse_mla_backends.py
+  s_07418465d78e22::t_ca93d0cfc41a3d 114,143-201,4503,4523,4583,4621,4686,5560-5673,6136,6155-6162,6182-6190,6314,6317-6324,6338,6340,6357
+tests/v1/core/prefix_cache/test_partial_prefix_cache_hits.py
+  s_07418465d78e22::t_58e3853495e36e 771,791,800,802,2619-2621,2630,2638-2639
+tests/v1/core/test_async_scheduler.py
+  s_07418465d78e22::t_2cd9dcb05e9ac5 306
+tests/v1/core/test_dp_prefill_hold.py
+  s_07418465d78e22::t_f6be8059c39d96 1-571
+tests/v1/core/test_prefix_caching.py
+  s_07418465d78e22::t_72e0b22eeec740 5542,5552-5586,6602-6605,7184,7190,7192-7194
+tests/v1/core/test_prefix_replay.py
+  s_07418465d78e22::t_eaea2481002638 417-434
+tests/v1/core/test_scheduler.py
+  s_07418465d78e22::t_5c6d7781767116 33-36,43,5593,6847-6899,6930-6931,7052-7277,10261-10262,10289-10290,10293
+tests/v1/core/utils.py
+  s_07418465d78e22::t_f8ac9694d8b5c2 96-97,155-156
+tests/v1/cudagraph/test_cudagraph_manager.py
+  s_07418465d78e22::t_ca8f2796cf09a2 427
+tests/v1/determinism/test_mx_linear_batch_invariant.py
+  s_07418465d78e22::t_40cc35152810e6 8,11-15,18,20,28,30-35,87-88,97,114-117,121-129,133,139-140
+tests/v1/e2e/general/test_hisparse.py
+  s_07418465d78e22::t_2bb52583703560 10-11,120,138,293,306,373,380,450,457
+tests/v1/e2e/test_cpu_linear_attn_chunked_prefix.py
+  s_07418465d78e22::t_dc67c0ca2496ef 114-121,127,129,132,135-137,140-147
+tests/v1/ec_connector/unit/cpu/scheduler/test_scheduler.py
+  s_07418465d78e22::t_6c579b54b7fd3c 257-273
+tests/v1/ec_connector/unit/test_ec_example_connector.py
+  s_07418465d78e22::t_9e912903bcda2a 100,111,177,200,219,223,240-241,281,285,307,311,337,340,351,355
+tests/v1/ec_connector/unit/test_epd_proxy_retry.py
+  s_07418465d78e22::t_ee311b7e5cb2ec 26,1064,1071
+tests/v1/engine/test_engine_args.py
+  s_07418465d78e22::t_880d1fca025156 540,684-686,690-694
+tests/v1/engine/test_engine_core.py
+  s_07418465d78e22::t_f11fbedd253285 11,754,757,759,796-818
+tests/v1/engine/test_startup_watch_processes.py
+  s_07418465d78e22::t_6738e0a773154c 54,56
+tests/v1/executor/test_executor.py
+  s_07418465d78e22::t_a5b95bfe60a848 219,237,246,291,296,298-299,303,306-307
+tests/v1/executor/test_multiproc_executor.py
+  s_07418465d78e22::t_b3eda6d3713e80 35,50,64-68,71-73,94,97-99,170,179,182-547
+tests/v1/kv_connector/unit/conftest.py
+  s_07418465d78e22::t_dcba688a74aee4 28-45
+tests/v1/kv_connector/unit/moriio/test_moriio_hetero_tp_write.py
+  s_07418465d78e22::t_a87efeb05f6714 60,194,352
+tests/v1/kv_connector/unit/offloading_connector/test_scheduler.py
+  s_07418465d78e22::t_856faef21ecb80 125,617-635,3725-3729,5340,5374,5921-6028,8016,8026
+tests/v1/kv_connector/unit/offloading_connector/test_tiering_promotions.py
+  s_07418465d78e22::t_0f640d4f9017b9 1-195
+tests/v1/kv_connector/unit/offloading_connector/utils.py
+  s_07418465d78e22::t_bdf6648fcc353c 129,135
+tests/v1/kv_connector/unit/test_lmcache_mp_connector.py
+  s_07418465d78e22::t_d61e65788077f1 5-6,16,26,42,49,53,66,73-92,94-95
+tests/v1/kv_connector/unit/test_mooncake_store_layout.py
+  s_07418465d78e22::t_2454df3c7cc76e 87,94,97,107,115,121
+tests/v1/kv_connector/unit/test_mooncake_store_worker.py
+  s_07418465d78e22::t_a64feb6dfb4e90 31,510,513,5242
+tests/v1/kv_connector/unit/test_multi_connector.py
+  s_07418465d78e22::t_82ffe4c3da459a 15,1549-1579
+tests/v1/kv_connector/unit/test_nixl_connector.py
+  s_07418465d78e22::t_08fac1af7dfe6f 32-35,69-72,183-184,201-203,477,601-602,634-645,654,676,691,704-780,784-785,791-798,801-807,937-940,969,982,1082,1108-1116,1373,1438,1465,1474,1477,1480,1482-1485,1494,1518,1520,1522-1523,1539,1547-1548,1581-1588,1590,1592-1593,1609,1632-1635,1637-1639,1675,1684,1687-1688,1692-1697,1733-1736,1757,1771-1773,1793-1798,1821,1823-1838,1841,1845,1847-1849,1851-1852,1859,1867,1869-1871,1873-1875,1878-1886,1890,1902-1903,1918,1922-1926,2529-2530,2535-2542,2544-2552,2554,2556-2558,2561-2565,2583,2621-2623,2629,2671-2673,2679,2703-2705,2709,2847,2915-2917,2942-2943,2949,2952,2999,3043,3061-3066,3068-3071,3073-3074,3177-3180,3182,3187,3209-3211,3236,3460,3463,3493,3695,3869,3891,3914,4907,4922,4936,5207,5486-5489,5689,5702
+tests/v1/kv_connector/unit/test_nixl_connector_hma.py
+  s_07418465d78e22::t_b1209b6ed0779f 13,19-21,25,45,49-50,56-85,94-95,118-120,126-129,141,143,145-148,171-172,203,208-230,232-233,236-237,254-258,264-268,299-302,359-361,365,367-369,417,453,455,582,585,588,591,594,605-606,612-617,619-622,624,626,678,683,696,707,733-735,737,741,753,756,758,762-767,769-774,777,783,787,799,861,941,972,1280,1686,1691,1733-1734,1736,1790-1799
+tests/v1/kv_connector/unit/test_nixl_desc_geometry.py
+  s_07418465d78e22::t_e939b0336dec25 18,28-29,31,34-37,84-88,181,183-185,207,212-213,253-260,266-271,274-277,279,283-297,301-302,304,313-319,324-335,417-421,423,438-444,446-454,457-463,465-468,510,552,566,597-598,605-606,613-615,621-638,645,689,691,715,717-719,744-746,795-796,798-805,808,815-818,825,830-831,837,853-854,856-864,866-869,967-969,980-985,1010-1012,1067-1071,1073-1075,1080-1084,1092-1096,1101-1105,1113-1120,1212-1213,1221-1222,1243,1252-1254,1262-1263,1276-1277,1285-1287,1293-1296,1300-1304,1315-1316,1318-1322,1324-1346,1349-1351,1357,1359,1361,1365-1367,1401,1464,1581,1586,1596-1598,1620-1621,1639,1661-1662,1665,1707,1721,1734-1735,1750,1752-1755,1759,1764,1819,1823-1825,1831,1886-1888,1901-1911,1918,1982,1984,2047-2049,2093-2099,2102-2104,2109-2119,2121-2125,2129-2136,2138-2144,2147-2148,2150-2154,2213-2216,2255-2257,2360,2362,2770,2946-2950
+tests/v1/kv_connector/unit/test_nixl_push_connector.py
+  s_07418465d78e22::t_ff38a17bca2f8f 33,54-58,66-68,73-79,231-233,267-269,331-333,389,394-399,408,837,985-986,1118-1121,1123-1126,1137-1139,1143,1556,1559-1563,1598,1600,1632,1639-1640,1650,1663-1670,1674-1675,1681,1694-1706,1716-1721,1723,1725,1761-1777,1779,1828,1830,1832-1833,1868,1885,1887,1893-1904,1906-1909,1911-1923,1929,1931,1937,1939-1946,1951-1952,1955,1963-1968,1970-1974,1986-1987,1989-1992,1994,1998-2001,2004-2005,2007-2008,2010-2012,2014-2015,2017-2018,2020,2029-2033,2081-2091,2093-2096,2099-2109,2112,2114,2120,2124,2132-2133,2136
+tests/v1/kv_connector/unit/test_tp_mapping.py
+  s_07418465d78e22::t_9a2d92db26c1ac 3,5-6,11-12,14,18-35,40-47,53-83,85-89,91-173,175-187,189-192,194-195,202-208,212,219-220,222-229,231-234,255-270,273-276,278-282,284-294,296-351,353-356,360,364-434,437-442,444-449,452-492,495-502,505-512,515-521,541,544
+tests/v1/kv_connector/unit/test_tp_slicing.py
+  s_07418465d78e22::t_a6c9d88bf73ff8 1-297
+tests/v1/kv_connector/unit/utils.py
+  s_07418465d78e22::t_36360f8d001fd4 6,9,27-31,41-44,59,66,223,228-232,235,239-266,504,837-851,853-863,865,868-877,881-933,935-976,978,980-1003
+tests/v1/kv_offload/conftest.py
+  s_07418465d78e22::t_84584d96d2ad61 5-6,18-27
+tests/v1/kv_offload/cpu/policies/test_lru.py
+  s_07418465d78e22::t_56fd1694461831 42,45-46,48-49,147,156
+tests/v1/kv_offload/cpu/test_manager.py
+  s_07418465d78e22::t_8cb47c9b61e13a 1781-1815,2579-2601,2657-2686
+tests/v1/kv_offload/tiering/conftest.py
+  s_07418465d78e22::t_2f62614b273144 1-19
+tests/v1/kv_offload/tiering/p2p/test_data_transport.py
+  s_07418465d78e22::t_bef13ffe618820 56-77
+tests/v1/kv_offload/tiering/p2p/test_manager.py
+  s_07418465d78e22::t_02e350156b934b 21-24,41,49,57-58,79-82,121-135,149,158,162,168,175,220,241,295,303,339,341,344,346-348,351,353,356,359-361,364,367-369,372,377,413,415,422,426-431,471,685,696-697,721-723,726-728,731,736-742,746-747,779,790,797,850,867,872,891,895-901,906,950-986,1030,1421,1445,1451-1453,1489,1509,1515-1517,1837-1839,1846-1848,1976,2085,2765,2771,3274,3300,3319-3325,3330,3332,3489,3493,3497,3512,3553-3556,3559,3564,3619,3621-3623,3656,3659-3661,3678-3681,3703,3708,3716-3719,3721,3726,3744,3748-3750,3784,3799-3800,3803-3806,3808,3817-3884,3925,3936-3938,4010,4021-4023,4097,4109,4123,4135-4136,4140-4141,4149,4151,4201,4204
+tests/v1/kv_offload/tiering/p2p/test_sessions.py
+  s_07418465d78e22::t_ff3d994834fdf5 31-32,287,292-293,312,316-318,320-341,666-682,757-845,1774,1794-1795,1807,1821,1845,1855,1881,1890-1989,2015,2138,2146
+tests/v1/kv_offload/tiering/p2p/test_zmq_transport.py
+  s_07418465d78e22::t_94c787c10a0dfb 34-57
+tests/v1/kv_offload/tiering/test_backpressure.py
+  s_07418465d78e22::t_ebed6daa3a6dc0 10,35,57-60,89,93,265,273,282,424-425,466-467,598
+tests/v1/kv_offload/tiering/test_factory.py
+  s_07418465d78e22::t_201340012165b1 12,18,38-41,82,86,95,103,127,130,147,152,158,166,185,193,202,210
+tests/v1/kv_offload/tiering/test_fs_tier.py
+  s_07418465d78e22::t_ec442b688b62b2 54,60-62,75-78,138-151,160-164,223,239,370,383,400,428,449,466,484,505,522,716,1129,1231,1248,1263,1268-1270,1346,1363,1406,1438-1634
+tests/v1/kv_offload/tiering/test_kvcr_tier.py
+  s_07418465d78e22::t_32350e7cecd2b1 5,43-48,52-58,183-184,189-206,275,471-472,476,478,480-481,484-487,522,542-559,700,751,756-759
+tests/v1/kv_offload/tiering/test_metrics.py
+  s_07418465d78e22::t_1a632789cefab7 16-19,29-60,169,171,174,176-178,184,216,219,248-252,254,256,278,280-282,287-288,322,327,338,351,355,379,382,405-457
+tests/v1/kv_offload/tiering/test_obj_tier.py
+  s_07418465d78e22::t_9c96544f471d61 10,14,22,40-44,48,56,63-66,108,136,249,260,263,284,334-373,437-456,698-700,710,713-715,726-727,1081,1092,1120
+tests/v1/kv_offload/tiering/test_p2p_lifecycle_e2e.py
+  s_07418465d78e22::t_9dfc9e913355b2 7-170,173,185-186,206-215,230-234,256,274
+tests/v1/kv_offload/tiering/test_tier_poll_thread.py
+  s_07418465d78e22::t_4c8209ac8d0e07 32,109-118,123,126,130,139,141,235,237,244,257,260,265,325,338,341,346,392-400,404-405,408,411,421,436,444,456,464,476,595,602,661,667,677,679,689,695,712,719
+tests/v1/kv_offload/tiering/test_tiering_offloading.py
+  s_07418465d78e22::t_07ac599e797e19 13,16,18-19,28,36,45,56-62,73,85,94-97,106-367,457-474,510,517,526,549-632,641,666,709,724,734,737,742,748,773-788,797-846,855-865,867-870,1104-1130,1153-1154,1199-1235,1264,1280,1311,1415-1447,1821-1822,1862-1863,1881-1973,2453-2455,2483-2487,2577,2590,2660-2707,2720,2812-2854,2856-2859,2861-2887,2898,2902,2908,2926,2948,2957,2970,2973,2977,2989,2997,2999,3012,3154-3156,3174,3179-3181,3223,3246,3250,3297,3311,3315,3366-3368,3387-3820
+tests/v1/shutdown/test_forward_error.py
+  s_07418465d78e22::t_db5f902b313930 26-29
+tests/v1/spec_decode/test_dfly_adaptive_verification.py
+  s_07418465d78e22::t_16bad8cb8cd59d 1-174
+tests/v1/worker/test_async_output_drafter_fence.py
+  s_07418465d78e22::t_4420e9e23539cf 1-47
+tests/v1/worker/test_conf_compute_streams.py
+  s_07418465d78e22::t_c3ff026809611f 134-141
+tests/v1/worker/test_eagle3_aux_hidden_states_pp.py
+  s_07418465d78e22::t_8c217914aca654 294-295,307-309
+tests/v1/worker/test_extensible_kv_cache.py
+  s_07418465d78e22::t_862bd14f65d0e0 655-687
+tests/v1/worker/test_gpu_model_runner_v2.py
+  s_07418465d78e22::t_8e80ca56ff1f2c 518
+tests/v1/worker/test_gpu_warmup_blocks.py
+  s_07418465d78e22::t_02a698d149da02 719-725,734-815
+tests/v1/worker/test_gpu_worker.py
+  s_07418465d78e22::t_30eeff813ec2c7 50,133,136-139,150,155,609-610,628-634,649,658
+tools/pre_commit/check_dead_code.py
+  s_07418465d78e22::t_fcb51e1da0269a 114
+tools/pre_commit/check_forbidden_strings.py
+  s_07418465d78e22::t_839b7c83cfe3b5 64
+tools/pre_commit/dead_code_allowlist.txt
+  s_07418465d78e22::t_94ad86839ed046 156
+vllm/_aiter_ops.py
+  s_07418465d78e22::t_30083c2d3cf12a 1254-1294,3295,3301-3302,3309-3311,3342,3380-3402,3713-3718,4113-4126,5291-5307
+vllm/_cpu_ops.py
+  s_07418465d78e22::t_13777116d5d05f 645-646,661-662
+vllm/_custom_ops.py
+  s_07418465d78e22::t_36fa5c6358b10f 753-784,2123-2147,3070,3072-3073,3092
+vllm/config/attention.py
+  s_07418465d78e22::t_cf0d0ef145c0fe 158,181-182,186
+vllm/config/cache.py
+  s_07418465d78e22::t_edb964a32ec1c0 292-296
+vllm/config/engram.py
+  s_07418465d78e22::t_dca4269753b020 27,169-174
+vllm/config/model.py
+  s_07418465d78e22::t_cc613e17bf2cff 203,412,826-827,2828-2830,2917
+vllm/config/parallel.py
+  s_07418465d78e22::t_014853f0e931dc 6,1095-1100,1104-1106,1112-1116,1118-1120,1124-1142,1144
+vllm/config/quantization.py
+  s_07418465d78e22::t_fc4406c594dcc0 33,71
+vllm/config/scheduler.py
+  s_07418465d78e22::t_1d3a8c6dabee81 252-275,391-393,426-431
+vllm/config/vllm.py
+  s_07418465d78e22::t_9c49ed8b44b088 137,1329-1332,1335-1336,1462-1487,1634,1752
+vllm/config/weight_transfer.py
+  s_07418465d78e22::t_a54ed164e70041 13-21
+vllm/device_allocator/__init__.py
+  s_07418465d78e22::t_25726851cac53b 33-41,44-45,47
+vllm/device_allocator/cumem.py
+  s_07418465d78e22::t_26e2adbf24d5b1 12,141-153,159
+vllm/distributed/device_communicators/cuda_wrapper.py
+  s_07418465d78e22::t_992fde4bc747f3 88-95,115-116,239-248
+vllm/distributed/device_communicators/shm_broadcast.py
+  s_07418465d78e22::t_f2944d869d126c 589,689,896-897,914-916,1035-1052,1054
+vllm/distributed/ec_transfer/ec_connector/base.py
+  s_07418465d78e22::t_7110046ef426c2 334-347
+vllm/distributed/ec_transfer/ec_connector/cpu/connector.py
+  s_07418465d78e22::t_3b5d85a7f9737f 135-149
+vllm/distributed/ec_transfer/ec_connector/cpu/scheduler/__init__.py
+  s_07418465d78e22::t_3cc590cc445038 619-626,641-649
+vllm/distributed/ec_transfer/ec_connector/example_connector.py
+  s_07418465d78e22::t_a1d4a7ff9c1f6d 137-138,147,152-154
+vllm/distributed/ec_transfer/ec_connector/tiering/scheduler.py
+  s_07418465d78e22::t_fc54e21711cf7b 147,152-161,163-164,166
+vllm/distributed/eplb/eplb_communicator.py
+  s_07418465d78e22::t_a95863ef06ae34 98-104,345,353-355,397,405-428,430-438,562,711-724,726-735,744-746,911,933-934,1014-1018
+vllm/distributed/eplb/eplb_state.py
+  s_07418465d78e22::t_5b512d4ad91e6a 470,472-476,480-484,1377-1380,1389
+vllm/distributed/kv_transfer/kv_connector/utils.py
+  s_07418465d78e22::t_cd5cce9c872df9 5,7-9,13,26,30,527-742,899-916,918-941,943-947,953,955-962,972
+vllm/distributed/kv_transfer/kv_connector/v1/base.py
+  s_07418465d78e22::t_f66a1e02fde3a2 239-248
+vllm/distributed/kv_transfer/kv_connector/v1/lmcache_mp_connector.py
+  s_07418465d78e22::t_c8f9a15d44cd54 3,5-9,11-27,33-97,99,106,110,114-116,118,122,126,133,141,148-153,156-182,184-185,188-192,194-222,224-236,238-247,249-251,254-264,266-268,272-276,278-280,282-284,286-304,306,309-313,315-316,318-320,322-324,326-345,348-349,351-457,459-471,475-480,482-484,486-489,491-492,494-496,498-502,504-508,510-524,527-536,539-543,545,547-549,551-552,554-576,578-581,584,588-597,599,603-614,617-619,625-669,672-674,676-679,681-706,708-711,713-714,716,720-798,800-825,827-838,841-858,860-875,877-893,897-964,970-979,984-993,1016-1049,1052-1069,1086,1091,1099,1104,1107-1111,1146-1154,1170,1177,1180-1181,1184,1187-1216,1218,1236-1248,1252-1297,1299,1303,1309-1311,1316-1317,1320-1325,1329-1332,1337-1338,1344-1368,1402-1407,1410-1455,1457,1459-1463,1465-1468,1473-1522,1527-1536,1538-1545,1547-1562,1569-1592,1620-1641,1654-1657,1660,1668-1685,1700-1702,1708-1714,1731-1745,1772,1775-1786,1790-1811,1814-1816,1818-1824,1827-1861,1863-1868,1871-1874,1878-1893,1896-1899,1902-1905,1908-1921,1942,1956-1958,1967,1974-1975,1986,1993-1998,2001-2004,2007-2016,2023,2030-2033,2039-2044,2047-2050,2054-2063,2073,2084-2086,2090-2091,2101-2103,2111,2113-2116,2152-2155,2158-2161,2163,2167-2193,2205-2291
+vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/layout.py
+  s_07418465d78e22::t_89311b03ae4af9 964
+vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/scheduler.py
+  s_07418465d78e22::t_85d2af15c92542 163
+vllm/distributed/kv_transfer/kv_connector/v1/mooncake_store/worker.py
+  s_07418465d78e22::t_16ecfb0ae7d975 1867
+vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_connector.py
+  s_07418465d78e22::t_5fb22d548a1fca 2923
+vllm/distributed/kv_transfer/kv_connector/v1/moriio/moriio_layout.py
+  s_07418465d78e22::t_33486fc28582e3 381-382
+vllm/distributed/kv_transfer/kv_connector/v1/multi_connector.py
+  s_07418465d78e22::t_3e4e650b774d40 268-271
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/base_worker.py
+  s_07418465d78e22::t_375461b96ccfa5 15,32,34-37,42-45,68,74-79,97,112,138-140,149-158,163-165,168-169,172,176-197,215-240,242,244-247,249-261,263,265-272,274-277,280-359,361-377,379-392,394-399,401-410,412-449,480-484,488,490-494,520-521,523-549,555-558,564,566-572,620,653,823-824,864-874,877-882,886-887,889-892,976-977,988,996-997,1011-1019,1062-1065,1178-1180,1193,1217-1221,1225-1226,1229-1241,1248-1249,1463-1484,1536,1538-1544,1546-1549,1553-1555,1559,1566,1575-1579,1591,1595,1597-1599,1603-1604,1608,1622-1659,1663-1664,1667,1695,1722,1725,1737-1740,1782-1793,1795-1803,1805-1813,1815,1818-1819,1821-1880,1882-1884,1886-1889,1891-1895,1897-1911,1913-1916,1918-1921,1923-1953,1978-1985,2004-2023,2098-2106,2108-2118,2135-2137,2140-2156,2170-2171,2174-2195,2198-2200,2207,2212,2223,2240,2289,2330,2369-2372,2539,2550,2562,2824,2874,2876,2878-2905,2907-2924,2926-2956,2959-2960,2962-2969,2977,2996-2999,3001-3004,3267,3286-3290,3312-3315,3317
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/connector.py
+  s_07418465d78e22::t_323bdc1ce45ffe 206-214
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/metadata.py
+  s_07418465d78e22::t_4702a95c2edda5 9-13,65-70,72,87-88,94,98-101,104,147,156,188
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/pull_worker.py
+  s_07418465d78e22::t_1a987c710d0c7d 14-15,23,57,214-223,225-230,239-246,256-258,260-263,270-278,280-292,294-297,299-332,334-338,340-347,349,351-374,376-378,381,386-387,393-395,400-402,404,406,408,412-437,441-443,449,452,471,473-475,478,488,504,507-508,512,516,522,554,562-564,581
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/push_worker.py
+  s_07418465d78e22::t_74d3246ecc8e02 49,60-61,101-102,190,532-533,561,603,609,611-612,620-621,624-626,628,630-633,637-639,641,643,650-652,658-660,664,702-703,706,712,714,761,770-772
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/utils.py
+  s_07418465d78e22::t_cf80d39c41a78d 15,18,73-80
+vllm/distributed/kv_transfer/kv_connector/v1/nixl/validation.py
+  s_07418465d78e22::t_cbb69f739bdd70 1-268
+vllm/distributed/kv_transfer/kv_connector/v1/offloading/scheduler.py
+  s_07418465d78e22::t_13d482cd3b5b55 177,1443-1445,1453-1455,1470-1473,1678
+vllm/distributed/kv_transfer/kv_connector/v1/offloading/state.py
+  s_07418465d78e22::t_a36780984f1dd3 210-215,374-381,389-390
+vllm/distributed/kv_transfer/kv_connector/v1/offloading_connector.py
+  s_07418465d78e22::t_a515566bde43ea 86-90
+vllm/distributed/kv_transfer/kv_connector/v1/ssm_conv_transfer_utils.py
+  s_07418465d78e22::t_a5c550d04f4b98 20,145-146,150
+vllm/distributed/parallel_state.py
+  s_07418465d78e22::t_8508c5105376eb 93-94,2271-2275
+vllm/distributed/pp_transport/__init__.py
+  s_07418465d78e22::t_8a1b4d21fab7ff 8-9,16,20,26-30,32-47,51,53-58,66-97,103,106,109-165,214,217-219,225-227,235-238,240-241,253,259-260,267
+vllm/distributed/pp_transport/copy_engine.py
+  s_07418465d78e22::t_137e87a52e7c7c 24-26,54,56,407-408,432,440,443,495
+vllm/distributed/weight_transfer/__init__.py
+  s_07418465d78e22::t_7d88fec139cd9e 19,34
+vllm/distributed/weight_transfer/clients.py
+  s_07418465d78e22::t_56b780913db495 25-26,151-172
+vllm/distributed/weight_transfer/factory.py
+  s_07418465d78e22::t_f6aa5992537b15 246-251,295-300
+vllm/distributed/weight_transfer/inproc_engine.py
+  s_07418465d78e22::t_b220ff10fa6bdc 1-163
+vllm/engine/arg_utils.py
+  s_07418465d78e22::t_c0486527846060 710-712,1837-1848,2748-2750
+vllm/entrypoints/anthropic/serving.py
+  s_07418465d78e22::t_85e44b73fa2376 61,312,377-379,1344,1372-1373,1383-1385
+vllm/entrypoints/cli/preload.py
+  s_07418465d78e22::t_e2cb6e625e1923 18,44-45,179,287,293-295
+vllm/entrypoints/common/offline.py
+  s_07418465d78e22::t_b76f7b117122b8 194
+vllm/entrypoints/generate/api_router.py
+  s_07418465d78e22::t_f6e4ab40841598 3
+vllm/entrypoints/launchers/api_server/app_state.py
+  s_07418465d78e22::t_1aae0dedec0747 18,21,91-106
+vllm/entrypoints/launchers/launcher.py
+  s_07418465d78e22::t_9ba0af3bb2550b 236,272
+vllm/entrypoints/launchers/render/app_state.py
+  s_07418465d78e22::t_79efbb8ada3fc1 17,20,66-81
+vllm/entrypoints/llm.py
+  s_07418465d78e22::t_77ceeb624465b9 864-867
+vllm/entrypoints/openai/chat_completion/protocol.py
+  s_07418465d78e22::t_b3daeea18b5301 672,680,686
+vllm/entrypoints/openai/chat_completion/serving.py
+  s_07418465d78e22::t_e6a621e7169048 67,193-195,252-256,275-277
+vllm/entrypoints/openai/decisions/strategies.py
+  s_07418465d78e22::t_8397e52e7785db 118,291-300,303
+vllm/entrypoints/openai/responses/context.py
+  s_07418465d78e22::t_23cb29af561155 12
+vllm/entrypoints/openai/responses/protocol.py
+  s_07418465d78e22::t_7409921a7e6495 89,741,761
+vllm/entrypoints/openai/responses/serving.py
+  s_07418465d78e22::t_63f28400312d20 10,199-201
+vllm/entrypoints/pooling/base/io_processor.py
+  s_07418465d78e22::t_154f6c87eec702 6,8,13,19,22,60,65,86,276-318
+vllm/entrypoints/pooling/base/protocol.py
+  s_07418465d78e22::t_7741c54032da32 14,340,342
+vllm/entrypoints/pooling/base/serving.py
+  s_07418465d78e22::t_4ea22539a3b754 44,111,255
+vllm/entrypoints/pooling/embed/io_processor.py
+  s_07418465d78e22::t_9a31007456a896 338,530
+vllm/entrypoints/pooling/factories.py
+  s_07418465d78e22::t_7464b2985f7242 38
+vllm/entrypoints/pooling/scoring/io_processor.py
+  s_07418465d78e22::t_802b570a459bd8 14,512,532,537,580,630-633,691,817-821,828-831
+vllm/entrypoints/pooling/scoring/utils.py
+  s_07418465d78e22::t_8f28415a23f92b 70,72
+vllm/entrypoints/serve/tokenize/protocol.py
+  s_07418465d78e22::t_c65d8a6cb305a3 23,154,162,168
+vllm/entrypoints/serve/tokenize/serving.py
+  s_07418465d78e22::t_731700924fc5a5 4,184-185
+vllm/entrypoints/speech_to_text/realtime/api_router.py
+  s_07418465d78e22::t_62198d5b0fed27 5,31-38
+vllm/model_executor/kernels/linear/__init__.py
+  s_07418465d78e22::t_864cc0a7ee05d2 62-64,587,1214-1217,1548
+vllm/model_executor/kernels/linear/cute_dsl/skinny_gemm_plans.py
+  s_07418465d78e22::t_c60160bf5731ef 75,81,97,103,105,111,480-505
+vllm/model_executor/kernels/linear/mixed_precision/rdna_w8a16.py
+  s_07418465d78e22::t_8e6a0a9ffbfc6d 1-381
+vllm/model_executor/kernels/linear/mxfp4/aiter.py
+  s_07418465d78e22::t_059c60df516c04 81-84,86-89
+vllm/model_executor/kernels/linear/nvfp4/b12x.py
+  s_07418465d78e22::t_6377b0c9a41bfa 9,13-17,167,174,176-193,201-202,204,214-215,229-242,244,246
+vllm/model_executor/kernels/linear/scaled_mm/aiter.py
+  s_07418465d78e22::t_2a2522bc678390 5-6,344-366,378-394,412-415,455-458
+vllm/model_executor/layers/attention/sparse_mla_attention.py
+  s_07418465d78e22::t_437c0d02776c4d 609
+vllm/model_executor/layers/fused_moe/configs/E=256,N=512,device_name=AMD_Radeon_8060S,dtype=fp8_w8a8,block_shape=[128,128].json
+  s_07418465d78e22::t_d3bdff0484d421 1-66
+vllm/model_executor/layers/fused_moe/deep_gemm_mega_moe.py
+  s_07418465d78e22::t_7bd158fe508205 274,283-286,368,472-475,482-497,529-531,566-573,575,587-590,593,596,600-608,611-626,726,770-773,805-806,812-817,826-830,835,839,841-843,950-958,1072
+vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a16_moe.py
+  s_07418465d78e22::t_495da30acb2d6e 120-218,265-281,326-329
+vllm/model_executor/layers/fused_moe/experts/aiter_mxfp4_w4a4_moe.py
+  s_07418465d78e22::t_080e5892b2cfa9 35-127,166-188
+vllm/model_executor/layers/fused_moe/experts/rdna3_moe.py
+  s_07418465d78e22::t_1ee7f7bdde0829 55-66,193-215,271-332
+vllm/model_executor/layers/fused_moe/experts/rocm_aiter_moe.py
+  s_07418465d78e22::t_94c73559a3cc16 11,41-45,547-564,682-696
+vllm/model_executor/layers/fused_moe/flashinfer_moe_ep.py
+  s_07418465d78e22::t_fb9add35cb900e 686-687,689-691,694
+vllm/model_executor/layers/mamba/abstract.py
+  s_07418465d78e22::t_8e158e3e8a9e4c 5,33-40,83-88,91,95,102-104
+vllm/model_executor/layers/mamba/checkpoint.py
+  s_07418465d78e22::t_ca904bf9d94153 148-151,166,171-174,199,219-225
+vllm/model_executor/layers/mamba/gdn/base.py
+  s_07418465d78e22::t_07c2d9fa8e5219 17-18,22,52-62
+vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py
+  s_07418465d78e22::t_4b60e515753a37 9,89,144-249,751-756,767,1023-1029,1037,1553,1562,1568-1576,2016-2095,2157-2162,2167-2168,2254-2255,2331-2365,2391-2394,2417-2471,2610-2624,2629-2638,2654,2657,2709-2723,3126,3154-3156,3173
+vllm/model_executor/layers/mamba/mamba_mixer2.py
+  s_07418465d78e22::t_599b1591fddcdd 11,33,78,1251-1261
+vllm/model_executor/layers/mamba/mamba_utils.py
+  s_07418465d78e22::t_6a0ce3e65e672f 5,7,23-28,135-136,143,340-427
+vllm/model_executor/layers/mamba/ops/causal_conv1d.py
+  s_07418465d78e22::t_36fa83152c2be8 769-772,813,818,833,852,941,970-986,1114-1117,1132,1167-1168,1253-1255,1296-1297
+vllm/model_executor/layers/mamba/ops/cpu/gdn_attention.py
+  s_07418465d78e22::t_d256fa15c56555 27,323-342,390-391
+vllm/model_executor/layers/mamba/ops/gather_initial_states.py
+  s_07418465d78e22::t_9f0695a5610620 10-21,48,50,61,63-66,79-81,84
+vllm/model_executor/layers/mamba/ops/replayssm_config.py
+  s_07418465d78e22::t_a19fe7ceff368a 6-7,41-76,80,83-85,91-93
+vllm/model_executor/layers/mamba/ops/scatter_states.py
+  s_07418465d78e22::t_11ece340ed596f 16,19-23,34,46-49,51-52,92-94,108-111,122
+vllm/model_executor/layers/quantization/modelopt_block_quant.py
+  s_07418465d78e22::t_cc6fdc1613d4bf 34,36,336,355-364
+vllm/model_executor/layers/quantization/online/base.py
+  s_07418465d78e22::t_5cab1a41f6ff70 53-54,93,121-122,404-405
+vllm/model_executor/layers/quantization/online/int8.py
+  s_07418465d78e22::t_059d86b0d24559 22-24,31,33,37-42,156-227
+vllm/model_executor/layers/quantization/online/lm_head.py
+  s_07418465d78e22::t_b51cca361c555c 38-48,55-60,174,180-190,204,207-218,222-233
+vllm/model_executor/layers/quantization/utils/quant_utils.py
+  s_07418465d78e22::t_4a2be1edc06dde 317-318
+vllm/model_executor/model_loader/__init__.py
+  s_07418465d78e22::t_0b6308f4faebe8 17-19,33-35,64,173
+vllm/model_executor/model_loader/ipc_weight_cache_loader.py
+  s_07418465d78e22::t_7224bf622712f0 27-30,40,46,58-59,121
+vllm/model_executor/model_loader/reload/direct.py
+  s_07418465d78e22::t_632b97863a7b2d 100
+vllm/model_executor/model_loader/utils.py
+  s_07418465d78e22::t_4b5d6afafbd746 35-36
+vllm/model_executor/models/bailing_moe_v3.py
+  s_07418465d78e22::t_66cb258f506f65 63,100,652-657
+vllm/model_executor/models/cohere_asr.py
+  s_07418465d78e22::t_cd8ad59953d0ef 8,2308-2367
+vllm/model_executor/models/config.py
+  s_07418465d78e22::t_13123f1761eaf1 579-580,611-616,1354-1360,2069
+vllm/model_executor/models/deepseek_v2.py
+  s_07418465d78e22::t_7525ff78c583bd 1301,1428-1432,1434-1436,1492-1494,1501,1510,1513,1520-1524,1526,1529-1534,1539
+vllm/model_executor/models/gemma4_mtp.py
+  s_07418465d78e22::t_eb74f222123b87 28,65-66,79,141,171,192,247-268,313,319
+vllm/model_executor/models/granite_speech.py
+  s_07418465d78e22::t_f749608e0b9556 131
+vllm/model_executor/models/interfaces.py
+  s_07418465d78e22::t_6b18fe3972c12b 1598
+vllm/model_executor/models/kimi_k25.py
+  s_07418465d78e22::t_26a40802af72fb 10
+vllm/model_executor/models/ming_v3_asr_logits_processor.py
+  s_07418465d78e22::t_36ce044f5e71e5 10
+vllm/model_executor/models/minicpmv.py
+  s_07418465d78e22::t_37aedf6a1fbdc0 32
+vllm/model_executor/models/nemotron3_5_transcribe.py
+  s_07418465d78e22::t_6b469d5ba76b36 57,414
+vllm/model_executor/models/opencua.py
+  s_07418465d78e22::t_2d086f3a4e5ac6 85,89-91
+vllm/model_executor/models/phimoe.py
+  s_07418465d78e22::t_b003bf12de182c 270
+vllm/model_executor/models/qwen3_5.py
+  s_07418465d78e22::t_107764aa96e325 275-277
+vllm/model_executor/models/qwen3_next.py
+  s_07418465d78e22::t_a3695b74cf05f4 175,182-184,265-269,716-718,754
+vllm/model_executor/models/registry.py
+  s_07418465d78e22::t_bccecda1db0202 652-655,675-678
+vllm/model_executor/models/transformers/multimodal.py
+  s_07418465d78e22::t_218978ec9c447a 1456
+vllm/model_executor/models/unlimited_ocr.py
+  s_07418465d78e22::t_36053d9ad34dc2 106,362-364,366-368,402
+vllm/model_executor/models/utils.py
+  s_07418465d78e22::t_742e24c30dcbdf 1127,1129-1132,1140-1142,1145
+vllm/model_executor/models/whisper_causal.py
+  s_07418465d78e22::t_08626d64aea90b 138-140
+vllm/model_executor/utils.py
+  s_07418465d78e22::t_d232e63efe9150 277-288
+vllm/model_executor/warmup/qwen4_exp_qsa_warmup.py
+  s_07418465d78e22::t_3ad6ad8c0ee8d3 11,27-28,32-34,68,94-113,124-125,136-137
+vllm/model_executor/warmup/qwen_triton_warmup.py
+  s_07418465d78e22::t_d6b427971d008e 54-55,129-132,153,230,254-256,369-433,437,448-456,492-495
+vllm/models/deepseek_v32/attention.py
+  s_07418465d78e22::t_88ec0c38cf7344 229
+vllm/models/deepseek_v4/nvidia/vl_model.py
+  s_07418465d78e22::t_8bf8e511ae853b 14-16
+vllm/models/deepseek_v41/amd/mono/README.md
+  s_07418465d78e22::t_c5a088bc8a9eb6 28-30,96-102
+vllm/models/deepseek_v41/amd/mono/attention/back.py
+  s_07418465d78e22::t_5f6d1fa34ab805 15-16,42,61,80-81,118,201-203,499-524,526-550,552-666,669-766,768-774,853-855,1045,1114-1117
+vllm/models/deepseek_v41/amd/mono/attention/front.py
+  s_07418465d78e22::t_761aa330000e61 76,117-119,319-321,434-448,450-495,498,500-503,558-575,619
+vllm/models/deepseek_v41/amd/mono/attention/plan.py
+  s_07418465d78e22::t_3ddcbfe922e461 37-42
+vllm/models/deepseek_v41/amd/mono/layer.py
+  s_07418465d78e22::t_0e91811c2eb9a2 104-106,162-168,173-175,184-185,190-192,384-385,525-526,571-572,623-624,669-670,936-937,1092-1093,1152-1153,1213-1214,1273-1274,1515-1516,1552-1553,1617-1618,1679-1680,1759-1760,1820-1821
+vllm/models/deepseek_v41/amd/mono/runner.py
+  s_07418465d78e22::t_aca0eb44bd813d 29,96-101,120-129,221,243-246,252-253,261-262,309-310,391,410,469,509-510,512-517,522,570-571,605,652-653
+vllm/models/deepseek_v41/amd/mono_decode.py
+  s_07418465d78e22::t_448b592efe0f4d 9-10,59,96-100,104-106,108-109,129,150,195-197,199-201,203-208,477,480-482,553-554,610-612,627,629-631,641,656,659,671,691,776,780-788,804,925,956-958,971-973,1000
+vllm/models/deepseek_v41/nvidia/ops/cute_dsl/all_reduce_mhc.py
+  s_07418465d78e22::t_5d5b1b589f97c7 1289
+vllm/models/hy_v4/amd/dfly_speculator.py
+  s_07418465d78e22::t_146a8c10211bc2 11
+vllm/models/hy_v4/common/dfly_speculator.py
+  s_07418465d78e22::t_07ecb17b920cb8 452-454,458-459
+vllm/models/hy_v4/common/mrope.py
+  s_07418465d78e22::t_eee3df0e7f0788 10-13,24-30
+vllm/models/hy_v4/common/vision.py
+  s_07418465d78e22::t_5900416951d6d1 219-221
+vllm/models/hy_v4/common/vl_cudagraph.py
+  s_07418465d78e22::t_89e768bced9142 36
+vllm/models/hy_v4/dfly_config.py
+  s_07418465d78e22::t_1e86123fa7ddc4 249-251
+vllm/models/hy_v4/nvidia/attention.py
+  s_07418465d78e22::t_2ce4d0ceae13a8 600-604
+vllm/models/hy_v4/nvidia/flashmla_sparse.py
+  s_07418465d78e22::t_2db75e529aa8c4 448-450
+vllm/models/hy_v4/nvidia/moe.py
+  s_07418465d78e22::t_340a4c5888670e 10
+vllm/models/hy_v4/nvidia/mtp.py
+  s_07418465d78e22::t_5138ba7f75af76 420-421,552-553
+vllm/models/hy_v4/vl_stub.py
+  s_07418465d78e22::t_a276f65a38de83 7
+vllm/models/hy_v4_flash/amd/model.py
+  s_07418465d78e22::t_80e5d8f0ac5418 127-129
+vllm/models/hy_v4_flash/common/model.py
+  s_07418465d78e22::t_d4968c720db128 27,119-124,129-135,185,199-211
+vllm/models/hy_v4_flash/dfly_config.py
+  s_07418465d78e22::t_8102c693a44fd0 14
+vllm/models/hy_v4_flash/nvidia/attention.py
+  s_07418465d78e22::t_e8958ae038f00a 27,82-92,195
+vllm/models/hy_v4_flash/nvidia/sm120.py
+  s_07418465d78e22::t_51225716ba5749 1-116
+vllm/models/hy_v4_flash/nvidia/swa.py
+  s_07418465d78e22::t_8fc9865f9aa282 13,19-24
+vllm/models/inkling2/nvidia/lora.py
+  s_07418465d78e22::t_a0e6405cc5e831 171,187
+vllm/models/inkling2/nvidia/moe.py
+  s_07418465d78e22::t_ffc5ef759077ae 50,59
+vllm/models/inkling2/speculator.py
+  s_07418465d78e22::t_9141939ed1df03 14
+vllm/models/kimi_k3/amd/encoder_cudagraph.py
+  s_07418465d78e22::t_12e13947846f0b 12
+vllm/models/kimi_k3/nvidia/low_latency_gemm.py
+  s_07418465d78e22::t_8afebfa47b2540 124
+vllm/models/kimi_k3/nvidia/model.py
+  s_07418465d78e22::t_1b58a17b0bffbf 148-169,787,1059-1064,1181-1185,1189,1196,1289,1291-1293,1347-1353
+vllm/models/minimax_m3/amd/glue/carry.py
+  s_07418465d78e22::t_4320e40c2681de 12,14,16
+vllm/models/minimax_m3/amd/glue/decode.py
+  s_07418465d78e22::t_f51931fb992408 523
+vllm/models/minimax_m3/amd/glue/kernel.py
+  s_07418465d78e22::t_bad184a682e362 148,792-793
+vllm/models/minimax_m3/amd/glue/sp.py
+  s_07418465d78e22::t_df251b1bfe0d3d 310
+vllm/models/minimax_m3/amd/mono/config.py
+  s_07418465d78e22::t_de549df3a8c221 98-113,115,117,120-122
+vllm/models/minimax_m3/amd/mono/dispatch.py
+  s_07418465d78e22::t_61e3c94237952e 101-107,131-137
+vllm/models/minimax_m3/amd/mono/kernels/index_score.py
+  s_07418465d78e22::t_59ccae593e4c5a 10-12,34,61-66,161-165,167,223-224,226-247,261-262,264-272,297-301,308-311,339-341,382,406
+vllm/models/minimax_m3/amd/mono/kernels/nvfp4.py
+  s_07418465d78e22::t_0fa31841fb1bdb 1-471
+vllm/models/minimax_m3/amd/mono/kernels/post_attn.py
+  s_07418465d78e22::t_6833a67874cd65 19-20,109,291-293,897-951,963,1169-1172
+vllm/models/minimax_m3/amd/mono/kernels/pre_attn.py
+  s_07418465d78e22::t_a894b63eafc03d 17-20,71-75,505-510,520-522,524-548,565-570,572-590,592-600,603-607,609-611,687-688,690-693,696
+vllm/models/minimax_m3/amd/mono/runner.py
+  s_07418465d78e22::t_661305db531ae5 10-11,120-121,123-126,128,147-156,164-173,176-226,311,314
+vllm/models/minimax_m3/amd/mono/weights.py
+  s_07418465d78e22::t_79d86b6f2d5b6c 70-72,261,284-305
+vllm/models/minimax_m3/nvidia/ops/finalize_allreduce_norm.py
+  s_07418465d78e22::t_ae2d1334a70473 739
+vllm/models/muse_spark/amd/decode_moe.py
+  s_07418465d78e22::t_fe6fa7056c8a2f 157,159-160,165,168
+vllm/models/muse_spark/amd/fp8_dense.py
+  s_07418465d78e22::t_8adbe3257e6635 1-195
+vllm/models/muse_spark/amd/model.py
+  s_07418465d78e22::t_31dbc814579c70 68-69,82,127-130,133,135-137,237-274,365-366,368,371,480-491,493-496,499,562-565,573,576,582,749-750,921-943,945-947,949-953,955-960,966-967,973,976-977,984,987-1004,1013-1015,1030,1036-1037,1040-1046,1248-1253,1270-1306,1314-1337,1449-1455
+vllm/models/muse_spark/amd/ulysses_sp.py
+  s_07418465d78e22::t_f8e64418080f6e 47,51,318-319,324-328,332,365-368,375,378-381,386-400,402,410-421
+vllm/models/muse_spark/common/moe.py
+  s_07418465d78e22::t_263e69f3fbb54d 57-60
+vllm/models/muse_spark/common/ops/fused_rmsnorm.py
+  s_07418465d78e22::t_4aba2048e1a00f 34-43,83,100-101,109-110,155-158,235,243-245,334-338,356,374-375,385-390,401-402,420-422,426-427,477-480,525-606,647,664-666,684-686,691
+vllm/models/qwen3_5/nvidia/model.py
+  s_07418465d78e22::t_f9110ee828fff6 72,152-154,261,545-547,607
+vllm/models/qwen3_5/nvidia/ops/fused_allreduce_norm_quant.py
+  s_07418465d78e22::t_b0ea8cf311c12a 30-32,35,143,177-181
+vllm/models/qwen3_5/nvidia/ops/fused_norm_quant.py
+  s_07418465d78e22::t_60cc750f92748a 6-10,20,33-35,41,91,94-95,175-189,214-215,222-224,232,239-245,266,276,321
+vllm/models/qwen3_5/xpu/model.py
+  s_07418465d78e22::t_8e79781d30d225 282-284,344
+vllm/models/qwen4_exp/__init__.py
+  s_07418465d78e22::t_9b38a038a222aa 30,32-38
+vllm/models/qwen4_exp/amd/model.py
+  s_07418465d78e22::t_0b7998f3152a98 86,263,465,497-499,507-536,742,768-777,1115-1124
+vllm/models/qwen4_exp/amd/mtp.py
+  s_07418465d78e22::t_743946c0d30eeb 25,59-60,156,195-199,263,433,488-522
+vllm/models/qwen4_exp/amd/ops/qsa.py
+  s_07418465d78e22::t_646b658c8c0669 7,9,14,253-262,939-1058,1071,1076-1078,1101-1109,1113-1152,1229,1231-1232
+vllm/models/qwen4_exp/amd/qsa.py
+  s_07418465d78e22::t_2040e5d050a562 160,164,179,493-495,538-539,623,626,763,767-771,775-802,804-805,807-809
+vllm/models/qwen4_exp/amd/qsa_indexer.py
+  s_07418465d78e22::t_5775948aab8240 96-98,142-143,152,376
+vllm/models/qwen4_exp/amd/specialized_decode/README.md
+  s_07418465d78e22::t_cd9c3403cc1255 1-105
+vllm/models/qwen4_exp/amd/specialized_decode/__init__.py
+  s_07418465d78e22::t_6db1f4556e40d5 1-4
+vllm/models/qwen4_exp/amd/specialized_decode/mono/__init__.py
+  s_07418465d78e22::t_3fb65fcbf8de78 1-5
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/__init__.py
+  s_07418465d78e22::t_5d06b62d719e02 1-15
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/epoch.py
+  s_07418465d78e22::t_d3e16ca24a9301 1-15
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/guard.py
+  s_07418465d78e22::t_f8fb029f6b343c 1-230
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/ops.py
+  s_07418465d78e22::t_378fecfd301351 1-257
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/peer.py
+  s_07418465d78e22::t_8220127aa0973b 1-171
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/plan.py
+  s_07418465d78e22::t_d49485c5e976eb 1-153
+vllm/models/qwen4_exp/amd/specialized_decode/mono/common/sync.py
+  s_07418465d78e22::t_aaa3047ec86252 1-134
+vllm/models/qwen4_exp/amd/specialized_decode/mono/config.py
+  s_07418465d78e22::t_d960a507396e3c 1-123
+vllm/models/qwen4_exp/amd/specialized_decode/mono/kernel.py
+  s_07418465d78e22::t_a7d7b2962f1b93 1-4690
+vllm/models/qwen4_exp/amd/specialized_decode/mono/layout.py
+  s_07418465d78e22::t_15234050f13301 1-394
+vllm/models/qwen4_exp/amd/specialized_decode/mono/packing.py
+  s_07418465d78e22::t_e94e9df385b011 1-434
+vllm/models/qwen4_exp/amd/specialized_decode/mono/runner.py
+  s_07418465d78e22::t_44a1eca25f872a 1-188
+vllm/models/qwen4_exp/amd/specialized_decode/runtime.py
+  s_07418465d78e22::t_62dcb4adc046bc 1-1511
+vllm/models/qwen4_exp/common/qsa_indexer.py
+  s_07418465d78e22::t_b861cfc35ded73 805
+vllm/models/qwen4_exp/nvidia/hyperconnection.py
+  s_07418465d78e22::t_3102cc071c1e7d 43-44,162-164,168,194,198,223-224,233-237,247-249,271,298,310
+vllm/models/qwen4_exp/nvidia/low_latency_gemm.py
+  s_07418465d78e22::t_70a4a3d4152f3d 10-11,152-238,510-734,746-871,878,926-930,943-958
+vllm/models/qwen4_exp/nvidia/model.py
+  s_07418465d78e22::t_77fedd4843aac0 17,85,90-95,184-187,197-202,210-262,265-266,371,378
+vllm/models/qwen4_exp/nvidia/mtp.py
+  s_07418465d78e22::t_66f2bba4dd1439 160,209-210,212,214,216,218-229,262-263,310,312-327,467
+vllm/models/qwen4_exp/nvidia/ops/cute_dsl/hc_down_silu.py
+  s_07418465d78e22::t_5ce2d100848e46 195,216-219
+vllm/models/qwen4_exp/nvidia/ops/hc.py
+  s_07418465d78e22::t_2ca16a12f138cc 5-7,10,15-26,203-209,221-223,230,237-238,259,340-342,349-350,394,409-410,415,441-447,461-476,479,483,502-503,508,523-524,531,544,560,566-572,574,583,596,602,619-624,629-630,637,646
+vllm/models/qwen4_exp/nvidia/ops/qsa.py
+  s_07418465d78e22::t_93be22f7109950 3,13-17,82-85,91,109,119-120,141-145,176-189,726-727,739-746,757-767,820,826,833,847-848,866-867,876-879,881-882,912,930,940-941,987-988,992,1010-1011,1044-1052,1089,1107,1117-1118
+vllm/models/qwen4_exp/nvidia/ops/qsa_flashinfer.py
+  s_07418465d78e22::t_4d79fd3c576641 110,113-114,129-130
+vllm/models/qwen4_exp/nvidia/ops/qsa_fp8.py
+  s_07418465d78e22::t_732689a3f36046 19-23,33-38,40-41,45,50-51,59,61,68-73,142-145,151-152,167,177-178,205,226-227,234-236,254-259,440-441,448,461-462,478,487-488,492,497-498,507,533-534,549,559-560,605-606,609,632-633,688,694,701-702,706,711-712,740-741,756,766-767
+vllm/models/qwen4_exp/nvidia/ops/qsa_indexer.py
+  s_07418465d78e22::t_280aab3a52f8da 41,43-44,71-72,117-124,236-251,254-267,270,275-279,281-286,300-306,316,319-320,322,368,389,626-628,654,677,772-774
+vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4.py
+  s_07418465d78e22::t_7cde090227e74b 1-561
+vllm/models/qwen4_exp/nvidia/ops/qsa_nvfp4_triton.py
+  s_07418465d78e22::t_78b8a4d51d21cd 1-460
+vllm/models/qwen4_exp/nvidia/ops/qsa_prepare.py
+  s_07418465d78e22::t_342cc75da483eb 7,10-11,14,20,25,54-55,57-65,179-180,182-185,221-229,242-255,292,298,303-314,327-330,454,460,465-467,565,570-571,574,578-579,618-622,683,685
+vllm/models/qwen4_exp/nvidia/qsa.py
+  s_07418465d78e22::t_262aac0aab618f 3,41,45,57,66,72,78-92,186-187,214-215,223,230-261,297,299-331,381,438,440,447-456,458-459,476-481,514-516,521-589,597,603,614,620,648-661,675,716-717,745-757,763,766,860,863,866,872-879,902,905,910,950-951,953-956,991-993,1084,1086-1094,1119-1120
+vllm/models/qwen4_exp/nvidia/qsa_hisparse.py
+  s_07418465d78e22::t_6fc44554b36bd3 1-304
+vllm/models/qwen4_exp/nvidia/qsa_indexer.py
+  s_07418465d78e22::t_5f94c33bd8b548 17,172-177,206-208,211-213,240,242-245,259,337,404,406,412
+vllm/models/qwen4_exp/xpu/host_staged_embedding.py
+  s_07418465d78e22::t_a868982a902eff 1-169
+vllm/models/qwen4_exp/xpu/hyperconnection.py
+  s_07418465d78e22::t_e5ac8c83c68dff 1-206
+vllm/models/qwen4_exp/xpu/model.py
+  s_07418465d78e22::t_eebc109c63f910 1-1270
+vllm/models/qwen4_exp/xpu/model_state.py
+  s_07418465d78e22::t_20819b989eac9c 1-159
+vllm/models/qwen4_exp/xpu/mtp.py
+  s_07418465d78e22::t_b85bbd8963a5ed 1-519
+vllm/models/qwen4_exp/xpu/ngram_embedding.py
+  s_07418465d78e22::t_c85c3959a37184 1-789
+vllm/models/qwen4_exp/xpu/ops/__init__.py
+  s_07418465d78e22::t_bc3c101e7bd43e 1-3
+vllm/models/qwen4_exp/xpu/ops/hc.py
+  s_07418465d78e22::t_5bf1d0bd4504b5 1-458
+vllm/models/qwen4_exp/xpu/ops/qsa.py
+  s_07418465d78e22::t_cab2acb0459375 1-1090
+vllm/models/qwen4_exp/xpu/ops/qsa_indexer.py
+  s_07418465d78e22::t_92eecf4f099439 1-637
+vllm/models/qwen4_exp/xpu/ple_layer.py
+  s_07418465d78e22::t_ad201fd9e0d919 1-432
+vllm/models/qwen4_exp/xpu/qsa.py
+  s_07418465d78e22::t_02fcfcafdbd6d8 1-687
+vllm/models/qwen4_exp/xpu/qsa_indexer.py
+  s_07418465d78e22::t_91b66c97cc2cdf 1-339
+vllm/models/step5/nvidia/model.py
+  s_07418465d78e22::t_c35d7e609c3c2e 1223
+vllm/multimodal/encoder_budget.py
+  s_07418465d78e22::t_62d38aef5560d9 216-225
+vllm/multimodal/parse.py
+  s_07418465d78e22::t_17a699792ba118 547-618,843,855
+vllm/parser/engine/registered_adapters.py
+  s_07418465d78e22::t_78f0e11c556bd8 31,102-106
+vllm/parser/kimi_k3.py
+  s_07418465d78e22::t_2a871f9594e78f 28-50
+vllm/parser/qwen3.py
+  s_07418465d78e22::t_a2962fd2a9c674 359-362,369-370
+vllm/parser/qwen4.py
+  s_07418465d78e22::t_15a80bdc452872 1-70
+vllm/platforms/cpu.py
+  s_07418465d78e22::t_33721e08779e8b 9,685-690,716-747
+vllm/platforms/cuda.py
+  s_07418465d78e22::t_97022a735f22ca 806
+vllm/platforms/rocm.py
+  s_07418465d78e22::t_4a179a1b5fb822 391-398,400-402,404-405
+vllm/preload/__init__.py
+  s_07418465d78e22::t_10e10a3b611574 1-3
+vllm/preload/daemon.py
+  s_07418465d78e22::t_bfd78f0e3b9037 120-124,134-135,144-149,174
+vllm/preload/ipc_backends/__init__.py
+  s_07418465d78e22::t_500027d6d1b443 5-7
+vllm/preload/ipc_backends/memfd_storage.py
+  s_07418465d78e22::t_97fbc4e2bb3096 18-19
+vllm/preload/ipc_backends/torch_ipc.py
+  s_07418465d78e22::t_4877b981032fbf 10,16
+vllm/preload/ipc_backends/vmm_ipc.py
+  s_07418465d78e22::t_402cddb3e4b5cc 14-15,21-23
+vllm/preload/protocol.py
+  s_07418465d78e22::t_eb268cdb1dc533 32-34,307-310
+vllm/preload/transport.py
+  s_07418465d78e22::t_bb837d2e27b81a 31-32
+vllm/preload/utils.py
+  s_07418465d78e22::t_cc1614f3eeaf5e 25-26,128
+vllm/preload/warmup_cache/base.py
+  s_07418465d78e22::t_a6c26bc1e6a40e 7,10-11
+vllm/preload/warmup_cache/common.py
+  s_07418465d78e22::t_7632eab949f454 9
+vllm/preload/warmup_cache/compiled.py
+  s_07418465d78e22::t_24e463a41d8f7c 13-15,22-23
+vllm/preload/warmup_cache/flashinfer_autotune.py
+  s_07418465d78e22::t_2571dffe9bf4b5 22-29,33-34
+vllm/preload/weight_seed/__init__.py
+  s_07418465d78e22::t_8e8dac0a5b4b6c 3,5,11-12
+vllm/preload/weight_seed/core.py
+  s_07418465d78e22::t_8f75411483cc1f 13,20,106,110
+vllm/preload/weight_seed/loader.py
+  s_07418465d78e22::t_405943767319bd 14-17
+vllm/preload/weight_seed/mooncake.py
+  s_07418465d78e22::t_9812002a38440a 10,15
+vllm/preload/weight_seed/peer_ipc.py
+  s_07418465d78e22::t_31140597b28069 11-13,16
+vllm/preload/weight_seed/seed.py
+  s_07418465d78e22::t_b9e6e8092cd8bf 11-12,21,24
+vllm/preload/weight_seed/utils.py
+  s_07418465d78e22::t_68a38df41ab480 13-16
+vllm/reasoning/__init__.py
+  s_07418465d78e22::t_fc61b069e478d0 175-178
+vllm/reasoning/kimi_k3_reasoning_parser.py
+  s_07418465d78e22::t_c146fe810be8b6 19-26,81-84,134,146-159,162-220,251-263,308,311,317-328,345-348,351,359,367-378,385,430-433,437,442-445,458-477,516-523,599,602-641
+vllm/reasoning/qwen4_engine_reasoning_parser.py
+  s_07418465d78e22::t_61dbb01219105c 1-6
+vllm/renderers/base.py
+  s_07418465d78e22::t_7a5014ea709736 56,70-71,79,139-140,248-254,263-266,406,420-425,599-713,901-902,955-956
+vllm/renderers/chat_utils/__init__.py
+  s_07418465d78e22::t_7ad5163093e08b 4
+vllm/renderers/chat_utils/chat_message.py
+  s_07418465d78e22::t_e8cdb2cd314ee5 616,685,793,816,834,857
+vllm/renderers/hf.py
+  s_07418465d78e22::t_664595f06eea24 1160-1171
+vllm/renderers/kimi_k3.py
+  s_07418465d78e22::t_3c6b7badab8915 252-256
+vllm/renderers/online_derenderer.py
+  s_07418465d78e22::t_fc6fd61227a6ee 299-302,554-556,925-928,1366-1367,1376-1377,1382
+vllm/renderers/online_renderer.py
+  s_07418465d78e22::t_329c5d5cfe0862 55,61,68-69,198-201,203,208-211,213,234,238,247,397,401,403,443-445,450,591-592,728-730,765,807,813-827,867-868
+vllm/renderers/params.py
+  s_07418465d78e22::t_18afb7ee99a8e3 123-125,139-140,142
+vllm/renderers/qwen4.py
+  s_07418465d78e22::t_58ce478bbe48d1 1-169
+vllm/renderers/registry.py
+  s_07418465d78e22::t_32e1728c114e40 36
+vllm/renderers/types.py
+  s_07418465d78e22::t_1e80d6abb7d1da 1-61
+vllm/third_party/flash_linear_attention/ops/__init__.py
+  s_07418465d78e22::t_f4b0dac1dc4114 10,27
+vllm/third_party/flash_linear_attention/ops/fused_gdn_decode_post_conv_mtp.py
+  s_07418465d78e22::t_d49ccdedefa704 181-183,185-186,214
+vllm/third_party/flash_linear_attention/ops/fused_gdn_prefill_post_conv.py
+  s_07418465d78e22::t_9493cabe1ecb9d 267-356
+vllm/third_party/flash_linear_attention/ops/fused_recurrent_replayssm.py
+  s_07418465d78e22::t_e87be55bfe5a7f 18,40,103-104,127-130,133-134,164,168-171,174,181-192,204,225,321-326,334
+vllm/tokenizers/registry.py
+  s_07418465d78e22::t_ccfccd48bbe9a6 62
+vllm/tool_parsers/__init__.py
+  s_07418465d78e22::t_e1376b39e99be9 225-228
+vllm/tool_parsers/qwen4_engine_tool_parser.py
+  s_07418465d78e22::t_e4fd8cc514fac8 1-8
+vllm/transformers_utils/config.py
+  s_07418465d78e22::t_97990566b4dc4a 447-458
+vllm/transformers_utils/model_arch_config_convertor.py
+  s_07418465d78e22::t_60e3ccdf313498 489-491
+vllm/utils/b12x.py
+  s_07418465d78e22::t_6b823b6131195d 10,14-16,102-133
+vllm/utils/deep_gemm.py
+  s_07418465d78e22::t_9388cfec083597 310-323,326
+vllm/utils/import_utils.py
+  s_07418465d78e22::t_60daf4d301e98a 416-421,530-534
+vllm/v1/attention/backends/fa_utils.py
+  s_07418465d78e22::t_d4743ed4ffeea6 9,13-16,80-81,161-172,249,253-255
+vllm/v1/attention/backends/flash_attn.py
+  s_07418465d78e22::t_5132a0d4272d65 31,41,83,435-437,614-618,826-827,829-847,852,1243-1244,1282-1283,1314-1320
+vllm/v1/attention/backends/flashinfer.py
+  s_07418465d78e22::t_735c7cf19888c8 6,104,176,178-186,190-198,200-218,715-718,2782,3348-3350
+vllm/v1/attention/backends/gdn_attn.py
+  s_07418465d78e22::t_ffb138199d1758 27,202-204,442,689-692,857
+vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm120.py
+  s_07418465d78e22::t_bff27138d98a79 38-39,61-67
+vllm/v1/attention/backends/mla/flashinfer_mla_sparse_sm90.py
+  s_07418465d78e22::t_a3112d32de1b1c 683
+vllm/v1/attention/backends/mla/flashmla_sparse.py
+  s_07418465d78e22::t_acca49eb7fb908 57,378-379,394-426,728-766,784-785,788-795,925,928-936,940-941,962-965,1295-1302,1641-1643
+vllm/v1/attention/backends/mla/index_group.py
+  s_07418465d78e22::t_5c7d8f6f818563 271,273-274,284
+vllm/v1/attention/backends/rocm_octave_attn.py
+  s_07418465d78e22::t_dd2e137bb3682a 60,140
+vllm/v1/attention/ops/shardq.py
+  s_07418465d78e22::t_1372cd76ac4b58 30,158,160-161,163,165-167,169-179,297-304,325
+vllm/v1/conf_compute_utils.py
+  s_07418465d78e22::t_2e369e9969325a 282
+vllm/v1/core/encoder_cache_manager.py
+  s_07418465d78e22::t_ff194159482f45 5-6,119-124,127,138,141-163,169,171-172,247-248,255-256,269-270,298-309,312-353,572-573
+vllm/v1/core/kv_cache_coordinator.py
+  s_07418465d78e22::t_fbe1e0b91292bb 34,37-50,52,57-59,119-126,147
+vllm/v1/core/sched/dp_prefill_hold.py
+  s_07418465d78e22::t_aea769a96e13fd 1-647
+vllm/v1/core/sched/interface.py
+  s_07418465d78e22::t_3464b40d27208a 5,274-287
+vllm/v1/core/sched/pp_utils.py
+  s_07418465d78e22::t_f00042e30e1e44 59
+vllm/v1/core/sched/prefill_utils.py
+  s_07418465d78e22::t_ce344cf3b30d17 17,19,26-30
+vllm/v1/core/sched/scheduler.py
+  s_07418465d78e22::t_b27f9616121717 6,49,60,209-210,213-215,435-445,782,802,804-806,813-814,879,888-889,977-983,1070-1071,1073,1075-1076,1090,1353,1473-1474,1567,1705-1706,1708,1726-1737,1883-1888,1902-1903,2197-2198,2200,2202-2212,2217-2235,2243-2244,2407-2412,2414-2418,2439,2515-2517,3355-3375,3993-4005
+vllm/v1/core/single_type_kv_cache_manager.py
+  s_07418465d78e22::t_744644a3892761 633-636,1906,1958,2105-2109,2115-2116,2220,2233-2236
+vllm/v1/engine/coordinator.py
+  s_07418465d78e22::t_35e9f17ede45a7 97-99,104-133
+vllm/v1/engine/core.py
+  s_07418465d78e22::t_ed5c32bc514271 2977-2980,2983-2989,2991-2994
+vllm/v1/engine/utils.py
+  s_07418465d78e22::t_f6201e6e2c900b 1300-1310,1329,1409-1415
+vllm/v1/executor/multiproc_executor.py
+  s_07418465d78e22::t_1a9a814acf84af 152,524-526,532-561,566-587,631-632,640,1186,1206-1207,1212,1214,1218,1224,1226,1242-1243,1265-1267,1270,1286,1295
+vllm/v1/hisparse/runtime.py
+  s_07418465d78e22::t_f1d74a4bb6a964 464,548,582,1254,1259-1261,1265,1269
+vllm/v1/kv_cache_interface.py
+  s_07418465d78e22::t_0a876cafa89191 20-27,208-216,239,243-244,248-252,254-257,259,290-403,628-643,678,687-705
+vllm/v1/kv_cache_layout.py
+  s_07418465d78e22::t_782443983c8122 13-14
+vllm/v1/kv_offload/base.py
+  s_07418465d78e22::t_60f297c60c28da 110-112,114-116,551-554
+vllm/v1/kv_offload/cpu/manager.py
+  s_07418465d78e22::t_38ea7d2f8063d6 14,42-46,105-110,181-191,238-249,254,582-587,621-622
+vllm/v1/kv_offload/cpu/policies/arc.py
+  s_07418465d78e22::t_62a6576da5da72 74-75,86-89,168-169,199
+vllm/v1/kv_offload/cpu/policies/lru.py
+  s_07418465d78e22::t_55ef2350135317 164-165,168-169,171-172,259,270
+vllm/v1/kv_offload/tiering/base.py
+  s_07418465d78e22::t_c8e679fffb2efa 9-10,39,85-124,126-149,174-184,196,201-202,212,216-240,278-287,314,321,331-332,335,340-342,362,364,379-381,408-412
+vllm/v1/kv_offload/tiering/deferred_setup.py
+  s_07418465d78e22::t_3c5f76ecd6eabe 6-8,10-14,17-54,56-71,73-115
+vllm/v1/kv_offload/tiering/example/manager.py
+  s_07418465d78e22::t_86a82bfdcbef7d 29,60,66,76,86,103,163-168
+vllm/v1/kv_offload/tiering/factory.py
+  s_07418465d78e22::t_63d157d2f36c33 8,65,93
+vllm/v1/kv_offload/tiering/fs/manager.py
+  s_07418465d78e22::t_18eb65785ac84b 20,41,58-60,83,89,102,120,143-144,157,201-202,235-257,290-292,349-373,377-378,395-396
+vllm/v1/kv_offload/tiering/kvcr/manager.py
+  s_07418465d78e22::t_d28d148ed98f76 10,79,200-204,208-210,304,328,333,513-518,589,612,616-620,628,631,658,661,663,688-689,692-693
+vllm/v1/kv_offload/tiering/manager.py
+  s_07418465d78e22::t_9eede730e2acd5 22,25,57,114-228,231,235-241,328,396-405,433,441-442,455,513-523,681,684-686,690-695,709-720,725-741,744-746,750,752-756,944-945,995,1023-1026,1030-1037,1055-1076,1085-1089,1094,1097-1099,1102-1103,1105,1108-1115,1122-1123,1126-1127,1130-1177,1189,1192,1194,1196-1197,1270,1351-1354,1414-1417,1425,1429-1434,1436-1439,1441-1479,1527,1530-1562,1587,1628-1633,1716-1724,1731
+vllm/v1/kv_offload/tiering/metrics.py
+  s_07418465d78e22::t_fe4d3e12ae6408 4-5,9,21-23,30,135,140-168,193-196
+vllm/v1/kv_offload/tiering/obj/manager.py
+  s_07418465d78e22::t_fd462c574a634d 30,34,125,137,149,167,212-213,215-218,220,224,229-243,284,332-333,340-344,352-361,369-370,373-374,504-506
+vllm/v1/kv_offload/tiering/p2p/control/zmq.py
+  s_07418465d78e22::t_cab8cbc65d6005 178-185
+vllm/v1/kv_offload/tiering/p2p/data/nixl.py
+  s_07418465d78e22::t_cf8f767ae066e8 175-179
+vllm/v1/kv_offload/tiering/p2p/manager.py
+  s_07418465d78e22::t_45a2631af16dfc 33,37,150,159,201-203,205-207,226,252,264,272-273,330,382-397,417-419,426-429,449,451-454,478,484,486-492,501-507,509,513,543-547,565-566,583-587,594,663-667,669-672,676,728-730,774-775,1229-1237,1318-1322,1331
+vllm/v1/kv_offload/tiering/p2p/session/client.py
+  s_07418465d78e22::t_bf1bb3c8c46df3 168-171,251-252,415-416,446-449,451,455-457,671-676,709
+vllm/v1/kv_offload/tiering/p2p/session/server.py
+  s_07418465d78e22::t_3ec56494749562 36,545,566-578,590-592,638,641,643,645-647,654-656,671,730
+vllm/v1/kv_offload/tiering/spec.py
+  s_07418465d78e22::t_c13051416b1095 55-56,80,371-381,448,473-478,481,494,535,569,617,625-626,638-640
+vllm/v1/worker/cpu/encoder_runner.py
+  s_07418465d78e22::t_81063b4d141733 98
+vllm/v1/worker/extensible_kv_cache.py
+  s_07418465d78e22::t_a39ead6d992458 124,369-370,372-374,377-378,382-384,398
+vllm/v1/worker/gpu/async_utils.py
+  s_07418465d78e22::t_1ac5d8c2980f75 137,195-199
+vllm/v1/worker/gpu/cudagraph_utils.py
+  s_07418465d78e22::t_4ef38461710d2e 64,660-664,679,710-712,714,739-740,749,786-791,823,875,888-891
+vllm/v1/worker/gpu/kv_connector.py
+  s_07418465d78e22::t_7501da740569f7 61-64,123-127
+vllm/v1/worker/gpu/mm/encoder_runner.py
+  s_07418465d78e22::t_7e280aeb5248e5 135
+vllm/v1/worker/gpu/model_runner.py
+  s_07418465d78e22::t_c64fb4623c9b99 596-598,1211,2154-2160,2162,2270-2273,2487-2490
+vllm/v1/worker/gpu/pp_utils.py
+  s_07418465d78e22::t_0243acf96d7e51 7,13,17,124-125,169,171-172,174-186,188-209,235-297
+vllm/v1/worker/gpu/spec_decode/dfly/config.py
+  s_07418465d78e22::t_7cb08de84fb795 21,58
+vllm/v1/worker/gpu/spec_decode/gemma4/speculator.py
+  s_07418465d78e22::t_fe9969091215f1 62,91-100
+vllm/v1/worker/gpu/spec_decode/mtp/config.py
+  s_07418465d78e22::t_43ee6dc25d8ab3 3,58-66
+vllm/v1/worker/gpu/spec_decode/rejection_sampler.py
+  s_07418465d78e22::t_33707dceb42e3a 82
+vllm/v1/worker/gpu/spec_decode/speculator_config.py
+  s_07418465d78e22::t_e4854e228dae54 256,325-330
+vllm/v1/worker/gpu/warmup.py
+  s_07418465d78e22::t_1bcb7a4a717aac 114-119,125-127,224-233,244,251-253,266-272,275,278-293,299,303,312-314,316-318,607-617
+vllm/v1/worker/gpu_worker.py
+  s_07418465d78e22::t_bc8fc9533f90f5 9,61,86,252,638,643-645,1503-1504,1508-1509,1530-1531
+vllm/v1/worker/startup_plan.py
+  s_07418465d78e22::t_c33e30c11b58b2 43-47
+vllm/vllm_flash_attn/flash_attn_interface.py
+  s_07418465d78e22::t_f3ffe288d86b33 324,329,334-335,337-338,471-481
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d283b3e6e9c9474cc0503d9f0f5dbecbe572d6e9",
+  "prompts": {},
+  "sessions": {
+    "s_07418465d78e22": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24c04-de25-7113-b924-8649262fe92d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    }
+  }
+}

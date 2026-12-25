@@ -1,0 +1,49 @@
+.buildkite/native_npu/compute-backends.yaml
+  s_d29f2d2a9a0408::t_4ad8c54634f38e 12-21,45-46
+.buildkite/native_npu/native-mc2.yaml
+  s_d29f2d2a9a0408::t_fdc9d485af9b89 18
+tests/kernels/mamba/test_kda_npu.py
+  s_d29f2d2a9a0408::t_18c27d0a797d5a 1-255
+tests/kernels/moe/test_ascend_gmm_moe.py
+  s_d29f2d2a9a0408::t_cef02d66ee2786 118,131,329-354
+tests/kernels/moe/test_ascend_mc2.py
+  s_d29f2d2a9a0408::t_be810a8d3e2270 19,26,50-51,56-57,76,81-82,98-114,133-135,149-154,165,202,211,215
+tests/models/qwen4_exp/test_qwen4_exp_npu.py
+  s_d29f2d2a9a0408::t_fa9ae6d9e1658e 417,419,432-433,446-449,477-511
+tests/v1/attention/test_npu_mla.py
+  s_d29f2d2a9a0408::t_f8884f57628ec2 1-426
+vllm/model_executor/layers/attention/mla_attention.py
+  s_d29f2d2a9a0408::t_7d6d9a3080859d 699-700,702,2010
+vllm/model_executor/layers/fused_moe/experts/ascend_gmm_moe.py
+  s_d29f2d2a9a0408::t_ec345c963cf4b5 83-87,210-215,241
+vllm/model_executor/layers/mamba/ops/causal_conv1d_npu.py
+  s_d29f2d2a9a0408::t_9e80a40539d2e1 52-53,73-91
+vllm/model_executor/layers/mamba/ops/kda_npu.py
+  s_d29f2d2a9a0408::t_06ca092e6f2364 1-143
+vllm/model_executor/models/bailing_moe_v3.py
+  s_d29f2d2a9a0408::t_f570da26036cb2 34,70-73,93,113,449,457,466,804-816,994-1043,1097-1148,1195,1220-1227,1232-1263,1285-1288,1311,1322,1337-1344,1377,1381,1405-1406,1411-1413
+vllm/platforms/npu.py
+  s_d29f2d2a9a0408::t_ff3925ff714d9d 151-170,390,394-400,402,404-405
+vllm/v1/attention/backends/gdn_attn.py
+  s_d29f2d2a9a0408::t_97ab9b7ff3493c 27,202-203,447,694-697,862
+vllm/v1/attention/backends/mla/ascend.py
+  s_d29f2d2a9a0408::t_faa35fd0cdcca4 1-397
+vllm/v1/attention/backends/registry.py
+  s_d29f2d2a9a0408::t_fd86db1d9f1b87 130
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6b6c9b5ee604af96b15fcd19f319e1c5ade84d40",
+  "prompts": {},
+  "sessions": {
+    "s_d29f2d2a9a0408": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "s_d29f2d2a9a0408",
+        "model": "unknown"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

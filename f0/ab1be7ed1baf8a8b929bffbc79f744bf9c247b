@@ -1,0 +1,22 @@
+vllm/distributed/kv_transfer/kv_connector/v1/mooncake/mooncake_connector.py
+  s_257af261887c14::t_f3bd42ec6493d3 1384,1387,1396-1397,1406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "f0ab1be7ed1baf8a8b929bffbc79f744bf9c247b",
+  "prompts": {},
+  "sessions": {
+    "s_257af261887c14": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27fa2-22ea-7e23-86a1-e4f80c792d93",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "miaoruolin <miaoruolin@U-YXCDC6X4-2241.local>"
+    }
+  },
+  "trace_turns": {
+    "t_f3bd42ec6493d3": 22
+  }
+}

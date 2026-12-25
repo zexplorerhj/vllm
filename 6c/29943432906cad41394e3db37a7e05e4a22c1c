@@ -1,0 +1,121 @@
+.buildkite/test_areas/docker.yaml
+  s_01412f63975f9a::t_65e7b5f833cf15 23
+.dockerignore
+  s_01412f63975f9a::t_fe7636e599e11b 45
+csrc/npu/third_party/flash_mla_a3/LICENSE
+  s_01412f63975f9a::t_219601b6f15ab3 1-201
+csrc/npu/third_party/flash_mla_a3/README.md
+  s_01412f63975f9a::t_de62074ec356e8 1-21
+csrc/npu/third_party/flash_mla_a3/csrc/CMakeLists.txt
+  s_01412f63975f9a::t_dc1add190e7ea5 1-69
+csrc/npu/third_party/flash_mla_a3/csrc/build.sh
+  s_01412f63975f9a::t_a56f06205eacd4 1-27
+csrc/npu/third_party/flash_mla_a3/csrc/build_catlass.sh
+  s_01412f63975f9a::t_15c4b1e247a0ad 1-10
+csrc/npu/third_party/flash_mla_a3/csrc/native/bindings.cpp
+  s_01412f63975f9a::t_6a076b960732e4 1-364
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/CMakeLists.txt
+  s_01412f63975f9a::t_3d9758acb9170b 1-102
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/LICENSE
+  s_01412f63975f9a::t_942a81dd9338de 1-38
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/include/catlass_kernel.h
+  s_01412f63975f9a::t_90b13776ed63ad 1-44
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/catlass/gemm/block/block_mmad_mla_pv.hpp
+  s_01412f63975f9a::t_dc6aca7735cfbe 1-210
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/catlass/gemm/block/block_mmad_mla_qk.hpp
+  s_01412f63975f9a::t_9cdccf96b6c96a 1-284
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/host/helper.hpp
+  s_01412f63975f9a::t_0cbf0706bd43c8 1-47
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/host/mla_launcher.cpp
+  s_01412f63975f9a::t_f242c554aaf0e2 1-219
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/host/mla_tiling.cpp
+  s_01412f63975f9a::t_599bc838bcbe5c 1-375
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue.hpp
+  s_01412f63975f9a::t_e8484e7ac917d2 1-33
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue_mla_fd_rescal_o.hpp
+  s_01412f63975f9a::t_c1bc5c620c7c57 1-372
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue_mla_rescal_o.hpp
+  s_01412f63975f9a::t_343713fa19e1d9 1-519
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue_mla_softmax.hpp
+  s_01412f63975f9a::t_d87bf249d0f30d 1-474
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue_mla_tp1_rescal_o.hpp
+  s_01412f63975f9a::t_f18cc8f73738ff 1-382
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/epilogue/block/block_epilogue_mla_tp1_softmax.hpp
+  s_01412f63975f9a::t_a99940d243c0aa 1-535
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/kernel_common.hpp
+  s_01412f63975f9a::t_9221e94a2abc44 1-59
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/mla_kernel.cpp
+  s_01412f63975f9a::t_8ca8d34bbbe44c 1-966
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass/src/kernel/mla_kernel_tp1_spec.cpp
+  s_01412f63975f9a::t_f1471af9b65e0d 1-816
+csrc/npu/third_party/flash_mla_a3/csrc/native/catlass_bindings.cpp
+  s_01412f63975f9a::t_849cfd1484237d 1-271
+csrc/npu/third_party/flash_mla_a3/csrc/native/flash_decode_kernel.cpp
+  s_01412f63975f9a::t_9d1b61adb931e3 1-401
+csrc/npu/third_party/flash_mla_a3/csrc/native/flash_mla_kernel.cpp
+  s_01412f63975f9a::t_94096b2b6188b5 1-251
+csrc/npu/third_party/flash_mla_a3/csrc/native/grouped/grouped_bindings.cpp
+  s_01412f63975f9a::t_4d1e920dfed969 1-96
+csrc/npu/third_party/flash_mla_a3/csrc/native/grouped/grouped_kernel.cpp
+  s_01412f63975f9a::t_0ec848d567758e 1-345
+csrc/npu/third_party/flash_mla_a3/csrc/native/grouped/grouped_softmax.h
+  s_01412f63975f9a::t_887d41507c6408 1-132
+csrc/npu/third_party/flash_mla_a3/csrc/native/metadata_kernel.cpp
+  s_01412f63975f9a::t_178e14e628294d 1-164
+csrc/npu/third_party/flash_mla_a3/csrc/third_party/NOTICE.md
+  s_01412f63975f9a::t_4f90575fed371d 1-10
+csrc/npu/third_party/flash_mla_a3/python/LICENSE-CANN
+  s_01412f63975f9a::t_11249d8f7de2ff 1-38
+csrc/npu/third_party/flash_mla_a3/python/LICENSE-CATLASS
+  s_01412f63975f9a::t_3222a74ad1b55f 1-39
+csrc/npu/third_party/flash_mla_a3/python/NOTICE.md
+  s_01412f63975f9a::t_e38995facdac4e 1-8
+csrc/npu/third_party/flash_mla_a3/python/__init__.py
+  s_01412f63975f9a::t_e0466ac6281dde 1-15
+csrc/npu/third_party/flash_mla_a3/python/balanced_decode.py
+  s_01412f63975f9a::t_6612ff263d8fb7 1-167
+csrc/npu/third_party/flash_mla_a3/python/catlass_decode.py
+  s_01412f63975f9a::t_a48f864dcf90b1 1-251
+csrc/npu/third_party/flash_mla_a3/python/catlass_direct.py
+  s_01412f63975f9a::t_2351fea6a23cdf 1-245
+csrc/npu/third_party/flash_mla_a3/python/cube_decode.py
+  s_01412f63975f9a::t_661e5f9995f960 1-180
+csrc/npu/third_party/flash_mla_a3/python/flash_mla_a3.py
+  s_01412f63975f9a::t_232fc76c80121c 1-230
+csrc/npu/third_party/flash_mla_a3/python/graph_decode.py
+  s_01412f63975f9a::t_5ecd1358c98b98 1-117
+csrc/npu/third_party/flash_mla_a3/python/group_decode.py
+  s_01412f63975f9a::t_8856bcaeb87b9d 1-159
+csrc/npu/third_party/flash_mla_a3/python/history.py
+  s_01412f63975f9a::t_6cea488edd35a7 1-60
+csrc/npu/third_party/flash_mla_a3/python/one_page.py
+  s_01412f63975f9a::t_a4d2e7405151ef 1-206
+csrc/npu/third_party/flash_mla_a3/python/page_schedule.py
+  s_01412f63975f9a::t_f23db89ecf48df 1-121
+csrc/npu/third_party/flash_mla_a3/python/prefill_fia.py
+  s_01412f63975f9a::t_a95c52d2a60e34 1-63
+csrc/npu/third_party/flash_mla_a3/python/prepared_decode.py
+  s_01412f63975f9a::t_dda656257bd938 1-283
+docker/Dockerfile.npu_910c_arm64
+  s_01412f63975f9a::t_b6e1a34dc598a7 210,214,219-220,223-224,226-227,231
+docker/ling_a3.md
+  s_01412f63975f9a::t_3f94a9659c0c1b 34-35,38,54
+tests/tools/test_ling_a3_fla.py
+  s_01412f63975f9a::t_3c903d7a59d2da 44-58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "6c29943432906cad41394e3db37a7e05e4a22c1c",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

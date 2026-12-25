@@ -1,0 +1,31 @@
+vllm/entrypoints/generate/base/serving.py
+  s_5b8d66562300a3::t_c47727422b8fc0 26
+  s_cc3c3cb95f4529::t_ca4a8222d54dcb 206-222
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "4204f7000344efa20fe095756af094e4908ac004",
+  "prompts": {},
+  "sessions": {
+    "s_5b8d66562300a3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1b019-b717-7fd1-a5a7-d92a36685e51",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    },
+    "s_cc3c3cb95f4529": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29944-d389-7d03-b2d5-9540b259cd4f",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "蓬宇 <guanxiangtian.gxt@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_ca4a8222d54dcb": 1
+  }
+}

@@ -1,0 +1,99 @@
+benchmarks/kernels/benchmark_ling_kda_verify.py
+  s_b0be22532db0d7::t_0d077f4227729f 1-185
+examples/offline_inference/bailing_max_smoke.py
+  s_b0be22532db0d7::t_18cd9b832367be 1-209
+examples/offline_inference/prepare_ling_dspark.py
+  s_b0be22532db0d7::t_fbfe4be8beb9ed 1-74
+examples/template_bailing_max.jinja
+  s_b0be22532db0d7::t_6cac2c8455b9cb 1-178
+tests/kernels/core/test_activation.py
+  s_b0be22532db0d7::t_9739965441ae4b 502-504,519-563,596
+tests/kernels/core/test_fused_sigmoid_gate_mul.py
+  s_d680a53dc1aaa9::t_0edd31fe585291 191-207
+tests/kernels/moe/test_fused_topk.py
+  s_b0be22532db0d7::t_26b2c6d00f70d0 52-86
+tests/kernels/moe/test_powlu_fusion.py
+  s_b0be22532db0d7::t_5c415ca36ce674 1-156
+tests/kernels/utils.py
+  s_b0be22532db0d7::t_9046f8db085a31 216,261-263,279,287,293,312,336
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_b0be22532db0d7::t_67f530dddb9af8 42-92,140-157,249-342
+vllm/model_executor/layers/activation.py
+  s_b0be22532db0d7::t_11a2b6c9efe641 72-107
+vllm/model_executor/layers/fused_moe/experts/marlin_moe.py
+  s_b0be22532db0d7::t_5af53b306ceb0c 67-79,341-348
+vllm/model_executor/layers/fused_moe/experts/mxfp8_native_moe.py
+  s_b0be22532db0d7::t_67c41ef02b7b78 355-364
+vllm/model_executor/layers/fused_moe/layer.py
+  s_b0be22532db0d7::t_61af4482f710f6 119,195,430
+vllm/model_executor/layers/powlu.py
+  s_b0be22532db0d7::t_d7ba568a2d4ddc 1-103
+vllm/model_executor/layers/quantization/base_config.py
+  s_b0be22532db0d7::t_048718db54d799 214-217
+vllm/model_executor/layers/quantization/fp8.py
+  s_b0be22532db0d7::t_ed11f30c8165d5 119-121,183-190,195,199
+vllm/model_executor/layers/quantization/modelopt.py
+  s_b0be22532db0d7::t_fdb61055e18f57 8,129,1341,1354-1363,1388-1399,1411-1414,1432,1449,1455,1457-1458,1467-1469,1471,1473-1487
+vllm/model_executor/layers/quantization/utils/config_utils.py
+  s_b0be22532db0d7::t_3271a8817b83d9 386,388-389
+vllm/model_executor/layers/quantization/utils/humming/activation.py
+  s_b0be22532db0d7::t_42ec9194aea7be 5,8-9,58-68,125-129,133-134,150-164
+vllm/model_executor/layers/quantization/utils/quant_utils.py
+  s_b0be22532db0d7::t_60ce32df763d8f 7,679,696-701,708-709
+vllm/model_executor/layers/rotary_embedding/__init__.py
+  s_b0be22532db0d7::t_afc95ef0658250 82
+vllm/model_executor/layers/rotary_embedding/bailing_mrope.py
+  s_b0be22532db0d7::t_074021198c9c43 252,255,267,272-280
+vllm/model_executor/models/config.py
+  s_b0be22532db0d7::t_47891320ceac88 36-85,2336-2340
+vllm/model_executor/models/registry.py
+  s_b0be22532db0d7::t_824aa0055704a1 757-760
+vllm/models/bailing_v3/common/dspark_mla.py
+  s_8ccf60f48b9795::t_4cbfd31f7c5984 1-160
+vllm/models/bailing_v3/common/mega_moe.py
+  s_b0be22532db0d7::t_b74d62f13656df 1-128
+vllm/models/bailing_v3/nvidia/ops/attn_res.py
+  s_b0be22532db0d7::t_4fe35b1fdc9e9f 1-198
+vllm/models/bailing_v3/nvidia/ops/csa.py
+  s_b0be22532db0d7::t_4c04bdbff62b30 1-777
+vllm/models/bailing_v3/nvidia/ops/csa_decode.py
+  s_b0be22532db0d7::t_5b0b4ec0c8b833 1-434
+vllm/models/bailing_v3/nvidia/ops/csa_prefill.py
+  s_b0be22532db0d7::t_90a1f6eef4f23b 1-118
+vllm/models/kimi_k3/nvidia/dspark_mla.py
+  s_b0be22532db0d7::t_2a5c417789604d 148-149,179,447,483
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_b0be22532db0d7::t_3827ae2e04cb9e 15-64,80-84,90-112,114-116,118-125,132-134,188,279,282-284
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "bbde13049d45cb56fdcb4ad838e53ccf5543ed4e",
+  "prompts": {},
+  "sessions": {
+    "s_8ccf60f48b9795": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29780-3630-7181-beb4-c0307853d1ed",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_b0be22532db0d7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "7756f38b-acc0-44f9-ab24-ef97c30565a1",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_d680a53dc1aaa9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a297af-e3f4-7e22-b9bd-3efe54180614",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  }
+}

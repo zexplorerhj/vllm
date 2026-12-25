@@ -1,0 +1,25 @@
+docker/ling_a3.aci.yml
+  s_01412f63975f9a::t_b1c66259ee6297 46
+docker/ling_a3.md
+  s_01412f63975f9a::t_51c6829f52de80 62-66
+docker/ling_a3_fla.py
+  s_01412f63975f9a::t_cc1245a17430e1 6,10-11,13,19,22,41-92,103-104,124
+tests/tools/test_ling_a3_fla.py
+  s_01412f63975f9a::t_9cbe5f61e99ddf 50-94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8d8885b81422b452a95a8dbd52b80ffa4b1320b9",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

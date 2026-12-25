@@ -1,0 +1,119 @@
+vllm/transformers_utils/configs/bailing_moe_v3_vl.py
+  s_ffcdb55a967f62::t_b025e1d28864e0 37,39-49,52-58,109
+  s_ffcdb55a967f62::t_9b8a949b4f8d49 50-51
+vllm/models/bailing_v3/common/multimodal.py
+  s_41c5c4c56e7ed9::t_0adccf60174b56 27,498
+  s_ffcdb55a967f62::t_f3bd013bad1fe1 695
+vllm/models/bailing_v3/common/model.py
+  s_41c5c4c56e7ed9::t_0adccf60174b56 44-50,58,60-63,71,224-225,230,248-249,296,323-338,349-350,375,388-398,401-404,409-410,417-419,421,466
+tests/models/registry.py
+  s_8c2911c838b915::t_ddfe5cb57e5e16 1719
+  s_8c2911c838b915::t_286d0c1860d9b6 1718,1720-1724
+vllm/model_executor/models/registry.py
+  s_41c5c4c56e7ed9::t_f0f8649bac1127 766-769
+vllm/models/bailing_v3/nvidia/ops/csa_prefill.py
+  s_41c5c4c56e7ed9::t_f0e40e5c86039f 85-87
+  s_ffcdb55a967f62::t_08b32255a3320d 1-9,15-84,88-107,112-121
+  s_41c5c4c56e7ed9::t_d7f618b16b95b6 10-14
+  s_41c5c4c56e7ed9::t_3c6bac084c4f56 108-111
+vllm/models/bailing_v3/__init__.py
+  s_41c5c4c56e7ed9::t_f0f8649bac1127 4,13
+vllm/models/bailing_v3/common/weights.py
+  s_8c2911c838b915::t_93320af8516874 49-51,75-81,83-86,88-91,97-111,147
+  s_ffcdb55a967f62::t_6615f3300183d9 45-47,52-74,92-96
+  s_ffcdb55a967f62::t_191e3738bbf0c6 48,82,87
+vllm/model_executor/models/config.py
+  s_38f753860945bf::t_901e3011db770d 36-39,49-54,2310-2311
+  s_8c2911c838b915::t_6b5ce359cb3da2 40-48
+vllm/models/bailing_v3/common/dspark_mla.py
+  s_8c2911c838b915::t_4daaad7dc05989 37,589-596
+  s_ffcdb55a967f62::t_e5891f67512798 330,393,406,597-598,605
+  s_ffcdb55a967f62::t_927bfe1c2954ad 65-130,241,385,408
+  s_ffcdb55a967f62::t_fdb08794700613 19,24-29,36,46,62
+  s_38f753860945bf::t_9aab0d1d897969 1-18,20-23,30-35,38-45,47-61,63,131-240,242-329,331-384,386-392,394-405,407,409-499,516-588,600-604,606-639
+  s_ffcdb55a967f62::t_b08321c2d3c8f6 64
+  s_ffcdb55a967f62::t_9b59f4555974e8 500-515
+  s_ffcdb55a967f62::t_e04d8c9e9737bc 599
+tests/models/bailing_v3/test_csa.py
+  s_8c2911c838b915::t_6b5ce359cb3da2 7,12,22-40
+  s_ffcdb55a967f62::t_2945b96f7794ae 1-6,8-11,13-21,41-152
+  s_8c2911c838b915::t_b6fe55747b12d5 153-158
+vllm/model_executor/layers/mla.py
+  s_ffcdb55a967f62::t_9e4961cf45803d 40,124
+tests/transformers_utils/test_bailing_moe_v3_vl_config.py
+  s_8c2911c838b915::t_6b5ce359cb3da2 12,144-153
+  s_ffcdb55a967f62::t_9784b683cb99ed 167-172
+  s_8c2911c838b915::t_e6c453ccabd400 154-155
+vllm/config/speculative.py
+  s_8c2911c838b915::t_3ca814595557ac 863-865
+vllm/models/bailing_v3/common/quantization.py
+  s_ffcdb55a967f62::t_2f8c107fc64b9c 39-46
+vllm/models/bailing_v3/nvidia/ops/csa_decode.py
+  s_41c5c4c56e7ed9::t_8f03bdc37b0d31 74-78
+  s_ffcdb55a967f62::t_749ff9e177c99f 1-73,79-412
+vllm/v1/worker/gpu/spec_decode/dspark/ling_config.py
+  s_8c2911c838b915::t_286bbf7ad5aecd 1-61
+vllm/models/bailing_v3/csa.py
+  s_ffcdb55a967f62::t_8d10f591300996 1-19
+vllm/models/bailing_v3/common/attention.py
+  s_ffcdb55a967f62::t_ef113efe03507e 11,16,73-80,83,90-91,99-101,168-171,223-232,235-240,242,252-255,270,272
+  s_ffcdb55a967f62::t_5272c31582c5f1 233-234
+  s_ffcdb55a967f62::t_ca20cc8e78f518 32
+vllm/models/bailing_v3/nvidia/ops/csa.py
+  s_ffcdb55a967f62::t_40f4ba3d80295f 13
+  s_ffcdb55a967f62::t_11029d32e10e31 1-12,14-224,226-343,347-376,378-386,388-520,522-541,546-585,587-648,653-777
+  s_41c5c4c56e7ed9::t_d735d0ab790c9d 387
+  s_ffcdb55a967f62::t_75a5295665d87e 542-545
+  s_41c5c4c56e7ed9::t_86990aa7e99ea7 377
+  s_ffcdb55a967f62::t_a0ca9a7d0452b3 649-652
+  s_41c5c4c56e7ed9::t_dbf532dd77a84f 225
+  s_ffcdb55a967f62::t_fc9b6ff81c6536 521
+  s_8c2911c838b915::t_6b5ce359cb3da2 344-346,586
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "9971ed8b54cf48d2692ced2617db8b64d211a29f",
+  "prompts": {},
+  "sessions": {
+    "s_38f753860945bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "689f785b-81f2-4356-ae26-70f2e45425e3",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_41c5c4c56e7ed9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "509a441c-1f54-44b7-a6d5-a8bf930430e0",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    },
+    "s_8c2911c838b915": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fe14820-41df-4d8d-aec2-abbf8ed7a882",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": null
+    },
+    "s_ffcdb55a967f62": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "85709a52-06a3-4c0f-907e-f3c3f1d1079a",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": null
+    }
+  },
+  "trace_turns": {
+    "t_318422f83ab043": 38,
+    "t_6b5ce359cb3da2": 41,
+    "t_bce2d545040e51": 38,
+    "t_d0f8954fb7995b": 39,
+    "t_ddfe5cb57e5e16": 33
+  }
+}

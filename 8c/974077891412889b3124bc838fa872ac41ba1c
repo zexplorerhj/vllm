@@ -1,0 +1,16 @@
+tests/v1/attention/test_npu_mla.py
+  h_a69a7e4ab4fb8d 230-231
+vllm/v1/attention/backends/mla/ascend.py
+  h_a69a7e4ab4fb8d 85-87,90-92
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8c974077891412889b3124bc838fa872ac41ba1c",
+  "prompts": {},
+  "humans": {
+    "h_a69a7e4ab4fb8d": {
+      "author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

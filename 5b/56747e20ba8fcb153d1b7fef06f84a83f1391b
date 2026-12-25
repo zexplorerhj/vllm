@@ -1,0 +1,22 @@
+tests/kernels/moe/test_ascend_gmm_moe.py
+  s_01412f63975f9a::t_c43261f34d79d1 118,131,329-352
+  s_01412f63975f9a::t_fa254892725538 353-354
+vllm/model_executor/layers/fused_moe/experts/ascend_gmm_moe.py
+  s_01412f63975f9a::t_eb1cda6c58803f 111-115,243-248,274
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "5b56747e20ba8fcb153d1b7fef06f84a83f1391b",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

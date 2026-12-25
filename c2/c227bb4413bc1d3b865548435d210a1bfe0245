@@ -1,0 +1,33 @@
+tests/entrypoints/openai/chat_completion/test_completion_with_function_calling.py
+  s_01412f63975f9a::t_771f210f02ed2e 130,147-148,372-380,382,417,451
+tests/entrypoints/openai/chat_completion/test_serving_chat.py
+  s_01412f63975f9a::t_ac494e577f1665 3448-3459
+tests/entrypoints/openai/completion/test_prompt_validation.py
+  s_01412f63975f9a::t_031aef2decfedc 118-142
+vllm/entrypoints/openai/chat_completion/protocol.py
+  s_01412f63975f9a::t_05d8f0ba07929e 45,726-728
+vllm/entrypoints/openai/completion/protocol.py
+  s_01412f63975f9a::t_da0ae9b9c30d1b 29,319-321
+vllm/entrypoints/openai/utils.py
+  s_01412f63975f9a::t_f509061d39e06e 1-14
+vllm/entrypoints/serve/utils/tool_calls_utils.py
+  s_01412f63975f9a::t_b9cc4127434099 5,50-52,58-60
+vllm/envs.py
+  s_01412f63975f9a::t_3e9ce3090cf1ca 28-29,848-856,2575-2576
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "c2c227bb4413bc1d3b865548435d210a1bfe0245",
+  "prompts": {},
+  "sessions": {
+    "s_01412f63975f9a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a24fb6-a35f-7d01-9273-fa32e1f55428",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhengchao <zhengchao@U-T60N2XX7-1836.local>"
+    }
+  }
+}

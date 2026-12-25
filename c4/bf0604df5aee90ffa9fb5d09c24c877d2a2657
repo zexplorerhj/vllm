@@ -1,0 +1,24 @@
+vllm/model_executor/models/bailing_moe_v3.py
+  s_ed602496618481::t_3dd0558afb3f94 1962-1965
+  s_ed602496618481::t_b02c6da46e77c6 12,1959-1961,1966-1972
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "c4bf0604df5aee90ffa9fb5d09c24c877d2a2657",
+  "prompts": {},
+  "sessions": {
+    "s_ed602496618481": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29159-20d3-7702-8b9b-095b622aaba6",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_3dd0558afb3f94": 13,
+    "t_ce7575f6041560": 13
+  }
+}

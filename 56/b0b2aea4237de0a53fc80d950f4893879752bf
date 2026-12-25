@@ -1,0 +1,59 @@
+vllm/model_executor/layers/bailing_csa.py
+  s_5656c3e4fe44d3::t_a4c5ea04a76b9b 36-62,361-369,519-528,564-582
+  s_5656c3e4fe44d3::t_83d2e0aa9d4fd4 214
+vllm/config/speculative.py
+  s_5656c3e4fe44d3::t_7131ad5cee8159 1362-1363,1452-1453
+vllm/v1/worker/gpu/spec_decode/dspark/utils.py
+  s_5656c3e4fe44d3::t_8ff7166a1ca716 88-95
+vllm/models/qwen4_exp/common/qsa_cache.py
+  s_5656c3e4fe44d3::t_76aa5ab28945fb 852-853
+vllm/v1/worker/gpu/spec_decode/dspark/speculator.py
+  s_5656c3e4fe44d3::t_d8ae4e9df81ab3 43-49
+vllm/v1/attention/backends/mla/triton_mla.py
+  s_5656c3e4fe44d3::t_7f00a249a16132 33,118,126-130
+vllm/model_executor/models/bailing_dspark_mla.py
+  s_5656c3e4fe44d3::t_71583bc9065e88 1-172
+vllm/v1/worker/workspace.py
+  s_5656c3e4fe44d3::t_1248efdf2e4f63 112-115
+vllm/model_executor/models/bailing_moe_v3.py
+  s_5656c3e4fe44d3::t_aaeb2890b483bb 1438,1535-1544,1547,1550-1551,1556-1557,1570-1572
+  s_5656c3e4fe44d3::t_7ef9b7335e772e 93-99
+vllm/model_executor/models/bailing_moe_v3_vl.py
+  s_5656c3e4fe44d3::t_aaeb2890b483bb 50,545
+vllm/model_executor/models/registry.py
+  s_5656c3e4fe44d3::t_7131ad5cee8159 657-660
+vllm/models/kimi_k3/nvidia/dspark_mla.py
+  s_5656c3e4fe44d3::t_37d064e99c8967 18-21,135-136,166,196-207,431,457-460,462,519-523
+  s_5656c3e4fe44d3::t_cda087b9eaa26e 524
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "56b0b2aea4237de0a53fc80d950f4893879752bf",
+  "prompts": {},
+  "sessions": {
+    "s_5656c3e4fe44d3": {
+      "agent_id": {
+        "tool": "antcc",
+        "id": "f1f2cd61-9881-426b-9c6f-8708ffa30266",
+        "model": "antchat/DeepSeek-V4.1-Flash-1214"
+      },
+      "human_author": "zhenghaojiang@antgroup.com <zhenghaojiang@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1248efdf2e4f63": 34,
+    "t_37d064e99c8967": 31,
+    "t_7131ad5cee8159": 31,
+    "t_71583bc9065e88": 31,
+    "t_76aa5ab28945fb": 31,
+    "t_7ef9b7335e772e": 31,
+    "t_7f00a249a16132": 34,
+    "t_83d2e0aa9d4fd4": 33,
+    "t_8ff7166a1ca716": 31,
+    "t_a4c5ea04a76b9b": 31,
+    "t_aaeb2890b483bb": 31,
+    "t_c745b91ed35032": 34,
+    "t_d8ae4e9df81ab3": 33
+  }
+}
